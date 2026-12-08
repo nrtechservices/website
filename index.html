@@ -228,11 +228,11 @@
             justify-content: center;
         }
 
-        /* --- HERO SECTION WITH CHANGING INTERNET PHOTO COLLAGE BACKGROUND --- */
+        /* --- HERO SECTION WITH CLEAR N'RTECH FIBER BACKGROUND --- */
         .hero {
             position: relative;
-            background: #f7efe0;
-            padding: 62px 5% 92px;
+            background: #14120f;
+            padding: 68px 5% 98px;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -253,8 +253,8 @@
             inset: 0;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            padding: 8px;
+            gap: 10px;
+            padding: 10px;
             opacity: 0;
             transform: scale(1.03);
             transition: opacity 1.1s ease, transform 5.5s ease;
@@ -262,7 +262,7 @@
         }
 
         .hero-collage-slide.active {
-            opacity: 0.28;
+            opacity: 0.72;
             transform: scale(1);
         }
 
@@ -272,13 +272,19 @@
             object-fit: cover;
             border-radius: 14px;
             display: block;
+            filter: saturate(1.12) contrast(1.05);
         }
 
         .hero-overlay-wash {
             position: absolute;
             inset: 0;
             z-index: 1;
-            background: radial-gradient(circle at center, rgba(255, 253, 248, 0.92) 0%, rgba(250, 240, 219, 0.78) 65%, rgba(245, 234, 214, 0.88) 100%);
+            background: linear-gradient(
+                180deg,
+                rgba(18, 15, 11, 0.56) 0%,
+                rgba(24, 19, 13, 0.46) 50%,
+                rgba(18, 15, 11, 0.68) 100%
+            );
             pointer-events: none;
         }
 
@@ -295,11 +301,11 @@
             width: clamp(200px, 28vw, 268px);
             height: auto;
             display: block;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             background: transparent;
             border: none;
             box-shadow: none;
-            filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.14));
+            filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
             transition: transform 0.25s ease;
         }
 
@@ -310,21 +316,22 @@
         .hero h1 {
             font-size: clamp(2.15rem, 4.5vw, 3.25rem);
             margin-bottom: 14px;
-            color: var(--text-dark);
+            color: var(--white);
             line-height: 1.15;
-            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
         }
 
         .hero h1 span {
-            color: var(--primary-dark);
+            color: #f6c453;
         }
 
         .hero p {
             font-size: clamp(1rem, 1.8vw, 1.16rem);
-            color: #27272a;
+            color: #f4f4f5;
             max-width: 620px;
             margin-bottom: 24px;
             font-weight: 500;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
         .hero-highlights {
@@ -337,7 +344,7 @@
 
         .hero-pill {
             background: rgba(255, 255, 255, 0.95);
-            border: 1px solid rgba(212, 154, 55, 0.28);
+            border: 1px solid rgba(212, 154, 55, 0.4);
             padding: 8px 16px;
             border-radius: 999px;
             font-size: 0.85rem;
@@ -346,11 +353,11 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            box-shadow: var(--shadow-sm);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
         }
 
         .hero-pill i {
-            color: var(--primary);
+            color: var(--primary-dark);
         }
 
         /* --- CORE ADVANTAGES --- */
@@ -1690,7 +1697,7 @@
             max-width: 430px;
             height: 100dvh;
             max-height: 920px;
-            background: #fffdf9 url('image_generation_content/17355437828455245702') center / cover no-repeat;
+            background: #fffdf9 url('image_generation_content/1219440545931775045') center / cover no-repeat;
             color: var(--text-dark);
             display: flex;
             flex-direction: column;
@@ -1843,9 +1850,9 @@
             background: #fef3c7;
             border: 1px solid #fde68a;
             border-radius: 8px;
-            padding: 5px 9px;
+            padding: 6px 9px;
             margin-bottom: 8px;
-            line-height: 1.38;
+            line-height: 1.4;
         }
 
         .ai-guide-card {
@@ -2165,23 +2172,23 @@
         </div>
     </div>
 
-    <!-- HERO SECTION WITH CHANGING INTERNET PHOTO COLLAGE -->
+    <!-- HERO SECTION WITH VISIBLE N'RTECH FIBER PHOTO BACKGROUND -->
     <section class="hero" id="home">
         <div class="hero-collage-bg" aria-hidden="true">
             <div class="hero-collage-slide active">
-                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="">
-                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="">
-                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="">
             </div>
             <div class="hero-collage-slide">
-                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="">
-                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="">
-                <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="">
             </div>
             <div class="hero-collage-slide">
-                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="">
-                <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80" alt="">
-                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="">
             </div>
         </div>
         <div class="hero-overlay-wash" aria-hidden="true"></div>
@@ -2845,7 +2852,7 @@
                     <div class="ai-chat-avatar"><i class="fas fa-robot"></i></div>
                     <div style="min-width:0;">
                         <div style="font-weight: 700; font-size: 0.94rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">N'RTECH Messaging AI</div>
-                        <div style="font-size: 0.7rem; color: #15803d; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">● English Default • Understands Filipino • Visual Guide</div>
+                        <div style="font-size: 0.7rem; color: #15803d; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">● English Default • Understands Filipino • Smart Guide</div>
                     </div>
                 </div>
                 <div class="ai-header-controls">
@@ -2862,7 +2869,7 @@
             </div>
 
             <div class="ai-context-strip">
-                <span id="aiMemorySummary" style="overflow:hidden; text-overflow:ellipsis;">Thoughtful context active • Guides step-by-step</span>
+                <span id="aiMemorySummary" style="overflow:hidden; text-overflow:ellipsis;">Question analyzer active • Guides step-by-step</span>
                 <span id="aiLangBadge" style="color: var(--primary-dark); font-weight: 700; flex-shrink:0;">EN (PH OK)</span>
             </div>
 
@@ -2871,17 +2878,17 @@
             <div class="ai-bottom-dock">
                 <div class="ai-quick-prompts">
                     <button type="button" class="ai-chip" onclick="sendQuickPrompt('Kumusta? What plans do you offer?')">Kumusta? / Plans</button>
-                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Paano ang billing sa 20th at install?')">Billing & Install</button>
-                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('We have 10 devices at home, what plan fits?')">10 Devices Guide</button>
-                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Brownout sa amin, paano ang UPS at internet?')">Brownout & UPS</button>
-                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Covered ba ang San Vicente, Patudan, Pualas?')">Coverage Areas</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Hinay ang internet at nag-blink ang red light, paano ayusin?')">Troubleshooting</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('We have 10 devices at home, which plan fits best?')">10 Devices Guide</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Brownout sa amin, paano ang UPS at setup?')">Brownout & Setup</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('How does billing on the 20th work?')">20th Billing</button>
                 </div>
 
                 <form class="ai-chat-footer" onsubmit="handleAiChatSubmit(event)">
                     <button type="button" id="aiMicBtn" class="ai-mic-btn" onclick="toggleVoiceInput()" title="Speak" aria-label="Voice input">
                         <i class="fas fa-microphone"></i>
                     </button>
-                    <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Ask in English or Filipino (e.g., Kumusta, plans, devices)..." autocomplete="off">
+                    <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Ask in English or Filipino..." autocomplete="off">
                     <button type="submit" class="ai-chat-send" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
                 </form>
             </div>
@@ -3076,30 +3083,25 @@
             }
         };
 
+        // Visual guides generated for Plan, Troubleshooting, and Setup/UPS topics only
         const AI_VISUAL_GUIDES = {
             plans: {
-                img: "image_generation_content/6972100830764511523",
-                alt: "Fiber speed tiers visual guide",
-                title: "Guide: Choosing the Right Speed Tier",
-                steps: "1. Count active screens at peak hours. 2. Match tier to usage (HD video, gaming, or shop/CCTV). 3. Tap Apply to lock your plan."
+                img: "image_generation_content/1597426834105199286",
+                alt: "N'RTECH fiber internet plans and home setup guide",
+                title: "Visual Guide: Fiber Plans & Speed Tiers",
+                steps: "1. Compare speeds (15–100 Mbps). 2. Match to simultaneous devices & tasks. 3. Apply online for installation."
             },
-            onboarding: {
-                img: "image_generation_content/10385667727589054383",
-                alt: "Three-step installation and 20th billing guide",
-                title: "Guide: 3-Step Setup & 20th Billing",
-                steps: "1. Submit application online. 2. Technician verifies line & installs in 1–3 days. 3. Enjoy free use until your monthly cycle on the 20th."
+            troubleshooting: {
+                img: "image_generation_content/16017471413690722265",
+                alt: "Wi-Fi router status lights and troubleshooting guide",
+                title: "Visual Guide: Router & Line Troubleshooting",
+                steps: "1. Power-cycle router for 30s. 2. Check status & red LOS light. 3. Message 0946-895-3577 with name & barangay."
             },
-            ups: {
-                img: "image_generation_content/17202553048943886910",
-                alt: "Mini UPS battery backup guide for Wi-Fi router",
-                title: "Guide: Staying Online During Brownouts",
-                steps: "1. Connect your Mini UPS between power outlet and router. 2. Keep router switched on. 3. Optional +₱500 on install, or FREE on VIP Ultimate."
-            },
-            devices: {
-                img: "image_generation_content/12137598646165106210",
-                alt: "Multi-device home network guide",
-                title: "Guide: Multi-Device & Router Placement",
-                steps: "1. Place router centrally away from thick walls. 2. Keep high-bandwidth devices close. 3. Upgrade tier if streaming & gaming happen at once."
+            setup_ups: {
+                img: "image_generation_content/8448030523829921843",
+                alt: "Smart home Wi-Fi connection and mini UPS battery backup",
+                title: "Visual Guide: Router Setup & Mini UPS Backup",
+                steps: "1. Place router centrally. 2. Connect Mini UPS between outlet & router. 3. Optional +₱500 or FREE on VIP Ultimate."
             }
         };
 
@@ -3341,8 +3343,8 @@
             }
         }
 
-        /* --- INTELLIGENT MESSAGING AI (ENGLISH DEFAULT + UNDERSTANDS FILIPINO + VISUAL GUIDE + SELF-THOUGHT) --- */
-        const AI_STORAGE_KEY = "nrtech_ai_memory_v3";
+        /* --- INTELLIGENT MESSAGING AI WITH QUESTION ANALYSIS & SELECTIVE VISUAL GUIDES --- */
+        const AI_STORAGE_KEY = "nrtech_ai_memory_v4";
         let aiAutoSpeak = true;
         let aiRecognition = null;
         let aiIsListening = false;
@@ -3355,7 +3357,6 @@
             wantsUps: false,
             lastTopic: null,
             understoodFilipino: false,
-            answeredTopics: [],
             history: []
         };
 
@@ -3388,7 +3389,7 @@
             if (AI_STATE.selectedArea) tags.push(AI_STATE.selectedArea);
             if (AI_STATE.deviceCount) tags.push(`${AI_STATE.deviceCount} devices`);
             if (AI_STATE.wantsUps) tags.push("Mini UPS");
-            el.textContent = tags.length > 0 ? `Thoughtful context: ${tags.join(" • ")}` : "Thoughtful context active • Guides step-by-step";
+            el.textContent = tags.length > 0 ? `Context: ${tags.join(" • ")}` : "Question analyzer active • Guides step-by-step";
         }
 
         function speakAiText(text) {
@@ -3430,9 +3431,9 @@
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SpeechRecognition) {
                 appendAiMessage({
-                    thought: "Checked browser microphone support and switched cleanly to text input.",
+                    thought: "Checked speech input support; no visual image needed for a simple input notice.",
                     text: "Voice input isn't supported in this browser, so feel free to type your question in English or Filipino.",
-                    guide: AI_VISUAL_GUIDES.onboarding
+                    guide: null
                 }, "bot", true, false);
                 return;
             }
@@ -3481,6 +3482,33 @@
                 " gyud ", " jud ", " maayong ", " salamat ", " daghang salamat "
             ];
             return phMarkers.some(word => lower.includes(word));
+        }
+
+        function analyzeQuestion(rawQuery) {
+            const lower = rawQuery.toLowerCase();
+            const isQuestion = /\?/.test(rawQuery) || /\b(what|when|where|which|who|why|how|can|could|is|are|do|does|ano|anong|paano|saan|kailan|bakit|magkano|pila|unsa|giunsa|asa|ba)\b/i.test(lower);
+            const hasComparison = /\b(vs|versus|compare|difference|better|mas ok|alin ang|which is better)\b/i.test(lower);
+            const hasUrgency = /\b(now|urgent|asap|broken|los|red light|no internet|walay internet|walang internet|hinay|mabagal|brownout|blackout)\b/i.test(lower);
+            const hasPlanIntent = /\b(plan|plans|price|prices|pricing|rate|rates|pila|magkano|mbps|speed|basic|family|gamer|premium|business|vip|499|699|899|1099|1299|1899)\b/i.test(lower);
+            const hasTroubleshootIntent = /\b(slow|hinay|mabagal|los|red light|blink|no internet|walay internet|walang internet|putol|lag|ping|troubleshoot|ayusin|fix|reset)\b/i.test(lower);
+            const hasSetupOrUpsIntent = /\b(brownout|blackout|power|outage|kuryente|ups|mini ups|backup|battery|router|setup|install|installation|taod|kabit|device|devices|phone|laptop|tv)\b/i.test(lower);
+
+            const focusAreas = [];
+            if (hasPlanIntent) focusAreas.push("plans & speed");
+            if (hasTroubleshootIntent) focusAreas.push("troubleshooting");
+            if (hasSetupOrUpsIntent) focusAreas.push("setup & backup");
+            if (/\b(bill|billing|due|20|20th|pay|payment|bayad|gcash|maya|bank)\b/i.test(lower)) focusAreas.push("20th billing");
+            if (/\b(area|areas|coverage|location|asa|saan|tubod|san vicente|patudan|pualas)\b/i.test(lower)) focusAreas.push("coverage");
+
+            return {
+                isQuestion,
+                hasComparison,
+                hasUrgency,
+                hasPlanIntent,
+                hasTroubleshootIntent,
+                hasSetupOrUpsIntent,
+                focusAreas: focusAreas.length > 0 ? focusAreas : ["general guidance"]
+            };
         }
 
         function extractEntitiesFromMessage(text) {
@@ -3540,19 +3568,20 @@
         function generateWiseAiReply(rawQuery) {
             const q = rawQuery.toLowerCase().trim();
             const isPh = detectFilipinoInput(rawQuery);
+            const analysis = analyzeQuestion(rawQuery);
             AI_STATE.understoodFilipino = isPh;
             document.getElementById("aiLangBadge").textContent = isPh ? "EN ← PH" : "EN (PH OK)";
 
             extractEntitiesFromMessage(rawQuery);
 
             const greetName = AI_STATE.userName ? `${AI_STATE.userName}, ` : "";
-            const phNote = isPh ? "I understood your Filipino message—here is the clear guide in English: " : "";
+            const phNote = isPh ? "I understood your Filipino question—here is the clear answer in English: " : "";
+            const analysisSummary = `Analyzed ${analysis.isQuestion ? "question" : "message"} on [${analysis.focusAreas.join(", ")}]${analysis.hasUrgency ? " • urgent check" : ""}${analysis.hasComparison ? " • comparison" : ""}.`;
             const markTopic = (t) => {
                 AI_STATE.lastTopic = t;
-                if (!AI_STATE.answeredTopics.includes(t)) AI_STATE.answeredTopics.push(t);
             };
 
-            // 1. Greetings including "kumusta"
+            // 1. Greetings (no image needed)
             if (/^(kumusta|kamusta|musta|kumusta ka|kamusta ka|musta ka|hi|hello|hey|good morning|good afternoon|good evening|maayong)\b/i.test(q)) {
                 markTopic("greeting");
                 const memBits = [
@@ -3562,46 +3591,31 @@
                 ].filter(Boolean).join(", ");
 
                 return {
-                    thought: isPh
-                        ? `Recognized Filipino greeting ("${rawQuery}") and responding warmly in clear English while keeping context (${memBits || "fresh session"}).`
-                        : `Welcoming the user and offering structured guidance on fiber plans, 20th billing, coverage, and troubleshooting.`,
-                    text: `${greetName}I'm doing great—thank you for asking! ${phNote}I can guide you step-by-step on **N'RTECH Fiber plans (₱499–₱1,899/mo)**, **free usage until the 20th**, **coverage in Tubod**, **Mini UPS backup**, or general questions.${memBits ? `\n\nRemembered so far: **${memBits}**.` : ""}`,
-                    guide: AI_VISUAL_GUIDES.onboarding,
+                    thought: `${analysisSummary} Greeting only, so keeping the chat clean without an extra guide image.`,
+                    text: `${greetName}I'm doing well—thanks for asking! ${phNote}Ask me anything about **fiber plans**, **troubleshooting**, **Mini UPS/setup**, **20th billing**, or **coverage in Tubod**, and I'll analyze what you need and guide you.${memBits ? `\n\nSaved context: **${memBits}**.` : ""}`,
+                    guide: null,
                     actions: [
-                        { label: "See Speed Tiers", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") },
-                        { label: "Guide 10 Devices", fn: () => sendQuickPrompt("We have 10 devices at home, which plan fits best?") }
+                        { label: "Check Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") },
+                        { label: "Troubleshoot Issue", fn: () => sendQuickPrompt("Hinay ang internet at nag-blink ang red light, paano ayusin?") }
                     ]
                 };
             }
 
-            // 2. Apply / Avail intent
-            if (/\b(apply|avail|magpakabit|pataod|pakabit|register|sign up|pa-install|gusto ko na)\b/i.test(q)) {
-                markTopic("apply");
-                const chosenPlan = AI_STATE.selectedPlan || "Basic";
-                const p = PLAN_CATALOG[chosenPlan];
-                const areaText = AI_STATE.selectedArea ? ` in **${AI_STATE.selectedArea}**` : "";
-
+            // 2. Troubleshooting (shows troubleshooting guide image)
+            if (analysis.hasTroubleshootIntent) {
+                markTopic("troubleshoot");
                 return {
-                    thought: `User wants to apply. Selected plan is ${chosenPlan}${AI_STATE.selectedArea ? ` in ${AI_STATE.selectedArea}` : ""}. Guiding them directly to the form.`,
-                    text: `${greetName}${phNote}You are ready to apply for **${chosenPlan} (${p.speed} — ${p.price})**${areaText}.\n\n**Next Steps:**\n1. Open the application form below.\n2. Enter your exact address/landmark and 09XX contact number.\n3. Submit via WhatsApp or Messenger—installation takes **1–3 days**, with **free use until the 20th**.`,
-                    guide: AI_VISUAL_GUIDES.onboarding,
+                    thought: `${analysisSummary} Detected connection/speed issue -> showing troubleshooting guide and step-by-step fix.`,
+                    text: `${greetName}${phNote}Here is how to diagnose and fix a slow or disconnected line:\n\n1. **Restart router:** Unplug power for **30 seconds**, reconnect, and wait 2 minutes.\n2. **Check indicator lights:** If a red **LOS** light blinks, fiber optical signal is interrupted.\n3. **Report with details:** Text or call **0946-895-3577** with your **Full Name** and **Barangay** for fast local dispatch.`,
+                    guide: AI_VISUAL_GUIDES.troubleshooting,
                     actions: [
-                        {
-                            label: `Open ${chosenPlan} Application`,
-                            fn: () => {
-                                if (AI_STATE.selectedArea && ["San Vicente", "Patudan", "Pualas"].includes(AI_STATE.selectedArea)) {
-                                    openApplyWithArea(AI_STATE.selectedArea);
-                                } else {
-                                    openApplyModal(chosenPlan);
-                                }
-                                if (AI_STATE.wantsUps) document.getElementById("addUps").checked = true;
-                            }
-                        }
+                        { label: "Message Support", fn: () => window.open("https://wa.me/639468953577", "_blank", "noopener") },
+                        { label: "Check Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") }
                     ]
                 };
             }
 
-            // 3. Device count recommendation
+            // 3. Setup, Brownout, Mini UPS, or Device count (shows setup/UPS guide image + plan guide if device count asked)
             const devMatch = q.match(/(\d+)\s*(device|devices|phone|phones|cp|cellphone|user|users|gadget|gadgets|tv|laptop|pc|unit|units|ka|mga)/i);
             if (devMatch) {
                 const count = parseInt(devMatch[1], 10);
@@ -3618,115 +3632,93 @@
                 const p = PLAN_CATALOG[rec];
 
                 return {
-                    thought: `Calculated recommended tier for ${count} simultaneous devices -> ${rec} (${p.speed}). Providing practical setup and plan guidance.`,
-                    text: `${greetName}${phNote}For **${count} devices**, I recommend **${rec} (${p.speed} — ${p.price})**.\n\n**Why this fits & how to set up:**\n• Covers **${p.devices}** without heavy slowdowns.\n• Starting install is **${p.install}** with a free basic router.\n• Keep the router centered in the house for stronger multi-room signal.`,
-                    guide: AI_VISUAL_GUIDES.devices,
-                    actions: [
-                        { label: `Apply ${rec}`, fn: () => openApplyModal(rec) },
-                        { label: "Compare All Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") }
-                    ]
-                };
-            }
-
-            // 4. Specific plan details
-            if (/\b(basic|499|15\s*mbps|family|699|20\s*mbps|gamer|899|30\s*mbps|premium|1099|40\s*mbps|business|1299|50\s*mbps|vip|1899|100\s*mbps)\b/i.test(q)) {
-                const planKey = AI_STATE.selectedPlan || "Basic";
-                const p = PLAN_CATALOG[planKey];
-                markTopic(`plan_${planKey}`);
-
-                return {
-                    thought: `User asked about ${planKey}. Explaining speed, monthly rate, device range, installation terms, and next action.`,
-                    text: `${greetName}${phNote}**${planKey} Plan** gives you **${p.speed}** (Pure Unlimited, no data cap) for **${p.price}**.\n\n**Guidance:**\n• Ideal for **${p.devices}**.\n• Starting installation is **${p.install}** (includes basic Wi-Fi router).\n• You only pay the installation fee upfront; regular billing starts on the **20th**.`,
+                    thought: `${analysisSummary} Analyzed ${count} devices -> recommended ${rec} (${p.speed}) with plan guide.`,
+                    text: `${greetName}${phNote}Based on **${count} devices**, the best match is **${rec} (${p.speed} — ${p.price})**.\n\n**Why & Next Step:**\n• Built for **${p.devices}** with pure unlimited data.\n• Starting installation is **${p.install}** with a free basic router.\n• Apply online to lock your schedule (1–3 days install, free use until the **20th**).`,
                     guide: AI_VISUAL_GUIDES.plans,
                     actions: [
-                        { label: `Apply ${planKey}`, fn: () => openApplyModal(planKey) },
-                        { label: "Brownout / UPS Info", fn: () => sendQuickPrompt("How does Mini UPS work during brownouts?") }
+                        { label: `Apply ${rec}`, fn: () => openApplyModal(rec) }
                     ]
                 };
             }
 
-            // 5. All plans & pricing
-            if (/\b(plan|plans|price|prices|pricing|rate|rates|pila|magkano|mano|tagpila|gurano|pira|mbps|speed|package|promo)\b/i.test(q)) {
-                markTopic("all_plans");
+            if (analysis.hasSetupOrUpsIntent && !analysis.hasPlanIntent) {
+                if (/\b(ups|mini ups|brownout|blackout|kuryente|battery)\b/i.test(q)) AI_STATE.wantsUps = true;
+                markTopic("setup_ups");
                 return {
-                    thought: `Listing all 6 unlimited fiber plans clearly in English and guiding the user to pick based on device count.`,
-                    text: `${greetName}${phNote}Here are our **6 Unlimited Fiber Plans** (free basic router + free use until the 20th):\n\n• **Basic (15 Mbps):** ₱499/mo • 5–7 devices • Install from ₱1,800*\n• **Family (20 Mbps):** ₱699/mo • 8–10 devices • Install from ₱1,800*\n• **Gamer (30 Mbps):** ₱899/mo • 12–15 devices • Install from ₱2,000*\n• **Premium (40 Mbps):** ₱1,099/mo • 15+ devices • Install from ₱2,000*\n• **Business (50 Mbps):** ₱1,299/mo • 20+ devices • Install from ₱2,500*\n• **VIP Ultimate (100 Mbps):** ₱1,899/mo • 30+ devices + **FREE Mini UPS**`,
-                    guide: AI_VISUAL_GUIDES.plans,
-                    actions: [
-                        { label: "Apply Basic (₱499)", fn: () => openApplyModal("Basic") },
-                        { label: "Apply Family (₱699)", fn: () => openApplyModal("Family") },
-                        { label: "Apply Gamer (₱899)", fn: () => openApplyModal("Gamer") }
-                    ]
-                };
-            }
-
-            // 6. Brownout & Mini UPS
-            if (/\b(brownout|blackout|power|outage|kuryente|ups|mini ups|backup|battery)\b/i.test(q)) {
-                AI_STATE.wantsUps = true;
-                markTopic("ups");
-                return {
-                    thought: `User asked about power outages/brownouts. Explaining how fiber stays active and how Mini UPS keeps home Wi-Fi running.`,
-                    text: `${greetName}${phNote}During power outages, the main fiber line stays active, while your home router needs power to broadcast Wi-Fi.\n\n**How to stay online:**\n• Add a **Mini UPS (+₱500 to install)**—or get it **FREE on VIP Ultimate**.\n• Plug your router into the Mini UPS so phones and laptops keep working during brownouts.`,
-                    guide: AI_VISUAL_GUIDES.ups,
+                    thought: `${analysisSummary} Analyzed power/setup question -> showing router & Mini UPS setup guide.`,
+                    text: `${greetName}${phNote}Here is how router setup and brownout backup work:\n\n• **Mini UPS:** Optional **+₱500** on installation, or **FREE on VIP Ultimate**, keeping your router powered during brownouts.\n• **Placement:** Keep your router elevated and away from thick concrete walls for wider coverage.`,
+                    guide: AI_VISUAL_GUIDES.setup_ups,
                     actions: [
                         { label: "Apply with Mini UPS", fn: () => { openApplyModal(AI_STATE.selectedPlan || "Basic"); document.getElementById("addUps").checked = true; } }
                     ]
                 };
             }
 
-            // 7. Billing, 20th, Installation & Coverage
-            if (/\b(bill|billing|due|20|20th|pay|payment|bayad|gcash|maya|bank|install|installation|taod|kabit|area|areas|coverage|location|asa|saan|sadino|diin|tubod|san vicente|patudan|pualas)\b/i.test(q)) {
+            // 4. Plans, pricing, or specific plan (shows plans guide image)
+            if (analysis.hasPlanIntent) {
+                const planKey = AI_STATE.selectedPlan || "Basic";
+                const p = PLAN_CATALOG[planKey];
+                const specificMention = /\b(basic|499|15\s*mbps|family|699|20\s*mbps|gamer|899|30\s*mbps|premium|1099|40\s*mbps|business|1299|50\s*mbps|vip|1899|100\s*mbps)\b/i.test(q);
+                markTopic("plans");
+
+                if (specificMention) {
+                    return {
+                        thought: `${analysisSummary} Focused on ${planKey} plan details -> showing plans guide.`,
+                        text: `${greetName}${phNote}**${planKey} (${p.speed} — ${p.price})** includes pure unlimited data and a free basic Wi-Fi router.\n\n**Details:**\n• Capacity: **${p.devices}**\n• Starting Install: **${p.install}**\n• Billing: Free use until the **20th** of the month.`,
+                        guide: AI_VISUAL_GUIDES.plans,
+                        actions: [
+                            { label: `Apply ${planKey}`, fn: () => openApplyModal(planKey) }
+                        ]
+                    };
+                }
+
+                return {
+                    thought: `${analysisSummary} Listed all fiber plans & speeds -> showing plans guide.`,
+                    text: `${greetName}${phNote}Here are our **6 Unlimited Fiber Plans** (free use until the **20th**):\n\n• **Basic (15 Mbps):** ₱499/mo • 5–7 devices • Install from ₱1,800*\n• **Family (20 Mbps):** ₱699/mo • 8–10 devices • Install from ₱1,800*\n• **Gamer (30 Mbps):** ₱899/mo • 12–15 devices • Install from ₱2,000*\n• **Premium (40 Mbps):** ₱1,099/mo • 15+ devices • Install from ₱2,000*\n• **Business (50 Mbps):** ₱1,299/mo • 20+ devices • Install from ₱2,500*\n• **VIP Ultimate (100 Mbps):** ₱1,899/mo • 30+ devices + **FREE Mini UPS**`,
+                    guide: AI_VISUAL_GUIDES.plans,
+                    actions: [
+                        { label: "Apply Basic (₱499)", fn: () => openApplyModal("Basic") },
+                        { label: "Apply Family (₱699)", fn: () => openApplyModal("Family") }
+                    ]
+                };
+            }
+
+            // 5. Apply / Billing / Coverage (no extra image unless plans/troubleshooting/setup)
+            if (/\b(apply|avail|magpakabit|pataod|pakabit|bill|billing|due|20|20th|pay|payment|bayad|gcash|maya|bank|area|areas|coverage|asa|saan|tubod|san vicente|patudan|pualas)\b/i.test(q)) {
                 markTopic("billing_coverage");
-                const areaNote = AI_STATE.selectedArea ? ` We serve **${AI_STATE.selectedArea}** in Tubod.` : " Active areas include **San Vicente**, **Patudan**, and **Pualas** in Tubod.";
+                const chosenPlan = AI_STATE.selectedPlan || "Basic";
+                const areaNote = AI_STATE.selectedArea ? ` in **${AI_STATE.selectedArea}**` : " in **San Vicente**, **Patudan**, and **Pualas** (Tubod)";
 
                 return {
-                    thought: `Answering billing/installation/coverage question clearly in English with step-by-step guidance.`,
-                    text: `${greetName}${phNote}${areaNote}\n\n**Key Rules & Steps:**\n• **Installation:** Takes **1–3 business days** after confirmation (starting rates ₱1,800*–₱2,500* based on drop-cable distance).\n• **20th Billing Cycle:** Pay only the install fee upfront; enjoy **free usage until the 20th**.\n• **Payment Channels:** GCash/Maya, Online Bank (InstaPay), or Cash at Ramirez Family House.`,
-                    guide: AI_VISUAL_GUIDES.onboarding,
+                    thought: `${analysisSummary} Answered billing/coverage/application question directly without adding an unrequested guide image.`,
+                    text: `${greetName}${phNote}We serve${areaNote} with **1–3 days** standard installation.\n\n**How It Works:**\n• Pay only the installation fee upfront; enjoy **free internet until the 20th**.\n• Monthly billing is every **20th** via GCash/Maya, InstaPay, or Ramirez Family House.`,
+                    guide: null,
                     actions: [
-                        { label: "Apply Online", fn: () => openApplyModal(AI_STATE.selectedPlan || "Basic") },
-                        { label: "Client Portal", fn: () => { window.location.href = "client.html"; } }
+                        { label: `Apply ${chosenPlan}`, fn: () => openApplyModal(chosenPlan) }
                     ]
                 };
             }
 
-            // 8. Troubleshooting
-            if (/\b(slow|hinay|mabagal|los|red light|blink|no internet|walay internet|walang internet|putol|lag|ping)\b/i.test(q)) {
-                markTopic("troubleshoot");
-                return {
-                    thought: `Providing a clear, safe diagnostic guide for slow speed or LOS/connection issues.`,
-                    text: `${greetName}${phNote}Here is how to troubleshoot step-by-step:\n\n1. **Power cycle:** Unplug the router for **30 seconds**, then plug it back in and wait 2 minutes.\n2. **Check indicator lights:** If a red **LOS** light blinks, there is a fiber signal issue on the line.\n3. **Contact local support:** Text or call **0946-895-3577** with your **Full Name** and **Barangay**.`,
-                    guide: AI_VISUAL_GUIDES.devices,
-                    actions: [
-                        { label: "Message Support", fn: () => window.open("https://wa.me/639468953577", "_blank", "noopener") }
-                    ]
-                };
-            }
-
-            // 9. Math helper
+            // 6. Math helper (no extra image)
             const mathAns = evaluateSafeMath(q);
             if (mathAns !== null) {
                 markTopic("math");
                 return {
-                    thought: `Evaluated arithmetic expression safely -> ${mathAns}.`,
-                    text: `${greetName}${phNote}The calculated result is **${mathAns}**. If you are budgeting monthly bills or installation fees, let me know your plan and I can help break it down.`,
-                    guide: AI_VISUAL_GUIDES.plans
+                    thought: `${analysisSummary} Computed safe arithmetic result (${mathAns}) without adding an unrelated image.`,
+                    text: `${greetName}${phNote}The result is **${mathAns}**. Let me know if you're calculating monthly plan costs or device capacity.`,
+                    guide: null
                 };
             }
 
-            // 10. Thoughtful & Wise General Guidance Fallback
+            // 7. General analyzed question fallback (no image unless asked about plans/troubleshooting/setup)
             const topicLabel = rawQuery.replace(/[?!.]+$/g, "").trim();
-            const turnNum = AI_STATE.history.filter(m => m.sender === "user").length;
-            const guidesList = [AI_VISUAL_GUIDES.plans, AI_VISUAL_GUIDES.onboarding, AI_VISUAL_GUIDES.devices, AI_VISUAL_GUIDES.ups];
-            const chosenGuide = guidesList[turnNum % guidesList.length];
-
             return {
-                thought: `Analyzed "${topicLabel}" (${isPh ? "Filipino input -> English response" : "English input"}) and formed a practical next-step guide.`,
-                text: `${greetName}${phNote}I've thought through your question about **"${topicLabel}"**.\n\n**How I can guide you next:**\n• If it's about **plans or pricing**, options start at **₱499/mo (15 Mbps)** up to **₱1,899/mo (100 Mbps)** with free use until the **20th**.\n• If it's about **setup, coverage, or brownouts**, I can walk you through the exact steps or connect you with support at **0946-895-3577**.`,
-                guide: chosenGuide,
+                thought: `${analysisSummary} Analyzed "${topicLabel}" and provided clear guidance without adding an image since plans, troubleshooting, or setup weren't requested.`,
+                text: `${greetName}${phNote}I analyzed your question about **"${topicLabel}"** (${analysis.focusAreas.join(", ")}).\n\n**How to proceed:**\n• Ask about **plans & prices** if you want speed/tier recommendations.\n• Ask about **troubleshooting** if your connection or lights need checking.\n• Or call/text **0946-895-3577** for direct assistance.`,
+                guide: null,
                 actions: [
-                    { label: "View Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") },
-                    { label: "Apply Now", fn: () => openApplyModal(AI_STATE.selectedPlan || "Basic") }
+                    { label: "Ask About Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") },
+                    { label: "Ask Troubleshooting", fn: () => sendQuickPrompt("Hinay ang internet at nag-blink ang red light, paano ayusin?") }
                 ]
             };
         }
@@ -3738,12 +3730,12 @@
 
             if (AI_STATE.history.length === 0) {
                 const welcomePayload = {
-                    thought: "Starting in English as default while ready to understand Filipino questions and provide visual guides.",
-                    text: "Hello! Welcome to **N'RTECH Messaging AI**. My default language is **English**, and I also understand **Filipino** (Tagalog, Taglish, Bisaya, and more). Every answer includes a visual guide and clear next steps.",
-                    guide: AI_VISUAL_GUIDES.plans,
+                    thought: "Initialized English-default messaging AI that understands Filipino and shows guide images only for plans, troubleshooting, and setup/UPS.",
+                    text: "Hello! Welcome to **N'RTECH Messaging AI**. My default language is **English**, and I also understand **Filipino**.\n\nI analyze your questions and show visual guides when you ask about **plans**, **troubleshooting**, or **router/UPS setup**.",
+                    guide: null,
                     actions: [
                         { label: "See Fiber Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") },
-                        { label: "How Billing Works", fn: () => sendQuickPrompt("How does billing on the 20th work?") }
+                        { label: "Troubleshoot Line", fn: () => sendQuickPrompt("Hinay ang internet at nag-blink ang red light, paano ayusin?") }
                     ]
                 };
                 AI_STATE.history.push({ sender: "bot", payload: welcomePayload });
@@ -3773,7 +3765,7 @@
                     .replace(/&/g, "&amp;")
                     .replace(/</g, "&lt;")
                     .replace(/>/g, "&gt;");
-                innerHtml += `<div class="ai-thought-pill"><i class="fas fa-lightbulb"></i> <strong>Thought:</strong> ${safeThought}</div>`;
+                innerHtml += `<div class="ai-thought-pill"><i class="fas fa-microchip"></i> <strong>Analysis:</strong> ${safeThought}</div>`;
             }
 
             const safeText = rawText
@@ -3784,6 +3776,7 @@
 
             innerHtml += `<div>${safeText}</div>`;
 
+            // Only render visual guide card when payload.guide is present (plans, troubleshooting, setup/UPS)
             if (sender === "bot" && isObj && payload.guide) {
                 const safeTitle = payload.guide.title
                     .replace(/&/g, "&amp;")
@@ -3843,7 +3836,7 @@
 
             if (saveToHistory) {
                 const storedPayload = sender === "bot" && isObj
-                    ? { thought: payload.thought, text: rawText, guide: payload.guide }
+                    ? { thought: payload.thought, text: rawText, guide: payload.guide || null }
                     : rawText;
                 AI_STATE.history.push({ sender, payload: storedPayload });
                 saveAiMemory();
@@ -3903,7 +3896,6 @@
             AI_STATE.wantsUps = false;
             AI_STATE.lastTopic = null;
             AI_STATE.understoodFilipino = false;
-            AI_STATE.answeredTopics = [];
             AI_STATE.history = [];
             sessionStorage.removeItem(AI_STORAGE_KEY);
             renderHistoryFromMemory();
