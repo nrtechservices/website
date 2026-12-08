@@ -87,14 +87,14 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 22px;
+            gap: 20px;
         }
 
         .nav-links a:not(.btn-client) {
             text-decoration: none;
             color: var(--text-dark);
             font-weight: 600;
-            font-size: 0.94rem;
+            font-size: 0.93rem;
             position: relative;
             transition: color 0.2s;
         }
@@ -228,7 +228,7 @@
             justify-content: center;
         }
 
-        /* --- HERO SECTION (CLEAN & CENTERED ON LOGO) --- */
+        /* --- HERO SECTION --- */
         .hero {
             background: radial-gradient(circle at top center, #fffdf9 0%, #f5ead6 100%);
             padding: 58px 5% 86px;
@@ -309,7 +309,7 @@
             gap: 24px;
             max-width: 1120px;
             margin: -46px auto 0;
-            padding: 0 5% 50px;
+            padding: 0 5% 44px;
         }
 
         .feature-box {
@@ -350,10 +350,116 @@
             color: var(--text-muted);
         }
 
+        /* --- CONTINUOUS AUTO-SCROLLING INTERNET PHOTO SHOWCASE (NO NEXT/PREV BUTTONS) --- */
+        .showcase-section {
+            padding: 18px 0 68px;
+            overflow: hidden;
+        }
+
+        .showcase-header-wrap {
+            padding: 0 5%;
+        }
+
+        .photo-marquee-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 8px 0;
+            mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        }
+
+        .photo-marquee-track {
+            display: flex;
+            gap: 22px;
+            width: max-content;
+            animation: autoPhotoScroll 38s linear infinite;
+        }
+
+        .photo-marquee-wrapper:hover .photo-marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes autoPhotoScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .photo-reel-card {
+            position: relative;
+            width: 390px;
+            height: 265px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-md);
+            flex-shrink: 0;
+            background: #18181b;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .photo-reel-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .photo-reel-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-reel-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .photo-reel-caption {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 15, 18, 0.92) 0%, rgba(15, 15, 18, 0.35) 55%, rgba(15, 15, 18, 0.05) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            color: var(--white);
+            text-align: left;
+        }
+
+        .photo-reel-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            width: fit-content;
+            margin-bottom: 8px;
+        }
+
+        .photo-reel-caption h3 {
+            font-size: 1.15rem;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        .photo-reel-caption p {
+            font-size: 0.83rem;
+            color: #e4e4e7;
+            line-height: 1.45;
+        }
+
         /* --- SHARED SECTION HEADERS --- */
         .section-header {
             text-align: center;
-            max-width: 700px;
+            max-width: 720px;
             margin: 0 auto 40px;
         }
 
@@ -381,7 +487,7 @@
             font-size: 1rem;
         }
 
-        /* --- ABOUT & SERVICE STATEMENT --- */
+        /* --- ABOUT, SERVICE STATEMENT & VALUE GUIDE --- */
         .about-section {
             padding: 75px 5%;
             background: var(--white);
@@ -459,6 +565,43 @@
         .about-card p {
             color: var(--text-muted);
             font-size: 0.93rem;
+        }
+
+        .comparison-table-wrap {
+            max-width: 1120px;
+            margin: 34px auto 0;
+            background: var(--bg-light);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            overflow-x: auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.92rem;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .comparison-table th {
+            background: #f4f4f5;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .comparison-table th.highlight-col,
+        .comparison-table td.highlight-col {
+            background: var(--primary-soft);
+            color: var(--text-dark);
+            font-weight: 600;
         }
 
         .stats-strip {
@@ -835,7 +978,7 @@
             text-align: left;
         }
 
-        /* --- SUBSCRIBER REVIEWS (EXPANDED + INTERACTIVE FILTER) --- */
+        /* --- SUBSCRIBER REVIEWS --- */
         .testimonials-section {
             padding: 78px 5%;
             background: var(--white);
@@ -1434,7 +1577,7 @@
             background: var(--primary-dark);
         }
 
-        /* --- LIVE SUPPORT AI CHAT WIDGET --- */
+        /* --- CLEAN PHONE-FITTED TALKING AI CHAT WIDGET WITH NON-REPEATING SCROLLING BACKGROUND --- */
         .ai-chat-fab {
             position: fixed;
             bottom: 22px;
@@ -1462,8 +1605,8 @@
         }
 
         .ai-chat-dot {
-            width: 9px;
-            height: 9px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: #22c55e;
             display: inline-block;
@@ -1471,94 +1614,298 @@
 
         .ai-chat-window {
             position: fixed;
-            bottom: 84px;
-            right: 22px;
-            width: 365px;
-            max-width: calc(100vw - 28px);
-            height: 490px;
-            max-height: calc(100vh - 110px);
-            background: var(--white);
-            border: 1px solid var(--border-subtle);
-            border-radius: 20px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-            z-index: 2200;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            background: rgba(18, 18, 22, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 3000;
             display: none;
-            flex-direction: column;
-            overflow: hidden;
-            animation: springPop 0.25s ease-out;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
         }
 
         .ai-chat-window.open {
             display: flex;
         }
 
+        /* Phone-proportioned clean frame */
+        .ai-phone-shell {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            height: 100dvh;
+            max-height: 920px;
+            background: #fffdf9;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(212, 154, 55, 0.28);
+        }
+
+        @media (min-width: 480px) {
+            .ai-phone-shell {
+                height: min(92dvh, 840px);
+                border-radius: 28px;
+            }
+        }
+
+        /* Smooth non-repeating vertical background scroll (different from promo ad marquee) */
+        .ai-bg-scroller {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.72;
+        }
+
+        .ai-bg-strip {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            width: 100%;
+            animation: aiVerticalScroll 44s linear infinite;
+        }
+
+        @keyframes aiVerticalScroll {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-66.666%); }
+        }
+
+        .ai-bg-panel {
+            width: 100%;
+            height: 540px;
+            object-fit: cover;
+            display: block;
+            flex-shrink: 0;
+        }
+
         .ai-chat-header {
-            background: var(--text-dark);
-            color: var(--white);
-            padding: 14px 16px;
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 12px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 2px solid var(--primary);
+            border-bottom: 1px solid var(--border-subtle);
+            gap: 8px;
         }
 
         .ai-chat-title {
             display: flex;
             align-items: center;
             gap: 10px;
+            min-width: 0;
         }
 
         .ai-chat-avatar {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: var(--primary);
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: var(--white);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .ai-header-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .ai-ctrl-btn {
+            background: #f4f4f5;
+            border: 1px solid #e4e4e7;
+            color: var(--text-dark);
+            height: 34px;
+            padding: 0 10px;
+            border-radius: 9px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+        .ai-ctrl-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .ai-ctrl-btn.active-voice {
+            background: #dcfce7;
+            border-color: #86efac;
+            color: #166534;
+        }
+
+        .ai-context-strip {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 248, 235, 0.88);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(212, 154, 55, 0.2);
+            padding: 6px 16px;
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .ai-chat-body {
+            position: relative;
+            z-index: 1;
             flex: 1;
-            padding: 14px;
+            padding: 16px 14px;
             overflow-y: auto;
-            background: #f8fafc;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
+        .ai-msg-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            max-width: 86%;
+        }
+
+        .ai-msg-group.bot { align-self: flex-start; }
+        .ai-msg-group.user { align-self: flex-end; }
+
         .ai-msg {
-            max-width: 85%;
-            padding: 10px 13px;
-            border-radius: 14px;
-            font-size: 0.88rem;
-            line-height: 1.5;
+            max-width: 100%;
+            padding: 11px 14px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.52;
             white-space: pre-line;
+            word-wrap: break-word;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
         }
 
         .ai-msg.bot {
-            background: var(--white);
+            background: rgba(255, 255, 255, 0.95);
             color: var(--text-dark);
-            border: 1px solid var(--border-subtle);
-            align-self: flex-start;
+            border: 1px solid rgba(228, 228, 231, 0.9);
             border-bottom-left-radius: 4px;
         }
 
         .ai-msg.user {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: var(--white);
-            align-self: flex-end;
             border-bottom-right-radius: 4px;
             font-weight: 500;
         }
 
+        .ai-msg-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ai-speak-mini {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid #e4e4e7;
+            color: var(--text-muted);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .ai-speak-mini:hover {
+            color: var(--primary-dark);
+            border-color: var(--primary);
+        }
+
+        .ai-action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .ai-action-btn {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark);
+            border: 1px solid var(--primary);
+            padding: 6px 11px;
+            border-radius: 9px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+        .ai-action-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .ai-typing {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid #e4e4e7;
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+        }
+
+        .ai-typing span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: aiBounce 1.2s infinite ease-in-out;
+        }
+
+        .ai-typing span:nth-child(2) { animation-delay: 0.15s; }
+        .ai-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes aiBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .ai-bottom-dock {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-subtle);
+            padding: 8px 12px 12px;
+        }
+
         .ai-quick-prompts {
-            padding: 8px 12px;
-            background: var(--white);
-            border-top: 1px solid #f1f5f9;
+            padding-bottom: 8px;
             display: flex;
             gap: 6px;
             overflow-x: auto;
@@ -1575,10 +1922,11 @@
             color: var(--text-dark);
             padding: 5px 11px;
             border-radius: 999px;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 600;
             white-space: nowrap;
             cursor: pointer;
+            transition: all 0.2s;
         }
 
         .ai-chip:hover {
@@ -1587,38 +1935,57 @@
         }
 
         .ai-chat-footer {
-            padding: 10px 12px;
-            background: var(--white);
-            border-top: 1px solid var(--border-subtle);
             display: flex;
-            gap: 8px;
+            gap: 7px;
+            align-items: center;
         }
 
         .ai-chat-input {
             flex: 1;
-            padding: 10px 12px;
+            min-width: 0;
+            padding: 11px 13px;
+            background: #f8fafc;
             border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 0.88rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
             color: var(--text-dark);
         }
 
         .ai-chat-input:focus {
+            background: var(--white);
             outline: none;
             border-color: var(--primary);
         }
 
+        .ai-mic-btn,
         .ai-chat-send {
-            background: var(--primary);
-            color: var(--white);
             border: none;
-            width: 38px;
-            border-radius: 10px;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .ai-mic-btn {
+            background: #f4f4f5;
+            border: 1px solid #d4d4d8;
+            color: var(--primary-dark);
+        }
+
+        .ai-mic-btn.listening {
+            background: #dc2626;
+            color: var(--white);
+            border-color: #ef4444;
+        }
+
+        .ai-chat-send {
+            background: var(--primary);
+            color: var(--white);
         }
 
         .ai-chat-send:hover {
@@ -1681,6 +2048,7 @@
             .mobile-menu-btn { display: inline-flex; }
             .calc-result { flex-direction: column; text-align: center; }
             .statement-banner { flex-direction: column; padding: 22px 20px; }
+            .photo-reel-card { width: 310px; height: 225px; }
         }
 
         @media (max-width: 600px) {
@@ -1723,7 +2091,7 @@
             <a href="#coverage" onclick="closeMobileDrawer()"><i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> Coverage Areas</a>
             <a href="#faq" onclick="closeMobileDrawer()"><i class="fas fa-question-circle" style="color:var(--primary)"></i> FAQ & Rewards</a>
             <button type="button" class="drawer-action" onclick="closeMobileDrawer(); toggleAiChat(true);">
-                <i class="fas fa-robot" style="color:var(--primary)"></i> Ask Live AI Support
+                <i class="fas fa-robot" style="color:var(--primary)"></i> Talking AI Chat
             </button>
             <a href="tel:09468953577" onclick="closeMobileDrawer()"><i class="fas fa-phone-alt" style="color:var(--primary)"></i> Call / Text Support</a>
             <button type="button" class="drawer-action drawer-apply" onclick="closeMobileDrawer(); openApplyModal('Basic');">
@@ -1733,7 +2101,7 @@
         </div>
     </div>
 
-    <!-- HERO SECTION (NO TOP BAR, NO BADGE ABOVE LOGO) -->
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
         <div class="logo-frame">
             <img src="logo.png" alt="N'RTECH Logo" class="hero-logo">
@@ -1769,7 +2137,114 @@
         </div>
     </section>
 
-    <!-- ABOUT, SERVICE STATEMENT & METRICS -->
+    <!-- CONTINUOUS AUTO-SCROLLING INTERNET PHOTO SHOWCASE (NO NEXT/PREV BUTTONS) -->
+    <section class="showcase-section" id="showcase">
+        <div class="showcase-header-wrap">
+            <div class="section-header" style="margin-bottom: 24px;">
+                <span class="section-eyebrow">Fiber Lifestyle & Network</span>
+                <h2 class="section-title">Fast Internet for Every Screen</h2>
+                <p class="section-subtitle">Smoothly auto-scrolling showcase—tap any photo card to apply for that setup.</p>
+            </div>
+        </div>
+
+        <div class="photo-marquee-wrapper" aria-label="Auto-scrolling internet showcase">
+            <div class="photo-marquee-track">
+                <!-- SET 1 -->
+                <div class="photo-reel-card" onclick="openApplyModal('Basic')">
+                    <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80" alt="High-speed fiber optic patch cables in data network" loading="lazy">
+                    <div class="photo-reel-caption">
+                        <span class="photo-reel-badge"><i class="fas fa-bolt"></i> Pure Optical Fiber</span>
+                        <h3>True Light-Speed Fiber Backbone</h3>
+                        <p>Low-latency fiber lines built for consistent speeds day and night.</p>
+                    </div>
+                </div>
+
+                <div class="photo-reel-card" onclick="openApplyModal('Family')">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Family and students using laptops and Wi-Fi at home" loading="lazy">
+                    <div class="photo-reel-caption">
+                        <span class="photo-reel-badge"><i class="fas fa-home"></i> Home & Online Class</span>
+                        <h3>Buffer-Free Video Calls & Study</h3>
+                        <p>Keep 8–10 phones, tablets, and laptops online starting at ₱699/mo.</p>
+                    </div>
+                </div>
+
+                <div class="photo-reel-card" onclick="openApplyModal('Gamer')">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80" alt="Competitive online gaming setup with low latency internet" loading="lazy">
+                    <div class="photo-reel-caption">
+                        <span class="photo-reel-badge"><i class="fas fa-gamepad"></i> Gamer Priority</span>
+                        <h3>Low Ping for Mobile & PC Gaming</h3>
+                        <p>Steady 30 Mbps routing for ranked matches and 4K streaming.</p>
+                    </div>
+                </div>
+
+                <div class="photo-reel-card" onclick="openApplyModal('Business')">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Small retail business using digital payments and high-speed Wi-Fi" loading="lazy">
+                    <div class="photo-reel-caption">
+                        <span class="photo-reel-badge"><i class="fas fa-briefcase"></i> Business & POS</span>
+                        <h3>24/7 Connectivity for Shops & CCTV</h3>
+                        <p>Dependable 50 Mbps fiber for stores, e-wallets, and cloud tools.</p>
+                    </div>
+                </div>
+
+                <div class="photo-reel-card" onclick="openApplyModal('VIP ULTIMATE')">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80" alt="Enterprise server rack and fiber network equipment" loading="lazy">
+                    <div class="photo-reel-caption">
+                        <span class="photo-reel-badge"><i class="fas fa-crown"></i> VIP 100 Mbps</span>
+                        <h3>Flagship Speed + Free Mini UPS</h3>
+                        <p>Stay connected even during brownouts with 100 Mbps VIP power.</p>
+                    </div>
+                </div>
+
+                <!-- DUPLICATE SET FOR SEAMLESS INFINITE AUTO-SCROLL -->
+                <div class="photo-reel-card" onclick="openApplyModal('Basic')">
+                    <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80" alt="High-speed fiber optic patch cables in data network" loading="lazy">
+                    <div class="photo-reel-caption">
+                        <span class="photo-reel-badge"><i class="fas fa-bolt"></i> Pure Optical Fiber</span>
+                        <h3>True Light-Speed Fiber Backbone</h3>
+                        <p>Low-latency fiber lines built for consistent speeds day and night.</p>
+                    </div>
+                </div>
+
+                <div class="photo-reel-card" onclick="openApplyModal('Family')">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Family and students using laptops and Wi-Fi at home" loading="lazy">
+                    <div class="photo-reel-caption">
+                        <span class="photo-reel-badge"><i class="fas fa-home"></i> Home & Online Class</span>
+                        <h3>Buffer-Free Video Calls & Study</h3>
+                        <p>Keep 8–10 phones, tablets, and laptops online starting at ₱699/mo.</p>
+                    </div>
+                </div>
+
+                <div class="photo-reel-card" onclick="openApplyModal('Gamer')">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80" alt="Competitive online gaming setup with low latency internet" loading="lazy">
+                    <div class="photo-reel-caption">
+                        <span class="photo-reel-badge"><i class="fas fa-gamepad"></i> Gamer Priority</span>
+                        <h3>Low Ping for Mobile & PC Gaming</h3>
+                        <p>Steady 30 Mbps routing for ranked matches and 4K streaming.</p>
+                    </div>
+                </div>
+
+                <div class="photo-reel-card" onclick="openApplyModal('Business')">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Small retail business using digital payments and high-speed Wi-Fi" loading="lazy">
+                    <div class="photo-reel-caption">
+                        <span class="photo-reel-badge"><i class="fas fa-briefcase"></i> Business & POS</span>
+                        <h3>24/7 Connectivity for Shops & CCTV</h3>
+                        <p>Dependable 50 Mbps fiber for stores, e-wallets, and cloud tools.</p>
+                    </div>
+                </div>
+
+                <div class="photo-reel-card" onclick="openApplyModal('VIP ULTIMATE')">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80" alt="Enterprise server rack and fiber network equipment" loading="lazy">
+                    <div class="photo-reel-caption">
+                        <span class="photo-reel-badge"><i class="fas fa-crown"></i> VIP 100 Mbps</span>
+                        <h3>Flagship Speed + Free Mini UPS</h3>
+                        <p>Stay connected even during brownouts with 100 Mbps VIP power.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT, SERVICE STATEMENT, VALUE COMPARISON & METRICS -->
     <section class="about-section" id="about">
         <div class="section-header">
             <span class="section-eyebrow">About & Commitment</span>
@@ -1803,6 +2278,40 @@
                 <h3>Our Vision</h3>
                 <p>To be the most trusted community fiber provider, empowering students, remote workers, and local businesses every day.</p>
             </div>
+        </div>
+
+        <div class="comparison-table-wrap">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th class="highlight-col">N'RTECH Fiber</th>
+                        <th>Typical Prepaid / Mobile Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Data Allowance</strong></td>
+                        <td class="highlight-col">Pure Unlimited Data (No Caps)</td>
+                        <td>Capped GBs or speed throttling</td>
+                    </tr>
+                    <tr>
+                        <td><strong>First Month Billing</strong></td>
+                        <td class="highlight-col">Free use until the 20th</td>
+                        <td>Immediate recurring load/top-up</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Multi-Device & Streaming</strong></td>
+                        <td class="highlight-col">5 to 30+ devices smoothly</td>
+                        <td>Slows down with multiple users</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Loyalty & Referral Perks</strong></td>
+                        <td class="highlight-col">Advance/On-Time Points + ₱100 Referral</td>
+                        <td>Limited or no local loyalty perks</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
 
         <div class="stats-strip">
@@ -1860,7 +2369,6 @@
             <p class="section-subtitle">Unlimited fiber internet with free basic modem/router included.</p>
         </div>
 
-        <!-- INTERACTIVE DEVICE CALCULATOR -->
         <div class="speed-finder-box">
             <label>Not sure which speed fits? Tap your simultaneous device count:</label>
             <div class="calc-btn-group">
@@ -1882,7 +2390,6 @@
             </div>
         </div>
 
-        <!-- CATEGORY FILTER TABS -->
         <div class="plan-filter-bar">
             <button type="button" class="filter-tab active" onclick="filterPlans(this, 'all')">All Plans (6)</button>
             <button type="button" class="filter-tab" onclick="filterPlans(this, 'home')">Home & Family</button>
@@ -1891,7 +2398,6 @@
         </div>
 
         <div class="plans-grid">
-            <!-- 1. BASIC (₱499) -->
             <div class="plan-card popular" data-category="home">
                 <div class="badge">MOST AVAILED PLAN</div>
                 <div>
@@ -1912,7 +2418,6 @@
                 </div>
             </div>
 
-            <!-- 2. FAMILY (₱699) -->
             <div class="plan-card" data-category="home">
                 <div>
                     <i class="fas fa-users plan-icon"></i>
@@ -1932,7 +2437,6 @@
                 </div>
             </div>
 
-            <!-- 3. GAMER (₱899) -->
             <div class="plan-card" data-category="gaming">
                 <div>
                     <i class="fas fa-gamepad plan-icon"></i>
@@ -1952,7 +2456,6 @@
                 </div>
             </div>
 
-            <!-- 4. PREMIUM (₱1,099) -->
             <div class="plan-card" data-category="gaming">
                 <div>
                     <i class="fas fa-rocket plan-icon"></i>
@@ -1972,7 +2475,6 @@
                 </div>
             </div>
 
-            <!-- 5. BUSINESS (₱1,299) -->
             <div class="plan-card" data-category="business">
                 <div>
                     <i class="fas fa-briefcase plan-icon"></i>
@@ -1992,7 +2494,6 @@
                 </div>
             </div>
 
-            <!-- 6. VIP ULTIMATE (₱1,899) -->
             <div class="plan-card vip" data-category="business">
                 <div class="badge">POWERED BY N'RTECH</div>
                 <div>
@@ -2019,7 +2520,7 @@
         </div>
     </section>
 
-    <!-- SUBSCRIBER REVIEWS (6 REVIEWS + FILTER TABS) -->
+    <!-- SUBSCRIBER REVIEWS -->
     <section class="testimonials-section" id="reviews">
         <div class="section-header">
             <span class="section-eyebrow">Community Feedback</span>
@@ -2247,41 +2748,73 @@
         <button type="button" onclick="document.getElementById('promoSticky').style.display='none';" aria-label="Dismiss promo" style="background: transparent; border: none; color: #a1a1aa; cursor: pointer; font-size: 1.25rem; padding: 0 4px;">×</button>
     </div>
 
-    <!-- LIVE SUPPORT AI CHAT WIDGET -->
-    <button type="button" class="ai-chat-fab" id="aiChatFab" onclick="toggleAiChat()" aria-label="Open Live AI Support">
+    <!-- CLEAN PHONE-SIZED TALKING AI CHAT WITH NON-REPEATING SCROLLING BACKGROUND -->
+    <button type="button" class="ai-chat-fab" id="aiChatFab" onclick="toggleAiChat(true)" aria-label="Open Talking AI Chat">
         <span class="ai-chat-dot"></span>
         <i class="fas fa-robot"></i>
-        <span>AI Support</span>
+        <span>AI Assistant</span>
     </button>
 
-    <div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-label="N'RTECH Live Support AI Assistant">
-        <div class="ai-chat-header">
-            <div class="ai-chat-title">
-                <div class="ai-chat-avatar"><i class="fas fa-robot"></i></div>
-                <div>
-                    <div style="font-weight: 700; font-size: 0.94rem;">N'RTECH AI Support</div>
-                    <div style="font-size: 0.75rem; color: #86efac;">● Online • Instant Fiber & Billing Help</div>
+    <div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-modal="true" aria-label="N'RTECH Smart AI Assistant">
+        <div class="ai-phone-shell">
+            <!-- Smooth scrolling background panels (distinct from the #showcase photo marquee) -->
+            <div class="ai-bg-scroller" aria-hidden="true">
+                <div class="ai-bg-strip">
+                    <img class="ai-bg-panel" src="image_generation_content/16969051821303214953" alt="">
+                    <img class="ai-bg-panel" src="image_generation_content/12824798158819492331" alt="">
+                    <img class="ai-bg-panel" src="image_generation_content/14740694845398669068" alt="">
+                    <img class="ai-bg-panel" src="image_generation_content/16969051821303214953" alt="">
+                    <img class="ai-bg-panel" src="image_generation_content/12824798158819492331" alt="">
+                    <img class="ai-bg-panel" src="image_generation_content/14740694845398669068" alt="">
                 </div>
             </div>
-            <button type="button" onclick="toggleAiChat(false)" aria-label="Close AI chat" style="background: none; border: none; color: #d4d4d8; font-size: 1.35rem; cursor: pointer;">×</button>
-        </div>
 
-        <div class="ai-chat-body" id="aiChatBody">
-            <div class="ai-msg bot">Hi! I'm the N'RTECH AI Assistant. Ask me about plans, installation fees, coverage in Tubod, billing on the 20th, Mini UPS brownout backup, or Advance/On-Time Points!</div>
-        </div>
+            <div class="ai-chat-header">
+                <div class="ai-chat-title">
+                    <div class="ai-chat-avatar"><i class="fas fa-robot"></i></div>
+                    <div style="min-width:0;">
+                        <div style="font-weight: 700; font-size: 0.94rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">N'RTECH AI</div>
+                        <div style="font-size: 0.7rem; color: #15803d; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">● Tagalog • Bisaya • English • Voice</div>
+                    </div>
+                </div>
+                <div class="ai-header-controls">
+                    <button type="button" id="aiVoiceToggleBtn" class="ai-ctrl-btn active-voice" onclick="toggleAutoSpeak()" title="Toggle voice">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <button type="button" class="ai-ctrl-btn" onclick="resetAiMemory()" title="Reset memory">
+                        <i class="fas fa-rotate-left"></i>
+                    </button>
+                    <button type="button" class="ai-ctrl-btn" onclick="toggleAiChat(false)" aria-label="Close AI chat" style="background:#fee2e2; border-color:#fecaca; color:#b91c1c;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
 
-        <div class="ai-quick-prompts">
-            <button type="button" class="ai-chip" onclick="sendQuickPrompt('Plans & Prices')">Plans & Prices</button>
-            <button type="button" class="ai-chip" onclick="sendQuickPrompt('Billing & 20th Due Date')">Billing & 20th</button>
-            <button type="button" class="ai-chip" onclick="sendQuickPrompt('Coverage Areas')">Coverage</button>
-            <button type="button" class="ai-chip" onclick="sendQuickPrompt('Brownout & Mini UPS')">Brownout / UPS</button>
-            <button type="button" class="ai-chip" onclick="sendQuickPrompt('Rewards & Points')">Points & Rewards</button>
-        </div>
+            <div class="ai-context-strip">
+                <span id="aiMemorySummary" style="overflow:hidden; text-overflow:ellipsis;">Memory active • Remembers context & past chat</span>
+                <span id="aiLangBadge" style="color: var(--primary-dark); font-weight: 700; flex-shrink:0;">PH / EN</span>
+            </div>
 
-        <form class="ai-chat-footer" onsubmit="handleAiChatSubmit(event)">
-            <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Type your question..." autocomplete="off">
-            <button type="submit" class="ai-chat-send" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
-        </form>
+            <div class="ai-chat-body" id="aiChatBody"></div>
+
+            <div class="ai-bottom-dock">
+                <div class="ai-quick-prompts">
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Kumusta? Unsa na ang mga plans ninyo?')">Kumusta? / Plans</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Paano ang billing sa 20th at install?')">Billing & Install</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('10 devices kami, anong plan bagay?')">10 Devices</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Unsay buhaton kung hinay ang internet o brownout?')">Slow Net / Brownout</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Saan kayo covered sa Tubod?')">Coverage</button>
+                </div>
+
+                <form class="ai-chat-footer" onsubmit="handleAiChatSubmit(event)">
+                    <button type="button" id="aiMicBtn" class="ai-mic-btn" onclick="toggleVoiceInput()" title="Speak" aria-label="Voice input">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Kumusta? Magtanong dito..." autocomplete="off">
+                    <button type="submit" class="ai-chat-send" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
     </div>
 
     <!-- APPLICATION FORM MODAL -->
@@ -2578,11 +3111,13 @@
         }
 
         function openApplyModal(planName) {
+            toggleAiChat(false);
             syncPlanSelection(planName);
             document.getElementById('applyModal').style.display = 'flex';
         }
 
         function openApplyWithArea(areaName) {
+            toggleAiChat(false);
             document.getElementById('clientBarangay').value = areaName;
             openApplyModal(selectedPlan || 'Basic');
         }
@@ -2696,96 +3231,669 @@
             }
         }
 
-        /* --- LIVE SUPPORT AI CHATBOT --- */
-        function toggleAiChat(forceOpen) {
-            const win = document.getElementById('aiChatWindow');
-            const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !win.classList.contains('open');
-            win.classList.toggle('open', shouldOpen);
-            if (shouldOpen) {
-                setTimeout(() => document.getElementById('aiChatInput').focus(), 120);
+        /* --- SMART TALKING AI ASSISTANT (PHILIPPINE LANGUAGES + MEMORY + ANTI-LOOP) --- */
+        const AI_STORAGE_KEY = "nrtech_ai_memory_v2";
+        let aiAutoSpeak = true;
+        let aiRecognition = null;
+        let aiIsListening = false;
+
+        const AI_STATE = {
+            userName: null,
+            selectedPlan: null,
+            selectedArea: null,
+            deviceCount: null,
+            wantsUps: false,
+            lastTopic: null,
+            lastLang: "english",
+            answeredTopics: [],
+            history: []
+        };
+
+        function loadAiMemory() {
+            try {
+                const saved = sessionStorage.getItem(AI_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    Object.assign(AI_STATE, parsed);
+                }
+            } catch (_) {}
+        }
+
+        function saveAiMemory() {
+            try {
+                sessionStorage.setItem(AI_STORAGE_KEY, JSON.stringify({
+                    ...AI_STATE,
+                    history: AI_STATE.history.slice(-28)
+                }));
+            } catch (_) {}
+            updateMemoryBar();
+        }
+
+        function updateMemoryBar() {
+            const el = document.getElementById("aiMemorySummary");
+            if (!el) return;
+            const tags = [];
+            if (AI_STATE.userName) tags.push(AI_STATE.userName);
+            if (AI_STATE.selectedPlan) tags.push(AI_STATE.selectedPlan);
+            if (AI_STATE.selectedArea) tags.push(AI_STATE.selectedArea);
+            if (AI_STATE.deviceCount) tags.push(`${AI_STATE.deviceCount} dev`);
+            if (AI_STATE.lastTopic) tags.push(AI_STATE.lastTopic);
+            el.textContent = tags.length > 0 ? `Context: ${tags.join(" • ")}` : "Memory active • Remembers past chat";
+        }
+
+        function speakAiText(text) {
+            if (!("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            const cleanSpeech = text
+                .replace(/\*\*/g, "")
+                .replace(/₱/g, "pesos ")
+                .replace(/•/g, ". ")
+                .replace(/\n+/g, ". ")
+                .trim();
+
+            const utter = new SpeechSynthesisUtterance(cleanSpeech);
+            utter.rate = 1.02;
+            utter.pitch = 1.0;
+
+            const voices = window.speechSynthesis.getVoices();
+            const preferred = voices.find(v => /fil|tl|ph|en-PH|en-US/i.test(v.lang)) || voices[0];
+            if (preferred) utter.voice = preferred;
+
+            window.speechSynthesis.speak(utter);
+        }
+
+        function toggleAutoSpeak() {
+            aiAutoSpeak = !aiAutoSpeak;
+            const btn = document.getElementById("aiVoiceToggleBtn");
+            if (aiAutoSpeak) {
+                btn.classList.add("active-voice");
+                btn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            } else {
+                btn.classList.remove("active-voice");
+                btn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                if ("speechSynthesis" in window) window.speechSynthesis.cancel();
             }
         }
 
-        function appendAiMessage(text, sender) {
-            const body = document.getElementById('aiChatBody');
-            const bubble = document.createElement('div');
+        function toggleVoiceInput() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                appendAiMessage({
+                    text: "Hindi supported ang microphone sa browser na ito. Pwede kang mag-type sa Tagalog, Bisaya, English, o katutubong wika sa Pilipinas."
+                }, "bot", true, false);
+                return;
+            }
+
+            if (aiIsListening && aiRecognition) {
+                aiRecognition.stop();
+                return;
+            }
+
+            aiRecognition = new SpeechRecognition();
+            aiRecognition.lang = "fil-PH";
+            aiRecognition.interimResults = false;
+            aiRecognition.maxAlternatives = 1;
+
+            const micBtn = document.getElementById("aiMicBtn");
+            aiRecognition.onstart = () => {
+                aiIsListening = true;
+                micBtn.classList.add("listening");
+            };
+            aiRecognition.onend = () => {
+                aiIsListening = false;
+                micBtn.classList.remove("listening");
+            };
+            aiRecognition.onerror = () => {
+                aiIsListening = false;
+                micBtn.classList.remove("listening");
+            };
+            aiRecognition.onresult = (event) => {
+                const spokenText = event.results[0][0].transcript;
+                if (spokenText) {
+                    appendAiMessage(spokenText, "user", true, false);
+                    respondWithAi(spokenText);
+                }
+            };
+
+            aiRecognition.start();
+        }
+
+        function detectPhilippineLanguage(text) {
+            if (/[\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(text)) {
+                return "unsupported_foreign";
+            }
+
+            const lower = ` ${text.toLowerCase().replace(/[?!.,;:()"]/g, " ")} `;
+            const foreignWords = [" hola ", " gracias ", " cuanto cuesta ", " bonjour ", " merci ", " combien ", " guten tag ", " danke ", " ciao ", " obrigado "];
+            if (foreignWords.some(w => lower.includes(w))) {
+                return "unsupported_foreign";
+            }
+
+            const ilokanoWords = [" agyamanak ", " naimbag ", " mano ", " sadino ", " kasano ", " ania ", " wen ", " saan "];
+            const hiligaynonWords = [" tagpila ", " diin ", " paano ", " maayong ", " salamat gid ", " indi ", " huo "];
+            const kapampanganWords = [" magkanu ", " nanu ", " nokarin ", " makananu ", " dakal a salamat ", " mayap "];
+            const bikolWords = [" gurano ", " sain ", " paano ", " marhay ", " dios mabalos "];
+            const warayWords = [" pira ", " diin ", " paunan-o ", " maupay ", " damo nga salamat "];
+
+            const bisayaWords = [
+                " unsa ", " unsay ", " giunsa ", " pila ", " asa ", " naa ", " walay ", " bayad ",
+                " taod ", " kabit ", " kusog ", " hinay ", " kuryente ", " kaayo ", " nimo ", " namo ",
+                " ninyo ", " ko ", " ka ", " pud ", " sab ", " gyud ", " jud ", " bitaw ", " maayong ", " kumusta "
+            ];
+
+            const tagalogWords = [
+                " ano ", " anong ", " paano ", " magkano ", " saan ", " meron ", " mayroon ", " wala ",
+                " bayad ", " kabit ", " mabilis ", " mabagal ", " kuryente ", " po ", " opo ", " ba ",
+                " naman ", " lang ", " ng ", " mga ", " namin ", " naming ", " ninyo ", " kasi ", " dahil ", " kumusta "
+            ];
+
+            if (ilokanoWords.some(w => lower.includes(w))) return "ilokano";
+            if (hiligaynonWords.some(w => lower.includes(w))) return "hiligaynon";
+            if (kapampanganWords.some(w => lower.includes(w))) return "kapampangan";
+            if (bikolWords.some(w => lower.includes(w))) return "bikol";
+            if (warayWords.some(w => lower.includes(w))) return "waray";
+
+            let bScore = 0, tScore = 0;
+            bisayaWords.forEach(w => { if (lower.includes(w)) bScore++; });
+            tagalogWords.forEach(w => { if (lower.includes(w)) tScore++; });
+
+            if (bScore > tScore && bScore > 0) return "bisaya";
+            if (tScore > bScore && tScore > 0) return "tagalog";
+            if (bScore > 0 && tScore > 0) return "taglish_bisaya";
+            return "english";
+        }
+
+        function updateLangBadge(lang) {
+            const codeMap = {
+                bisaya: "BISAYA",
+                tagalog: "TAGALOG",
+                taglish_bisaya: "PH MIX",
+                ilokano: "ILOKANO",
+                hiligaynon: "HILIGAYNON",
+                kapampangan: "KAPAMPANGAN",
+                bikol: "BIKOL",
+                waray: "WARAY",
+                english: "PH / EN"
+            };
+            const el = document.getElementById("aiLangBadge");
+            if (el) el.textContent = codeMap[lang] || "PH / EN";
+        }
+
+        function extractEntitiesFromMessage(text) {
+            const lower = text.toLowerCase();
+
+            const nameMatch = text.match(/(?:my name is|i am|i'm|ako si|ako po si|ngalan ko|pangalan ko ay)\s+([A-Za-zÀ-ÿ]+(?:\s+[A-Za-zÀ-ÿ]+)?)/i);
+            if (nameMatch && nameMatch[1].length >= 2) {
+                AI_STATE.userName = nameMatch[1].trim();
+            }
+
+            if (lower.includes("san vicente")) AI_STATE.selectedArea = "San Vicente";
+            else if (lower.includes("patudan")) AI_STATE.selectedArea = "Patudan";
+            else if (lower.includes("pualas")) AI_STATE.selectedArea = "Pualas";
+            else if (lower.includes("tubod")) AI_STATE.selectedArea = "Tubod";
+
+            const devMatch = lower.match(/(\d+)\s*(device|devices|phone|phones|cp|cellphone|user|users|gadget|gadgets|tv|laptop|pc|unit|units|ka|mga)/i);
+            if (devMatch) {
+                const count = parseInt(devMatch[1], 10);
+                if (!isNaN(count) && count > 0) {
+                    AI_STATE.deviceCount = count;
+                }
+            }
+
+            if (/\b(vip|1899|100\s*mbps)\b/i.test(lower)) AI_STATE.selectedPlan = "VIP ULTIMATE";
+            else if (/\b(business|1299|50\s*mbps)\b/i.test(lower)) AI_STATE.selectedPlan = "Business";
+            else if (/\b(premium|1099|40\s*mbps)\b/i.test(lower)) AI_STATE.selectedPlan = "Premium";
+            else if (/\b(gamer|899|30\s*mbps)\b/i.test(lower)) AI_STATE.selectedPlan = "Gamer";
+            else if (/\b(family|699|20\s*mbps)\b/i.test(lower)) AI_STATE.selectedPlan = "Family";
+            else if (/\b(basic|499|15\s*mbps)\b/i.test(lower)) AI_STATE.selectedPlan = "Basic";
+
+            if (/\b(ups|mini ups|brownout|blackout)\b/i.test(lower)) {
+                AI_STATE.wantsUps = true;
+            }
+        }
+
+        function evaluateSafeMath(expr) {
+            const cleaned = expr
+                .replace(/php|₱|mbps|devices|ka/gi, "")
+                .replace(/×/g, "*")
+                .replace(/÷/g, "/")
+                .trim();
+
+            if (!/^[0-9+\-*/().\s%]+$/.test(cleaned)) return null;
+            if (!/[+\-*/%]/.test(cleaned)) return null;
+
+            try {
+                const result = Function(`"use strict"; return (${cleaned});`)();
+                if (typeof result === "number" && Number.isFinite(result)) {
+                    return Number.isInteger(result) ? String(result) : result.toFixed(2);
+                }
+            } catch (_) {
+                return null;
+            }
+            return null;
+        }
+
+        function getPersonalizedGreeting() {
+            return AI_STATE.userName ? `${AI_STATE.userName}, ` : "";
+        }
+
+        function generateWiseAiReply(rawQuery) {
+            const q = rawQuery.toLowerCase().trim();
+            const lang = detectPhilippineLanguage(rawQuery);
+
+            if (lang === "unsupported_foreign") {
+                return {
+                    text: "Pasensya na! Ang N'RTECH AI ay para sa **English, Tagalog/Taglish, Bisaya/Cebuano, at katutubong wika sa Pilipinas** lamang. Magtanong ka sa Tagalog, Bisaya, o English.",
+                    actions: [
+                        { label: "Tagalog: Plans", fn: () => sendQuickPrompt("Anong plans meron sa N'RTECH?") },
+                        { label: "Bisaya: Plans", fn: () => sendQuickPrompt("Pila ang mga plans sa N'RTECH?") }
+                    ]
+                };
+            }
+
+            AI_STATE.lastLang = lang;
+            updateLangBadge(lang);
+            extractEntitiesFromMessage(rawQuery);
+
+            const namePrefix = getPersonalizedGreeting();
+            const alreadyDiscussed = (topic) => AI_STATE.answeredTopics.includes(topic);
+            const markDiscussed = (topic) => {
+                AI_STATE.lastTopic = topic;
+                if (!AI_STATE.answeredTopics.includes(topic)) {
+                    AI_STATE.answeredTopics.push(topic);
+                }
+            };
+
+            const isFollowUp = /\b(yan|yun|iyon|naman|eh|paano yun|magkano yun|pila na|pila ana|unsay sunod|how about|what about|then|sige|apply na|avail|go na)\b/i.test(q);
+
+            // 1. Kumusta / Greetings / How are you
+            if (/^(kumusta|kamusta|musta|kumusta ka|kamusta ka|musta ka|hi|hello|hey|maayong|naimbag|marhay|maupay|mayap|good morning|good afternoon|good evening)\b/i.test(q)) {
+                const repeated = alreadyDiscussed("greeting");
+                markDiscussed("greeting");
+
+                const ctxNote = AI_STATE.selectedPlan || AI_STATE.selectedArea
+                    ? ` Naka-save na sa memory natin: ${[AI_STATE.selectedPlan, AI_STATE.selectedArea, AI_STATE.deviceCount ? `${AI_STATE.deviceCount} devices` : null].filter(Boolean).join(" • ")}.`
+                    : "";
+
+                if (repeated) {
+                    return {
+                        text: `${namePrefix}ayos pa rin tayo dito at handang sumagot sa anumang tanong mo!${ctxNote} Gusto mo bang i-check ang plans, billing sa ika-20, o mag-apply na?`,
+                        actions: [
+                            { label: "View Plans", fn: () => sendQuickPrompt("Pila ang mga plans?") },
+                            { label: "Apply Now", fn: () => openApplyModal(AI_STATE.selectedPlan || "Basic") }
+                        ]
+                    };
+                }
+
+                return {
+                    text: `Kumusta ${namePrefix}! Maayong adlaw! Maganda ang takbo ng N'RTECH AI ngayon at naaalala ko ang ating pag-uusap.${ctxNote}\n\nPwede kang magtanong tungkol sa:\n• **Fiber Plans (₱499–₱1,899/mo)**\n• **Billing sa ika-20 & Install (1–3 days)**\n• **Coverage sa San Vicente, Patudan, Pualas**\n• **Mini UPS, Points, o general questions**`,
+                    actions: [
+                        { label: "6 Fiber Plans", fn: () => sendQuickPrompt("Pila ang mga plans?") },
+                        { label: "Billing & 20th", fn: () => sendQuickPrompt("Paano ang billing sa 20th?") }
+                    ]
+                };
+            }
+
+            // 2. Direct Apply / Avail
+            if (/\b(apply|avail|magpakabit|pataod|pakabit|register|sign up|pa-install|gusto ko na)\b/i.test(q)) {
+                const chosenPlan = AI_STATE.selectedPlan || "Basic";
+                const chosenArea = AI_STATE.selectedArea;
+                const p = PLAN_CATALOG[chosenPlan];
+                markDiscussed("apply");
+
+                return {
+                    text: `${namePrefix}handa na ang application mo para sa **${chosenPlan} (${p.speed} — ${p.price})**${chosenArea ? ` sa **${chosenArea}**` : ""}.\n• Starting install: **${p.install}** (free basic router)\n• Libre ang gamit hanggang sa **ika-20**.`,
+                    actions: [
+                        {
+                            label: `Open ${chosenPlan} Form`,
+                            fn: () => {
+                                if (chosenArea) openApplyWithArea(chosenArea);
+                                else openApplyModal(chosenPlan);
+                                if (AI_STATE.wantsUps) document.getElementById("addUps").checked = true;
+                            }
+                        }
+                    ]
+                };
+            }
+
+            // 3. Device count sizing
+            const devMatch = q.match(/(\d+)\s*(device|devices|phone|phones|cp|cellphone|user|users|gadget|gadgets|tv|laptop|pc|unit|units|ka|mga)/i);
+            if (devMatch) {
+                const count = parseInt(devMatch[1], 10);
+                let rec = "Basic";
+                if (count >= 25) rec = "VIP ULTIMATE";
+                else if (count >= 18) rec = "Business";
+                else if (count >= 14) rec = "Premium";
+                else if (count >= 10) rec = "Gamer";
+                else if (count >= 8) rec = "Family";
+
+                AI_STATE.selectedPlan = rec;
+                AI_STATE.deviceCount = count;
+                markDiscussed("device_sizing");
+                const p = PLAN_CATALOG[rec];
+
+                return {
+                    text: `${namePrefix}para sa **${count} devices**, ang swak na plan ay **${rec} (${p.speed} — ${p.price})**.\n• Kaya ang **${p.devices}**\n• Starting install: **${p.install}** (free router).`,
+                    actions: [
+                        { label: `Apply ${rec}`, fn: () => openApplyModal(rec) },
+                        { label: "All Plans", fn: () => sendQuickPrompt("Pila ang mga plans?") }
+                    ]
+                };
+            }
+
+            // 4. Specific Plan or Follow-up on Remembered Plan
+            const hasExplicitPlan = /\b(basic|499|15\s*mbps|family|699|20\s*mbps|gamer|899|30\s*mbps|premium|1099|40\s*mbps|business|1299|50\s*mbps|vip|1899|100\s*mbps)\b/i.test(q);
+            if (hasExplicitPlan || (isFollowUp && AI_STATE.selectedPlan && /\b(install|fee|bayad|speed|mbps|ups|details)\b/i.test(q))) {
+                const planKey = AI_STATE.selectedPlan || "Basic";
+                const p = PLAN_CATALOG[planKey];
+                const repeated = alreadyDiscussed(`plan_${planKey}`);
+                markDiscussed(`plan_${planKey}`);
+
+                const upsNote = planKey === "VIP ULTIMATE"
+                    ? "Kasama na ang **FREE Mini UPS**."
+                    : "Pwede magdagdag ng **Mini UPS (+₱500)** para tuloy ang Wi-Fi sa brownout.";
+
+                return {
+                    text: repeated
+                        ? `${namePrefix}sa **${planKey} (${p.speed} — ${p.price})**, installation fee (**${p.install}**) lang ang unang bayad—walang advance monthly bill at libre ang gamit hanggang **ika-20**. ${upsNote}`
+                        : `${namePrefix}detalye ng **${planKey} Plan**:\n• Speed: **${p.speed}** (Pure Unlimited, no cap)\n• Monthly: **${p.price}** (${p.devices})\n• Starting Install: **${p.install}** (free basic router)\n• ${upsNote}`,
+                    actions: [{ label: `Apply ${planKey}`, fn: () => openApplyModal(planKey) }]
+                };
+            }
+
+            // 5. All Plans & Pricing
+            if (/\b(plan|plans|price|prices|pricing|rate|rates|pila|magkano|mano|tagpila|gurano|pira|mbps|speed|package|promo)\b/i.test(q)) {
+                const repeated = alreadyDiscussed("all_plans");
+                markDiscussed("all_plans");
+
+                return {
+                    text: repeated
+                        ? `${namePrefix}buod ng mga plans:\n• **Basic (15 Mbps):** ₱499/mo\n• **Family (20 Mbps):** ₱699/mo\n• **Gamer (30 Mbps):** ₱899/mo\n• **Premium (40 Mbps):** ₱1,099/mo\n• **Business (50 Mbps):** ₱1,299/mo\n• **VIP Ultimate (100 Mbps):** ₱1,899/mo + FREE Mini UPS\n\nIlang devices ang gagamit sa inyo?`
+                        : `${namePrefix}mga **Pure Unlimited Fiber Plans** sa N'RTECH (free router + libre hanggang ika-20):\n\n1. **Basic:** 15 Mbps — **₱499/mo** (5–7 dev | Install from ₱1,800*)\n2. **Family:** 20 Mbps — **₱699/mo** (8–10 dev | Install from ₱1,800*)\n3. **Gamer:** 30 Mbps — **₱899/mo** (12–15 dev | Install from ₱2,000*)\n4. **Premium:** 40 Mbps — **₱1,099/mo** (15+ dev | Install from ₱2,000*)\n5. **Business:** 50 Mbps — **₱1,299/mo** (20+ dev | Install from ₱2,500*)\n6. **VIP Ultimate:** 100 Mbps — **₱1,899/mo** + **FREE Mini UPS**`,
+                    actions: [
+                        { label: "Apply Basic", fn: () => openApplyModal("Basic") },
+                        { label: "Apply Family", fn: () => openApplyModal("Family") },
+                        { label: "Apply Gamer", fn: () => openApplyModal("Gamer") }
+                    ]
+                };
+            }
+
+            // 6. Coverage Areas
+            if (/\b(area|areas|coverage|location|asa|saan|sadino|diin|nokarin|sain|tubod|san vicente|patudan|pualas|barangay|purok|available)\b/i.test(q)) {
+                markDiscussed("coverage");
+                if (AI_STATE.selectedArea && ["San Vicente", "Patudan", "Pualas"].includes(AI_STATE.selectedArea)) {
+                    const area = AI_STATE.selectedArea;
+                    return {
+                        text: `${namePrefix}oo, may linya ang N'RTECH Fiber sa **${area}, Tubod**. Pwede ka nang mag-apply para ma-check ang pinakamalapit na NAP box sa Purok ninyo.`,
+                        actions: [{ label: `Apply sa ${area}`, fn: () => openApplyWithArea(area) }]
+                    };
+                }
+
+                return {
+                    text: `${namePrefix}covered areas sa Tubod, Lanao del Norte:\n• **San Vicente**\n• **Patudan**\n• **Pualas**\n• At kalapit na bahagi ng **Tubod**.\n\nAling barangay kayo?`,
+                    actions: [
+                        { label: "San Vicente", fn: () => openApplyWithArea("San Vicente") },
+                        { label: "Patudan", fn: () => openApplyWithArea("Patudan") },
+                        { label: "Pualas", fn: () => openApplyWithArea("Pualas") }
+                    ]
+                };
+            }
+
+            // 7. Billing, 20th & Payment Channels
+            if (/\b(bill|billing|due|20|20th|pay|payment|bayad|gcash|maya|bank|instapay|over the counter|cash|ramirez)\b/i.test(q)) {
+                markDiscussed("billing");
+                return {
+                    text: `${namePrefix}billing guide:\n• **Due Date:** Tuwing **ika-20 ng buwan**.\n• **Free Usage:** Libre ang gamit mula pagkabit hanggang sa unang ika-20.\n• **Payment:** **GCash / Maya**, **Online Bank (InstaPay)**, o **Cash sa Ramirez Family House**.`,
+                    actions: [{ label: "Client Portal", fn: () => { window.location.href = "client.html"; } }]
+                };
+            }
+
+            // 8. Installation
+            if (/\b(install|installation|taod|kabit|how long|days|adlaw|araw|fee|starting|deposit|router|modem|nap)\b/i.test(q)) {
+                markDiscussed("install");
+                return {
+                    text: `${namePrefix}standard installation ay **1 to 3 business days** pagkakumpirma. Installation fee lang ang unang bayad (kasama na ang basic router); nagbabago ang final fee depende sa haba ng drop-cable mula sa NAP box.`,
+                    actions: [{ label: "Apply Online", fn: () => openApplyModal(AI_STATE.selectedPlan || "Basic") }]
+                };
+            }
+
+            // 9. Brownout & Mini UPS
+            if (/\b(brownout|blackout|power|outage|kuryente|ups|mini ups|backup|battery)\b/i.test(q)) {
+                AI_STATE.wantsUps = true;
+                markDiscussed("ups");
+                return {
+                    text: `${namePrefix}nananatiling buhay ang main fiber line kahit brownout. Sa **Mini UPS (+₱500 sa install)**—o **FREE sa VIP Ultimate**—tuloy pa rin ang Wi-Fi ng router ninyo.`,
+                    actions: [
+                        { label: "Apply + Mini UPS", fn: () => { openApplyModal(AI_STATE.selectedPlan || "Basic"); document.getElementById("addUps").checked = true; } }
+                    ]
+                };
+            }
+
+            // 10. Rewards, Points & Referral
+            if (/\b(point|points|reward|rewards|advance|on-time|ontime|discount|secret|refer|referral|100|free month)\b/i.test(q)) {
+                markDiscussed("rewards");
+                return {
+                    text: `${namePrefix}subscriber perks:\n• **Advance Points:** Bayad bago mag-billing cycle (redeemable for speed boost, merch, o free 1 month).\n• **On-Time Points:** Bayad on/before ika-20 (unlocks **Secret Discounts**).\n• **₱100 Referral:** ₱100 off sa next bill bawat na-refer na makabit.`,
+                    actions: [{ label: "Share Link", fn: () => shareWebsiteLink() }]
+                };
+            }
+
+            // 11. Troubleshooting
+            if (/\b(slow|hinay|mabagal|los|red light|blink|no internet|walay internet|walang internet|putol|lag|ping)\b/i.test(q)) {
+                markDiscussed("troubleshoot");
+                return {
+                    text: `${namePrefix}mabilisang troubleshooting:\n1. **Mabagal / Lag:** I-unplug ang router ng **30 segundo**, saka i-plug ulit.\n2. **Red LOS blink:** May line signal issue—i-text o i-message agad ang **Pangalan at Barangay** sa **0946-895-3577**.`,
+                    actions: [{ label: "WhatsApp Support", fn: () => window.open("https://wa.me/639468953577", "_blank", "noopener") }]
+                };
+            }
+
+            // 12. Math
+            const mathAns = evaluateSafeMath(q);
+            if (mathAns !== null) {
+                markDiscussed("math");
+                return { text: `${namePrefix}ang sagot ay **${mathAns}**.` };
+            }
+
+            // 13. Wise General & Contextual Fallback (Never repeats identical generic response)
+            const cleanTopic = rawQuery
+                .replace(/^(what is|what are|who is|where is|when is|how to|why is|unsa ang|unsay|giunsa|asa ang|ano ang|anong|paano|saan)\s+/i, "")
+                .replace(/[?!.]+$/g, "")
+                .trim();
+
+            const turnCount = AI_STATE.history.filter(m => m.sender === "user").length;
+            const memSummary = [
+                AI_STATE.selectedPlan ? `plan: ${AI_STATE.selectedPlan}` : null,
+                AI_STATE.selectedArea ? `area: ${AI_STATE.selectedArea}` : null,
+                AI_STATE.deviceCount ? `devices: ${AI_STATE.deviceCount}` : null
+            ].filter(Boolean).join(", ");
+
+            const options = [
+                `${namePrefix}nasagot ko na sa isip ko ang tungkol sa **"${cleanTopic}"**. Kung tungkol ito sa internet o N'RTECH Fiber (₱499–₱1,899/mo, unlimited, libre hanggang ika-20), sabihin mo lang kung presyo, coverage, o application ang kailangan mo.${memSummary ? ` (${memSummary})` : ""}`,
+                `${namePrefix}tungkol sa **"${cleanTopic}"**—kung may kinalaman ito sa koneksyon, speed, o pagpapakabit sa Tubod, pwede kitang gabayan agad o i-connect sa support sa **0946-895-3577**.${memSummary ? ` Tandaan ko ang ${memSummary}.` : ""}`,
+                `${namePrefix}naintindihan ko ang tanong mo na **"${cleanTopic}"**. Piliin mo sa ibaba kung gusto mong makita ang mga plans, mag-apply na, o kumausap sa support.`
+            ];
+
+            return {
+                text: options[turnCount % options.length],
+                actions: [
+                    { label: "View Plans", fn: () => sendQuickPrompt("Pila ang mga plans?") },
+                    { label: "Apply Online", fn: () => openApplyModal(AI_STATE.selectedPlan || "Basic") }
+                ]
+            };
+        }
+
+        function renderHistoryFromMemory() {
+            const body = document.getElementById("aiChatBody");
+            if (!body) return;
+            body.innerHTML = "";
+
+            if (AI_STATE.history.length === 0) {
+                const welcomeText = "Kumusta! Maayong adlaw! N'RTECH AI handang tumulong sa **Tagalog, Bisaya, English, at katutubong wika sa Pilipinas**. Naaalala ko ang ating usapan para tuloy-tuloy at hindi pabalik-balik.";
+                AI_STATE.history.push({ sender: "bot", text: welcomeText });
+                saveAiMemory();
+            }
+
+            AI_STATE.history.forEach(item => {
+                appendAiMessage({ text: item.text }, item.sender, false, false);
+            });
+            updateMemoryBar();
+        }
+
+        function appendAiMessage(payload, sender, saveToHistory = true, shouldSpeak = true) {
+            const body = document.getElementById("aiChatBody");
+            const group = document.createElement("div");
+            group.className = `ai-msg-group ${sender}`;
+
+            const bubble = document.createElement("div");
             bubble.className = `ai-msg ${sender}`;
-            bubble.textContent = text;
-            body.appendChild(bubble);
+
+            const rawText = typeof payload === "string" ? payload : payload.text;
+            const safeHtml = rawText
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+
+            bubble.innerHTML = safeHtml;
+            group.appendChild(bubble);
+
+            if (sender === "bot") {
+                const meta = document.createElement("div");
+                meta.className = "ai-msg-meta";
+                const speakBtn = document.createElement("button");
+                speakBtn.type = "button";
+                speakBtn.className = "ai-speak-mini";
+                speakBtn.innerHTML = '<i class="fas fa-volume-up"></i> Speak';
+                speakBtn.onclick = () => speakAiText(rawText);
+                meta.appendChild(speakBtn);
+                group.appendChild(meta);
+            }
+
+            if (typeof payload === "object" && Array.isArray(payload.actions) && payload.actions.length > 0) {
+                const actionRow = document.createElement("div");
+                actionRow.className = "ai-action-row";
+                payload.actions.forEach(act => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "ai-action-btn";
+                    btn.textContent = act.label;
+                    btn.onclick = act.fn;
+                    actionRow.appendChild(btn);
+                });
+                group.appendChild(actionRow);
+            }
+
+            body.appendChild(group);
+            body.scrollTop = body.scrollHeight;
+
+            if (saveToHistory) {
+                AI_STATE.history.push({ sender, text: rawText });
+                saveAiMemory();
+            }
+
+            if (sender === "bot" && shouldSpeak && aiAutoSpeak) {
+                speakAiText(rawText);
+            }
+        }
+
+        function showAiTyping() {
+            const body = document.getElementById("aiChatBody");
+            const typing = document.createElement("div");
+            typing.className = "ai-typing";
+            typing.id = "aiTypingIndicator";
+            typing.innerHTML = "<span></span><span></span><span></span>";
+            body.appendChild(typing);
             body.scrollTop = body.scrollHeight;
         }
 
-        function generateAiReply(rawQuery) {
-            const q = rawQuery.toLowerCase();
+        function hideAiTyping() {
+            const el = document.getElementById("aiTypingIndicator");
+            if (el) el.remove();
+        }
 
-            if (q.includes('plan') || q.includes('price') || q.includes('mbps') || q.includes('499') || q.includes('vip') || q.includes('gamer')) {
-                return "Our unlimited fiber plans (free basic router included):\n• Basic: 15 Mbps — ₱499/mo (Install from ₱1,800*)\n• Family: 20 Mbps — ₱699/mo (Install from ₱1,800*)\n• Gamer: 30 Mbps — ₱899/mo (Install from ₱2,000*)\n• Premium: 40 Mbps — ₱1,099/mo (Install from ₱2,000*)\n• Business: 50 Mbps — ₱1,299/mo (Install from ₱2,500*)\n• VIP Ultimate: 100 Mbps — ₱1,899/mo + FREE Mini UPS (Install from ₱2,500*)";
-            }
-            if (q.includes('20') || q.includes('bill') || q.includes('due') || q.includes('pay') || q.includes('gcash') || q.includes('maya')) {
-                return "Your monthly billing cycle falls on the 20th of every month, and any days used before your first 20th are free. You can pay via GCash/Maya, Online Bank Transfer (InstaPay), or over-the-counter at Ramirez Family House.";
-            }
-            if (q.includes('area') || q.includes('coverage') || q.includes('tubod') || q.includes('san vicente') || q.includes('patudan') || q.includes('pualas') || q.includes('install')) {
-                return "We serve San Vicente, Patudan, and Pualas in Tubod, Lanao del Norte, with more areas expanding soon. Standard installation takes 1–3 business days once confirmed. Call/text 0946-895-3577 or use Apply Now to check your exact spot!";
-            }
-            if (q.includes('brownout') || q.includes('ups') || q.includes('power') || q.includes('router')) {
-                return "Because N'RTECH uses fiber optic lines, our network stays active during local power outages. Adding a Mini UPS (+₱500 on standard plans, or FREE on VIP Ultimate) keeps your router powered during brownouts.";
-            }
-            if (q.includes('point') || q.includes('reward') || q.includes('discount') || q.includes('refer')) {
-                return "Paying before your billing cycle earns Advance Points (for speed boosts, merch, or free months), and paying on/before the 20th earns On-Time Points for Secret Discounts. You can also get ₱100 off your next bill per successful neighbor referral!";
-            }
-            if (q.includes('apply') || q.includes('contact') || q.includes('phone') || q.includes('support') || q.includes('portal')) {
-                return "You can apply directly via the Apply buttons on any plan card, check your account on the Client Portal, or reach us at 0946-895-3577 (WhatsApp/Call/Text) and Facebook Messenger.";
-            }
-
-            return "I can help with N'RTECH Fiber plans (₱499–₱1,899/mo), installation (1–3 days), coverage in San Vicente, Patudan & Pualas, billing on the 20th, Mini UPS backup, or Advance & On-Time Points. Try tapping one of the quick buttons below or call/text 0946-895-3577!";
+        function respondWithAi(userText) {
+            showAiTyping();
+            setTimeout(() => {
+                hideAiTyping();
+                const reply = generateWiseAiReply(userText);
+                appendAiMessage(reply, "bot", true, true);
+            }, 320);
         }
 
         function sendQuickPrompt(promptText) {
             toggleAiChat(true);
-            appendAiMessage(promptText, 'user');
-            const reply = generateAiReply(promptText);
-            setTimeout(() => appendAiMessage(reply, 'bot'), 220);
+            appendAiMessage(promptText, "user", true, false);
+            respondWithAi(promptText);
         }
 
         function handleAiChatSubmit(e) {
             e.preventDefault();
-            const input = document.getElementById('aiChatInput');
+            const input = document.getElementById("aiChatInput");
             const text = input.value.trim();
             if (!text) return;
-            appendAiMessage(text, 'user');
-            input.value = '';
-            const reply = generateAiReply(text);
-            setTimeout(() => appendAiMessage(reply, 'bot'), 220);
+            appendAiMessage(text, "user", true, false);
+            input.value = "";
+            respondWithAi(text);
+        }
+
+        function resetAiMemory() {
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            AI_STATE.userName = null;
+            AI_STATE.selectedPlan = null;
+            AI_STATE.selectedArea = null;
+            AI_STATE.deviceCount = null;
+            AI_STATE.wantsUps = false;
+            AI_STATE.lastTopic = null;
+            AI_STATE.answeredTopics = [];
+            AI_STATE.history = [];
+            sessionStorage.removeItem(AI_STORAGE_KEY);
+            renderHistoryFromMemory();
+        }
+
+        function toggleAiChat(forceOpen) {
+            const win = document.getElementById("aiChatWindow");
+            const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !win.classList.contains("open");
+            win.classList.toggle("open", shouldOpen);
+            document.body.style.overflow = shouldOpen ? "hidden" : "";
+
+            if (shouldOpen) {
+                setTimeout(() => document.getElementById("aiChatInput").focus(), 120);
+            } else if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
         }
 
         /* --- KEYBOARD & SCROLL REVEAL --- */
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") {
                 closeApplyModal();
                 closeMobileDrawer();
                 closeCustomAlert();
                 toggleAiChat(false);
-                document.getElementById('trackerModal').style.display = 'none';
+                document.getElementById("trackerModal").style.display = "none";
             }
         });
 
         document.addEventListener("DOMContentLoaded", function() {
+            loadAiMemory();
+            renderHistoryFromMemory();
+
             const animatedItems = document.querySelectorAll(
-                '.feature-box, .about-card, .statement-banner, .step-card, .plan-card, .testimonial-card, .payment-card, .faq-item'
+                ".feature-box, .about-card, .statement-banner, .comparison-table-wrap, .step-card, .plan-card, .testimonial-card, .payment-card, .faq-item"
             );
 
-            animatedItems.forEach(el => el.classList.add('fade-in-section'));
+            animatedItems.forEach(el => el.classList.add("fade-in-section"));
 
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
+                        entry.target.classList.add("is-visible");
                         obs.unobserve(entry.target);
                     }
                 });
             }, {
                 root: null,
-                rootMargin: '0px 0px -40px 0px',
+                rootMargin: "0px 0px -40px 0px",
                 threshold: 0.08
             });
 
