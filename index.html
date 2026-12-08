@@ -1987,19 +1987,20 @@
 
         .ai-guide-card {
             margin-top: 10px;
-            border-radius: 12px;
+            border-radius: 16px;
             overflow: hidden;
-            border: 1px solid rgba(212, 154, 55, 0.45);
-            background: #fffaf0;
+            border: 1px solid rgba(212, 154, 55, 0.5);
+            background: linear-gradient(180deg, #1b1813 0%, #121216 100%);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
         }
 
         .ai-guide-card.auto-flashed {
             animation: aiFlashReveal 0.65s ease-out;
-            box-shadow: 0 0 0 2px rgba(212, 154, 55, 0.45), 0 8px 20px rgba(212, 154, 55, 0.2);
+            box-shadow: 0 0 0 2px rgba(246, 196, 83, 0.65), 0 12px 26px rgba(212, 154, 55, 0.28);
         }
 
         @keyframes aiFlashReveal {
-            0% { opacity: 0; transform: scale(0.95) translateY(8px); filter: brightness(1.25); }
+            0% { opacity: 0; transform: scale(0.95) translateY(8px); filter: brightness(1.28); }
             60% { opacity: 1; transform: scale(1.01) translateY(0); filter: brightness(1.08); }
             100% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1); }
         }
@@ -2010,19 +2011,20 @@
             aspect-ratio: 16 / 9;
             object-fit: cover;
             display: block;
-            background: #18181b;
+            background: #14120f;
         }
 
         .ai-guide-box {
             padding: 10px 12px;
-            font-size: 0.8rem;
-            color: var(--text-dark);
-            border-top: 1px solid rgba(212, 154, 55, 0.25);
+            font-size: 0.79rem;
+            color: #f4f4f5;
+            background: #18181b;
+            border-top: 1px solid rgba(246, 196, 83, 0.22);
         }
 
         .ai-guide-title {
             font-weight: 700;
-            color: var(--primary-dark);
+            color: #f6c453;
             margin-bottom: 3px;
             display: flex;
             align-items: center;
@@ -2031,10 +2033,11 @@
         }
 
         .ai-guide-file {
-            font-size: 0.68rem;
+            font-size: 0.67rem;
             font-weight: 700;
-            color: #166534;
-            background: #dcfce7;
+            color: #86efac;
+            background: rgba(22, 101, 52, 0.45);
+            border: 1px solid rgba(134, 239, 172, 0.35);
             padding: 2px 7px;
             border-radius: 999px;
             white-space: nowrap;
@@ -3034,7 +3037,7 @@
                     <div class="ai-chat-avatar"><i class="fas fa-robot"></i></div>
                     <div style="min-width:0;">
                         <div style="font-weight: 700; font-size: 0.94rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">N'RTECH Messaging AI</div>
-                        <div style="font-size: 0.7rem; color: #15803d; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">● Auto-Gen Visuals • Auto-Flash • EN & PH</div>
+                        <div style="font-size: 0.7rem; color: #15803d; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">● Thought Sense • HD Auto-Visuals • Auto-Flash</div>
                     </div>
                 </div>
                 <div class="ai-header-controls">
@@ -3051,7 +3054,7 @@
             </div>
 
             <div class="ai-context-strip">
-                <span id="aiMemorySummary" style="overflow:hidden; text-overflow:ellipsis;">Auto-image generator & auto-flash active on questions</span>
+                <span id="aiMemorySummary" style="overflow:hidden; text-overflow:ellipsis;">Reads human intent & flashes polished visuals</span>
                 <span id="aiLangBadge" style="color: var(--primary-dark); font-weight: 700; flex-shrink:0;">EN (PH OK)</span>
             </div>
 
@@ -3059,18 +3062,18 @@
 
             <div class="ai-bottom-dock">
                 <div class="ai-quick-prompts">
-                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('What plans do you offer and which is best for 10 devices?')">Plans & Devices</button>
-                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Hinay ang internet at nag-blink ang red light, paano ayusin?')">Troubleshooting</button>
-                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('How does the Mini UPS work during brownouts?')">Brownout & UPS</button>
-                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('How does billing on the 20th and payment work?')">20th Billing</button>
-                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('What areas do you cover in Tubod?')">Coverage Areas</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('We have kids in online class, gaming at night, and 9 phones—what fits best?')">Family + Gaming</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Biglang nawala internet at may pulang ilaw, nakakainis')">Red Light / Outage</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Paano pag brownout, mawawalan ba kami ng wifi?')">Brownout & UPS</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Magkano ba unang bayad at kailan ang due date?')">First Bill & 20th</button>
+                    <button type="button" class="ai-chip" onclick="sendQuickPrompt('Abot ba sa San Vicente or Patudan?')">Coverage Check</button>
                 </div>
 
                 <form class="ai-chat-footer" onsubmit="handleAiChatSubmit(event)">
                     <button type="button" id="aiMicBtn" class="ai-mic-btn" onclick="toggleVoiceInput()" title="Speak" aria-label="Voice input">
                         <i class="fas fa-microphone"></i>
                     </button>
-                    <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Ask a question in English or Filipino..." autocomplete="off">
+                    <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Tell me what you need or ask in English / Tagalog / Bisaya..." autocomplete="off">
                     <button type="submit" class="ai-chat-send" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
                 </form>
             </div>
@@ -3334,119 +3337,173 @@
         let selectedPlan = "Basic";
         let isVipSelected = false;
 
-        /* --- AUTO-GENERATE VISUAL GRAPHIC ON THE FLY (CANVAS DATA URL) --- */
-        function generateAutoVisualGuide(topicKey, highlightLabel = "") {
+        /* --- POLISHED ROUNDED RECTANGLE & GLOW HELPER FOR CANVAS --- */
+        function drawRoundRect(ctx, x, y, w, h, r) {
+            const radius = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.arcTo(x + w, y, x + w, y + h, radius);
+            ctx.arcTo(x + w, y + h, x, y + h, radius);
+            ctx.arcTo(x, y + h, x, y, radius);
+            ctx.arcTo(x, y, x + w, y, radius);
+            ctx.closePath();
+        }
+
+        /* --- NICER AUTO-GENERATED VISUAL CARD ON CANVAS --- */
+        function generateAutoVisualGuide(topicKey, highlightLabel = "", mood = "calm") {
             const canvas = document.createElement("canvas");
-            canvas.width = 720;
-            canvas.height = 405;
+            canvas.width = 800;
+            canvas.height = 450;
             const ctx = canvas.getContext("2d");
 
-            // Dark slate/charcoal gradient backdrop
+            // Rich background gradient
             const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-            bgGrad.addColorStop(0, "#14120f");
-            bgGrad.addColorStop(0.55, "#1f1b15");
-            bgGrad.addColorStop(1, "#111114");
+            bgGrad.addColorStop(0, "#12100d");
+            bgGrad.addColorStop(0.5, "#1d1812");
+            bgGrad.addColorStop(1, "#0e0f13");
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Subtle gold border & accent glow
-            ctx.strokeStyle = "rgba(212, 154, 55, 0.55)";
-            ctx.lineWidth = 3;
-            ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+            // Soft radial gold glow top-right
+            const glow1 = ctx.createRadialGradient(660, 80, 10, 660, 80, 260);
+            glow1.addColorStop(0, mood === "frustrated" ? "rgba(239, 68, 68, 0.22)" : "rgba(246, 196, 83, 0.22)");
+            glow1.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctx.fillStyle = glow1;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Top badge pill
-            ctx.fillStyle = "rgba(212, 154, 55, 0.2)";
-            ctx.fillRect(36, 32, 260, 32);
+            // Subtle geometric grid dots
+            ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+            for (let gx = 48; gx < canvas.width - 30; gx += 44) {
+                for (let gy = 48; gy < canvas.height - 30; gy += 44) {
+                    ctx.beginPath();
+                    ctx.arc(gx, gy, 1.4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // Rounded outer frame
+            drawRoundRect(ctx, 16, 16, canvas.width - 32, canvas.height - 32, 24);
+            ctx.strokeStyle = "rgba(246, 196, 83, 0.45)";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Pill badge at top-left
+            drawRoundRect(ctx, 40, 38, 290, 32, 16);
+            ctx.fillStyle = "rgba(246, 196, 83, 0.16)";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(246, 196, 83, 0.4)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
             ctx.fillStyle = "#f6c453";
-            ctx.font = "bold 14px Poppins, sans-serif";
-            ctx.fillText("N'RTECH AUTO-GENERATED GUIDE", 48, 53);
+            ctx.font = "bold 13px Poppins, sans-serif";
+            ctx.fillText("N'RTECH SMART VISUAL CARD", 56, 59);
 
-            // Topic title & subtitle
-            let heading = "FIBER PLANS & SPEED TIERS";
-            let subheading = "Unlimited Data • Free Router • Free Use Until the 20th";
+            // Right-side brand tag
+            ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+            ctx.font = "600 13px Inter, sans-serif";
+            ctx.fillText("Tubod Fiber • Unlimited", 595, 59);
+
+            let heading = "FIBER SPEED TIERS";
+            let subheading = "Pure Unlimited Data • Free Basic Router • Free Use Until the 20th";
             let cards = [
-                { title: "BASIC", val: "15 Mbps", sub: "₱499/mo • 5–7 Dev" },
-                { title: "FAMILY", val: "20 Mbps", sub: "₱699/mo • 8–10 Dev" },
-                { title: "GAMER", val: "30 Mbps", sub: "₱899/mo • 12–15 Dev" },
-                { title: "VIP 100", val: "100 Mbps", sub: "₱1,899/mo • Free UPS" }
+                { tag: "STARTER", metric: "15 Mbps", title: "Basic • ₱499/mo", note: "5–7 devices • HD & classes", accent: "#f6c453" },
+                { tag: "HOME", metric: "20 Mbps", title: "Family • ₱699/mo", note: "8–10 devices • WFH & TV", accent: "#fbbf24" },
+                { tag: "LOW PING", metric: "30 Mbps", title: "Gamer • ₱899/mo", note: "12–15 devices • Gaming & 4K", accent: "#f59e0b" },
+                { tag: "FLAGSHIP", metric: "100 Mbps", title: "VIP • ₱1,899/mo", note: "30+ devices + FREE Mini UPS", accent: "#34d399" }
             ];
 
             if (topicKey === "troubleshooting") {
-                heading = "LINE & ROUTER TROUBLESHOOTING";
-                subheading = "Quick Diagnostics • Red LOS Check • Tubod Support 0946-895-3577";
+                heading = "QUICK LINE & ROUTER CHECK";
+                subheading = "Calm step-by-step fix • Local support ready at 0946-895-3577";
                 cards = [
-                    { title: "STEP 1", val: "30s Reset", sub: "Unplug & replug power" },
-                    { title: "STEP 2", val: "Red LOS?", sub: "Signal loss on fiber" },
-                    { title: "STEP 3", val: "Cables", sub: "Check fiber & LAN" },
-                    { title: "DISPATCH", val: "0946-895", sub: "3577 Local Support" }
+                    { tag: "STEP 01", metric: "30s Reset", title: "Power Cycle Router", note: "Unplug power, wait 30s, reconnect", accent: "#f6c453" },
+                    { tag: "STEP 02", metric: "Red LOS?", title: "Check Signal Light", note: "Blinking red LOS = optical line check", accent: "#f87171" },
+                    { tag: "STEP 03", metric: "Cables", title: "Inspect Fiber & LAN", note: "Ensure snug & undamaged connections", accent: "#fbbf24" },
+                    { tag: "DISPATCH", metric: "0946-895", title: "3577 Tubod Team", note: "Send Name + Barangay for fast help", accent: "#34d399" }
                 ];
             } else if (topicKey === "setup_ups") {
-                heading = "ROUTER SETUP & MINI UPS BACKUP";
-                subheading = "Stay Online During Brownouts • +₱500 Add-On or FREE on VIP";
+                heading = "BROWNOUT & ROUTER SETUP";
+                subheading = "Keep Wi-Fi running during outages • +₱500 Mini UPS or FREE on VIP";
                 cards = [
-                    { title: "BROWNOUT", val: "Mini UPS", sub: "Powers router & ONU" },
-                    { title: "VIP PERK", val: "FREE UPS", sub: "On ₱1,899/mo VIP" },
-                    { title: "PLACEMENT", val: "Center Spot", sub: "Elevate away from walls" },
-                    { title: "INSTALL", val: "1–3 Days", sub: "Fast local technician" }
+                    { tag: "OUTAGE", metric: "Mini UPS", title: "Brownout Backup", note: "Keeps ONU & router powered", accent: "#34d399" },
+                    { tag: "VIP PERK", metric: "FREE UPS", title: "VIP Ultimate (100M)", note: "Included free at ₱1,899/mo", accent: "#f6c453" },
+                    { tag: "WIFI SPOT", metric: "Elevated", title: "Smart Placement", note: "Center of home, away from walls", accent: "#fbbf24" },
+                    { tag: "TIMELINE", metric: "1–3 Days", title: "Fast Installation", note: "Verified by local technicians", accent: "#60a5fa" }
                 ];
             } else if (topicKey === "billing_coverage") {
-                heading = "20TH BILLING & TUBOD COVERAGE";
-                subheading = "San Vicente • Patudan • Pualas • GCash / Maya / Bank / OTC";
+                heading = "20TH BILLING & COVERAGE";
+                subheading = "San Vicente • Patudan • Pualas • GCash, Maya, Bank & OTC";
                 cards = [
-                    { title: "BILLING DAY", val: "Every 20th", sub: "Fixed monthly cycle" },
-                    { title: "STARTER", val: "FREE DAYS", sub: "Free use until 20th" },
-                    { title: "AREAS", val: "3 Barangays", sub: "San Vicente, Patudan, Pualas" },
-                    { title: "REFERRAL", val: "₱100 OFF", sub: "Per active neighbor" }
+                    { tag: "CYCLE DAY", metric: "Every 20th", title: "Fixed Due Date", note: "Clear monthly billing schedule", accent: "#f6c453" },
+                    { tag: "STARTER", metric: "FREE DAYS", title: "Free Until the 20th", note: "Pay only install fee upfront", accent: "#34d399" },
+                    { tag: "AREAS", metric: "3 Barangays", title: "Active Fiber Zones", note: "San Vicente, Patudan, Pualas", accent: "#fbbf24" },
+                    { tag: "REWARDS", metric: "₱100 OFF", title: "Refer a Neighbor", note: "Plus Advance & On-Time Points", accent: "#60a5fa" }
                 ];
             }
 
+            // Main title & subtitle
             ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 30px Poppins, sans-serif";
-            ctx.fillText(heading, 36, 108);
+            ctx.font = "bold 34px Poppins, sans-serif";
+            ctx.fillText(heading, 40, 114);
 
             ctx.fillStyle = "#d4d4d8";
             ctx.font = "500 16px Inter, sans-serif";
-            ctx.fillText(subheading, 36, 136);
+            ctx.fillText(subheading, 40, 144);
 
             if (highlightLabel) {
-                ctx.fillStyle = "#22c55e";
-                ctx.font = "bold 14px Inter, sans-serif";
-                ctx.fillText(`Matched Focus: ${highlightLabel}`, 36, 162);
+                drawRoundRect(ctx, 40, 160, Math.min(720, 140 + highlightLabel.length * 8.5), 28, 14);
+                ctx.fillStyle = "rgba(34, 197, 94, 0.14)";
+                ctx.fill();
+                ctx.fillStyle = "#86efac";
+                ctx.font = "600 13px Inter, sans-serif";
+                ctx.fillText(`Tailored to your thought: ${highlightLabel}`, 54, 179);
             }
 
-            // 4 cards across bottom
-            const startX = 36;
+            // 4 sleek cards
+            const padX = 40;
             const gap = 16;
-            const cardW = (canvas.width - startX * 2 - gap * 3) / 4;
-            const cardY = 186;
-            const cardH = 176;
+            const cardW = (canvas.width - padX * 2 - gap * 3) / 4;
+            const cardY = 204;
+            const cardH = 198;
 
-            cards.forEach((c, idx) => {
-                const x = startX + idx * (cardW + gap);
-                ctx.fillStyle = idx === 0 ? "rgba(212, 154, 55, 0.16)" : "rgba(255, 255, 255, 0.06)";
-                ctx.fillRect(x, cardY, cardW, cardH);
+            cards.forEach((c, i) => {
+                const x = padX + i * (cardW + gap);
+                const isFirst = i === 0;
 
-                ctx.strokeStyle = idx === 0 ? "#f6c453" : "rgba(255, 255, 255, 0.14)";
-                ctx.lineWidth = idx === 0 ? 2 : 1;
-                ctx.strokeRect(x, cardY, cardW, cardH);
+                drawRoundRect(ctx, x, cardY, cardW, cardH, 16);
+                ctx.fillStyle = isFirst ? "rgba(246, 196, 83, 0.13)" : "rgba(255, 255, 255, 0.05)";
+                ctx.fill();
+                ctx.strokeStyle = isFirst ? "rgba(246, 196, 83, 0.7)" : "rgba(255, 255, 255, 0.12)";
+                ctx.lineWidth = isFirst ? 2 : 1;
+                ctx.stroke();
 
-                ctx.fillStyle = "#f6c453";
-                ctx.font = "bold 12px Poppins, sans-serif";
-                ctx.fillText(c.title, x + 14, cardY + 32);
+                // Top accent bar inside card
+                drawRoundRect(ctx, x + 14, cardY + 14, 56, 20, 10);
+                ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+                ctx.fill();
+
+                ctx.fillStyle = c.accent;
+                ctx.font = "bold 11px Poppins, sans-serif";
+                ctx.fillText(c.tag, x + 22, cardY + 28);
 
                 ctx.fillStyle = "#ffffff";
-                ctx.font = "bold 22px Poppins, sans-serif";
-                ctx.fillText(c.val, x + 14, cardY + 78);
+                ctx.font = "bold 24px Poppins, sans-serif";
+                ctx.fillText(c.metric, x + 14, cardY + 78);
 
-                ctx.fillStyle = "#e4e4e7";
-                ctx.font = "500 13px Inter, sans-serif";
-                ctx.fillText(c.sub, x + 14, cardY + 114);
+                ctx.fillStyle = "#f4f4f5";
+                ctx.font = "600 14px Inter, sans-serif";
+                ctx.fillText(c.title, x + 14, cardY + 112);
+
+                ctx.fillStyle = "#a1a1aa";
+                ctx.font = "400 12.5px Inter, sans-serif";
+                ctx.fillText(c.note, x + 14, cardY + 142);
             });
 
             return {
                 img: canvas.toDataURL("image/png"),
                 alt: `${heading} visual guide`,
-                title: `${heading} (Auto-Generated)`,
+                title: `${heading} (Auto-Generated HD Card)`,
                 badge: "AUTO-FLASHED",
                 steps: subheading
             };
@@ -3715,8 +3772,8 @@
             }
         }
 
-        /* --- INTERACTIVE MESSAGING AI WITH AUTO-GENERATE & AUTO-FLASH VISUALS --- */
-        const AI_STORAGE_KEY = "nrtech_ai_memory_v6";
+        /* --- HUMAN THOUGHT-SENSE AI ENGINE --- */
+        const AI_STORAGE_KEY = "nrtech_ai_memory_v7";
         let aiAutoSpeak = true;
         let aiRecognition = null;
         let aiIsListening = false;
@@ -3761,7 +3818,7 @@
             if (AI_STATE.selectedArea) tags.push(AI_STATE.selectedArea);
             if (AI_STATE.deviceCount) tags.push(`${AI_STATE.deviceCount} devices`);
             if (AI_STATE.wantsUps) tags.push("Mini UPS");
-            el.textContent = tags.length > 0 ? `Context: ${tags.join(" • ")}` : "Auto-image generator & auto-flash active on questions";
+            el.textContent = tags.length > 0 ? `Context: ${tags.join(" • ")}` : "Reads human intent & flashes polished visuals";
         }
 
         function speakAiText(text) {
@@ -3803,8 +3860,8 @@
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SpeechRecognition) {
                 appendAiMessage({
-                    thought: "Checked speech input support; no visual guide needed.",
-                    text: "Voice input isn't supported in this browser, so feel free to type your question in English or Filipino.",
+                    thought: "Checked browser mic support; no visual needed.",
+                    text: "Voice input isn't supported in this browser, so feel free to type what you're thinking in English, Tagalog, or Bisaya.",
                     guide: null
                 }, "bot", true, false);
                 return;
@@ -3851,32 +3908,76 @@
                 " paano ", " magkano ", " saan ", " ano ", " anong ", " meron ", " mayroon ", " bayad ",
                 " kabit ", " taod ", " hinay ", " mabagal ", " kuryente ", " po ", " opo ", " ba ",
                 " naman ", " lang ", " ng ", " mga ", " namin ", " ninyo ", " ko ", " ka ", " pud ",
-                " gyud ", " jud ", " maayong ", " salamat ", " daghang salamat "
+                " gyud ", " jud ", " maayong ", " salamat ", " daghang salamat ", " nakakainis ",
+                " biglang ", " nawala ", " abot ", " pwede ", " puwede ", " kulang ", " budget "
             ];
             return phMarkers.some(word => lower.includes(word));
         }
 
+        /* --- SENSE HUMAN THOUGHT: MOOD, IMPLICIT NEED, & CONTEXT --- */
+        function senseHumanThought(rawQuery, lower) {
+            // Detect emotional state / urgency
+            let mood = "curious";
+            let empathyPrefix = "";
+            if (/\b(nakakainis|frustrated|annoyed|galit|bwisit|urgent|emergency|asap|help|nag-blink|nawala|putol|walay|walang)\b/i.test(lower)) {
+                mood = "frustrated";
+                empathyPrefix = "I get how stressful connection trouble is—let's check the essentials right away.\n\n";
+            } else if (/\b(budget|tipid|cheapest|pinakamura|mura|affordable|student|tight)\b/i.test(lower)) {
+                mood = "budget-conscious";
+                empathyPrefix = "Looking for good value without sacrificing reliability makes total sense.\n\n";
+            } else if (/\b(not sure|unsure|confused|alin|which is better|recommend|suggest|basta)\b/i.test(lower)) {
+                mood = "deciding";
+                empathyPrefix = "No need to guess—here is a clear breakdown based on what you actually need.\n\n";
+            }
+
+            // Detect implicit usage scenarios (even without saying "plan" or "mbps")
+            const usesGaming = /\b(ml|mobile legends|codm|valorant|gaming|game|gamer|ping|lag|rank)\b/i.test(lower);
+            const usesSchoolOrWork = /\b(class|classes|online class|zoom|meet|wfh|work from home|meeting|office|school|student)\b/i.test(lower);
+            const usesShopOrCctv = /\b(shop|tindahan|store|business|pos|cctv|camera|cashier|customer)\b/i.test(lower);
+            const usesStreamingOrFamily = /\b(family|pamilya|kids|bata|netflix|youtube|tiktok|4k|tv|smart tv)\b/i.test(lower);
+
+            // Detect follow-up / continuation like "what about that?", "how much?", "and for that?"
+            const isFollowUp = /^(and\s+|what about|how about|how much|pila na|magkano naman|that one|for that|pwede ba)\b/i.test(lower.trim());
+
+            return {
+                mood,
+                empathyPrefix,
+                usesGaming,
+                usesSchoolOrWork,
+                usesShopOrCctv,
+                usesStreamingOrFamily,
+                isFollowUp
+            };
+        }
+
         function analyzeQuestion(rawQuery) {
             const lower = rawQuery.toLowerCase();
-            const isQuestion = /\?/.test(rawQuery) || /\b(what|when|where|which|who|why|how|can|could|is|are|do|does|ano|anong|paano|saan|kailan|bakit|magkano|pila|unsa|giunsa|asa|ba)\b/i.test(lower);
-            const hasPlanIntent = /\b(plan|plans|price|prices|pricing|rate|rates|pila|magkano|mbps|speed|basic|family|gamer|premium|business|vip|499|699|899|1099|1299|1899)\b/i.test(lower);
-            const hasTroubleshootIntent = /\b(slow|hinay|mabagal|los|red light|blink|no internet|walay internet|walang internet|putol|lag|ping|troubleshoot|ayusin|fix|reset)\b/i.test(lower);
-            const hasSetupOrUpsIntent = /\b(brownout|blackout|power|outage|kuryente|ups|mini ups|backup|battery|router|setup|install|installation|taod|kabit|device|devices|phone|laptop|tv)\b/i.test(lower);
-            const hasBillingOrAreaIntent = /\b(apply|avail|magpakabit|pataod|pakabit|bill|billing|due|20|20th|pay|payment|bayad|gcash|maya|bank|area|areas|coverage|asa|saan|tubod|san vicente|patudan|pualas)\b/i.test(lower);
+            const isQuestion = /\?/.test(rawQuery) || /\b(what|when|where|which|who|why|how|can|could|is|are|do|does|ano|anong|paano|saan|kailan|bakit|magkano|pila|unsa|giunsa|asa|ba|pwede|puwede)\b/i.test(lower);
+            const thoughtSense = senseHumanThought(rawQuery, lower);
+
+            const hasPlanIntent = /\b(plan|plans|price|prices|pricing|rate|rates|pila|magkano|mbps|speed|basic|family|gamer|premium|business|vip|499|699|899|1099|1299|1899)\b/i.test(lower)
+                || thoughtSense.usesGaming || thoughtSense.usesSchoolOrWork || thoughtSense.usesShopOrCctv || thoughtSense.usesStreamingOrFamily || thoughtSense.mood === "budget-conscious";
+
+            const hasTroubleshootIntent = /\b(slow|hinay|mabagal|los|red light|blink|no internet|walay internet|walang internet|putol|lag|ping|troubleshoot|ayusin|fix|reset|nawala)\b/i.test(lower);
+
+            const hasSetupOrUpsIntent = /\b(brownout|blackout|power|outage|kuryente|ups|mini ups|backup|battery|router|setup|install|installation|taod|kabit|device|devices|phone|laptop|tv|wifi|wi-fi)\b/i.test(lower);
+
+            const hasBillingOrAreaIntent = /\b(apply|avail|magpakabit|pataod|pakabit|bill|billing|due|20|20th|pay|payment|bayad|gcash|maya|bank|area|areas|coverage|asa|saan|tubod|san vicente|patudan|pualas|abot|refer|referral|points|discount)\b/i.test(lower);
 
             const focusAreas = [];
-            if (hasPlanIntent) focusAreas.push("plans & speed");
+            if (hasPlanIntent) focusAreas.push("plans & lifestyle fit");
             if (hasTroubleshootIntent) focusAreas.push("troubleshooting");
-            if (hasSetupOrUpsIntent) focusAreas.push("setup & backup");
+            if (hasSetupOrUpsIntent) focusAreas.push("setup & brownout backup");
             if (hasBillingOrAreaIntent) focusAreas.push("billing & coverage");
 
             return {
                 isQuestion,
+                thoughtSense,
                 hasPlanIntent,
                 hasTroubleshootIntent,
                 hasSetupOrUpsIntent,
                 hasBillingOrAreaIntent,
-                focusAreas: focusAreas.length > 0 ? focusAreas : ["general guidance"]
+                focusAreas: focusAreas.length > 0 ? focusAreas : ["intent & guidance"]
             };
         }
 
@@ -3917,161 +4018,163 @@
             const q = rawQuery.toLowerCase().trim();
             const isPh = detectFilipinoInput(rawQuery);
             const analysis = analyzeQuestion(rawQuery);
+            const ts = analysis.thoughtSense;
             AI_STATE.understoodFilipino = isPh;
             document.getElementById("aiLangBadge").textContent = isPh ? "EN ← PH" : "EN (PH OK)";
 
             extractEntitiesFromMessage(rawQuery);
 
             const greetName = AI_STATE.userName ? `${AI_STATE.userName}, ` : "";
-            const phNote = isPh ? "I understood your Filipino question—here is the clear answer in English:\n\n" : "";
-            const analysisSummary = `Question: ${analysis.isQuestion ? "Yes" : "Statement"} • Focus: [${analysis.focusAreas.join(", ")}]`;
+            const phNote = isPh ? "I caught your Filipino thought—here's the clear answer in English:\n\n" : "";
+            const analysisSummary = `Sense: ${ts.mood} • Focus: [${analysis.focusAreas.join(", ")}]`;
 
             // 1. Greetings
             if (/^(kumusta|kamusta|musta|kumusta ka|kamusta ka|musta ka|hi|hello|hey|good morning|good afternoon|good evening|maayong)\b/i.test(q)) {
                 AI_STATE.lastTopic = "greeting";
                 return {
-                    thought: `${analysisSummary} • Greeting only`,
-                    text: `${greetName}Hello! ${phNote}I can help you pick a fiber plan, troubleshoot a connection, understand Mini UPS brownout backup, or check billing and coverage in Tubod.`,
+                    thought: `${analysisSummary} • Warm welcome`,
+                    text: `${greetName}Hey there! ${phNote}Tell me what you're looking for—whether it's a plan for your household, a fix for a blinking red light, brownout backup, or billing dates—and I'll answer directly with a visual card.`,
                     guide: null,
-                    followUpPrompt: "Which topic would you like to explore first?",
+                    followUpPrompt: "What's on your mind today?",
                     actions: [
-                        { label: "Compare Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") },
-                        { label: "Fix Slow / Red Light", fn: () => sendQuickPrompt("Hinay ang internet at nag-blink ang red light, paano ayusin?") },
+                        { label: "Family + Gaming Pick", fn: () => sendQuickPrompt("We have kids in online class, gaming at night, and 9 phones—what fits best?") },
+                        { label: "Fix Slow / Red Light", fn: () => sendQuickPrompt("Biglang nawala internet at may pulang ilaw, nakakainis") },
                         { label: "Apply Now", fn: () => openApplyModal(AI_STATE.selectedPlan || "Basic") }
                     ]
                 };
             }
 
-            // 2. Troubleshooting -> Auto-generate & auto-flash troubleshooting card
+            // 2. Troubleshooting
             if (analysis.hasTroubleshootIntent) {
                 AI_STATE.lastTopic = "troubleshoot";
-                const guide = generateAutoVisualGuide("troubleshooting", "Red LOS & Line Reset");
+                const guide = generateAutoVisualGuide("troubleshooting", "Red LOS & Power Cycle", ts.mood);
                 return {
-                    thought: `${analysisSummary} • Auto-generated & auto-flashed troubleshooting card`,
-                    text: `${greetName}${phNote}Follow these steps to check a slow or disconnected fiber line:\n\n1. **Power Cycle:** Unplug the router power cable for **30 seconds**, plug it back in, and wait 2 minutes.\n2. **Inspect Lights:** If a red **LOS** light is blinking, the optical line has a signal loss.\n3. **Local Dispatch:** Call or text **0946-895-3577** with your **Full Name** and **Barangay**.`,
+                    thought: `${analysisSummary} • Auto-flashed troubleshooting card`,
+                    text: `${greetName}${ts.empathyPrefix}${phNote}Here's the quickest way to diagnose what's happening:\n\n1. **Power Cycle (30s):** Unplug the router power cord for **30 seconds**, plug it back in, and wait ~2 minutes.\n2. **Watch the Lights:** A blinking red **LOS** light means optical signal loss on the line.\n3. **Fast Local Help:** Call or text **0946-895-3577** with your **Full Name** and **Barangay** so we can check your line right away.`,
                     guide,
-                    followUpPrompt: "Did the router lights change after restarting?",
+                    followUpPrompt: "Did restarting clear the light, or is a red LOS light still blinking?",
                     actions: [
                         { label: "Call / Text Support", fn: () => window.open("tel:09468953577", "_self") },
                         { label: "WhatsApp Support", fn: () => window.open("https://wa.me/639468953577", "_blank", "noopener") },
-                        { label: "Check Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") }
+                        { label: "Brownout Check", fn: () => sendQuickPrompt("Paano pag brownout, mawawalan ba kami ng wifi?") }
                     ]
                 };
             }
 
-            // 3. Device Count -> Auto-generate & auto-flash plans card
-            const devMatch = q.match(/(\d+)\s*(device|devices|phone|phones|cp|cellphone|user|users|gadget|gadgets|tv|laptop|pc|unit|units|ka|mga)/i);
-            if (devMatch) {
-                const count = parseInt(devMatch[1], 10);
-                let rec = "Basic";
-                if (count >= 25) rec = "VIP ULTIMATE";
-                else if (count >= 18) rec = "Business";
-                else if (count >= 14) rec = "Premium";
-                else if (count >= 10) rec = "Gamer";
-                else if (count >= 8) rec = "Family";
-
-                AI_STATE.selectedPlan = rec;
-                AI_STATE.deviceCount = count;
-                AI_STATE.lastTopic = "devices";
-                const p = PLAN_CATALOG[rec];
-                const guide = generateAutoVisualGuide("plans", `${count} Devices → ${rec}`);
-
-                return {
-                    thought: `${analysisSummary} • Recommended ${rec} for ${count} devices + auto-flashed visual`,
-                    text: `${greetName}${phNote}For **${count} simultaneous devices**, I recommend **${rec} (${p.speed} — ${p.price})**.\n\n• **Capacity:** ${p.devices} with pure unlimited data\n• **Starting Install:** ${p.install} (includes basic Wi-Fi router)\n• **First Bill:** Free use until the **20th**`,
-                    guide,
-                    followUpPrompt: `Ready to apply for ${rec}, or do you want to compare another tier?`,
-                    actions: [
-                        { label: `Apply ${rec}`, fn: () => openApplyModal(rec) },
-                        { label: "See All 6 Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") }
-                    ]
-                };
-            }
-
-            // 4. Setup / Brownout / Mini UPS -> Auto-generate & auto-flash setup_ups card
+            // 3. Setup / Brownout / Mini UPS
             if (analysis.hasSetupOrUpsIntent && !analysis.hasPlanIntent) {
                 if (/\b(ups|mini ups|brownout|blackout|kuryente|battery)\b/i.test(q)) AI_STATE.wantsUps = true;
                 AI_STATE.lastTopic = "setup_ups";
-                const guide = generateAutoVisualGuide("setup_ups", "Mini UPS & Router Placement");
+                const guide = generateAutoVisualGuide("setup_ups", "Brownout Mini UPS & Wi-Fi Tip", ts.mood);
 
                 return {
-                    thought: `${analysisSummary} • Auto-generated & auto-flashed Mini UPS & setup card`,
-                    text: `${greetName}${phNote}Here is how router setup and **Mini UPS** brownout backup work:\n\n• **Mini UPS:** Optional **+₱500** on installation, or **FREE on VIP Ultimate**, keeping your Wi-Fi powered during local power outages.\n• **Placement:** Put your router in a central, elevated spot away from thick concrete walls.`,
+                    thought: `${analysisSummary} • Auto-flashed Mini UPS & setup card`,
+                    text: `${greetName}${ts.empathyPrefix}${phNote}Your fiber line itself stays fed during local power cuts, and a **Mini UPS** keeps your home router & ONU powered too:\n\n• **Mini UPS:** Optional **+₱500** on installation, or **FREE on VIP Ultimate (₱1,899/mo)**.\n• **Better Wi-Fi Coverage:** Place your router centrally and slightly elevated rather than tucked behind walls or floors.`,
                     guide,
-                    followUpPrompt: "Would you like to include a Mini UPS in your application?",
+                    followUpPrompt: "Want to add a Mini UPS to your setup or check our VIP plan?",
                     actions: [
                         { label: "Apply with Mini UPS", fn: () => { openApplyModal(AI_STATE.selectedPlan || "Basic"); document.getElementById("addUps").checked = true; updateSideSummary(); } },
-                        { label: "See VIP Ultimate", fn: () => sendQuickPrompt("Tell me about the VIP Ultimate plan") }
+                        { label: "See All Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") }
                     ]
                 };
             }
 
-            // 5. Plans / Pricing -> Auto-generate & auto-flash plans card
+            // 4. Plans, Device Count, & Lifestyle Intent (Gaming, WFH/Classes, Shop/CCTV, Budget)
             if (analysis.hasPlanIntent) {
-                const planKey = AI_STATE.selectedPlan || "Basic";
-                const p = PLAN_CATALOG[planKey];
-                const specificMention = /\b(basic|499|15\s*mbps|family|699|20\s*mbps|gamer|899|30\s*mbps|premium|1099|40\s*mbps|business|1299|50\s*mbps|vip|1899|100\s*mbps)\b/i.test(q);
-                AI_STATE.lastTopic = "plans";
-                const guide = generateAutoVisualGuide("plans", specificMention ? `${planKey} (${p.speed})` : "All 6 Fiber Plans");
+                let recKey = AI_STATE.selectedPlan;
+                let reasonText = "";
 
-                if (specificMention) {
+                const count = AI_STATE.deviceCount;
+                if (count) {
+                    if (count >= 25) recKey = "VIP ULTIMATE";
+                    else if (count >= 18) recKey = "Business";
+                    else if (count >= 14) recKey = "Premium";
+                    else if (ts.usesGaming || count >= 11) recKey = "Gamer";
+                    else if (ts.usesSchoolOrWork || ts.usesStreamingOrFamily || count >= 8) recKey = "Family";
+                    else recKey = "Basic";
+                    reasonText = `for **${count} devices**`;
+                } else if (!recKey) {
+                    if (ts.usesShopOrCctv) {
+                        recKey = "Business";
+                        reasonText = "for shop, POS, and CCTV stability";
+                    } else if (ts.usesGaming) {
+                        recKey = "Gamer";
+                        reasonText = "for low-latency gaming and heavy household use";
+                    } else if (ts.usesSchoolOrWork || ts.usesStreamingOrFamily) {
+                        recKey = "Family";
+                        reasonText = "for online classes, WFH, and shared family streaming";
+                    } else if (ts.mood === "budget-conscious") {
+                        recKey = "Basic";
+                        reasonText = "as our most affordable unlimited starter plan";
+                    } else {
+                        recKey = "Basic";
+                    }
+                }
+
+                AI_STATE.selectedPlan = recKey;
+                AI_STATE.lastTopic = "plans";
+                const p = PLAN_CATALOG[recKey];
+                const askAllPlans = /\b(all plans|list all|compare|every plan|lahat ng plan)\b/i.test(q);
+                const guide = generateAutoVisualGuide("plans", reasonText ? `${recKey} (${reasonText.replace(/\*\*/g, "")})` : `${recKey} (${p.speed})`, ts.mood);
+
+                if (askAllPlans) {
                     return {
-                        thought: `${analysisSummary} • Detailed ${planKey} plan + auto-flashed visual`,
-                        text: `${greetName}${phNote}**${planKey} (${p.speed} — ${p.price})** gives you pure unlimited data and a free basic router.\n\n• **Ideal For:** ${p.devices}\n• **Starting Install:** ${p.install}\n• **Billing:** Free use until the **20th** of the month`,
+                        thought: `${analysisSummary} • Full 6-tier comparison + auto-flashed visual`,
+                        text: `${greetName}${ts.empathyPrefix}${phNote}Here are all **6 Unlimited Fiber Plans** (free use until the **20th**):\n\n• **Basic (15 Mbps):** ₱499/mo • 5–7 devices • Install from ₱1,800*\n• **Family (20 Mbps):** ₱699/mo • 8–10 devices • Install from ₱1,800*\n• **Gamer (30 Mbps):** ₱899/mo • 12–15 devices • Install from ₱2,000*\n• **Premium (40 Mbps):** ₱1,099/mo • 15+ devices • Install from ₱2,000*\n• **Business (50 Mbps):** ₱1,299/mo • 20+ devices • Install from ₱2,500*\n• **VIP Ultimate (100 Mbps):** ₱1,899/mo • 30+ devices + **FREE Mini UPS**`,
                         guide,
-                        followUpPrompt: `Want to start an application for ${planKey}?`,
+                        followUpPrompt: `Based on your needs, **${recKey}** is a great match—want to apply for it?`,
                         actions: [
-                            { label: `Apply ${planKey}`, fn: () => openApplyModal(planKey) },
-                            { label: "Compare All Plans", fn: () => sendQuickPrompt("List all 6 fiber plans and prices") }
+                            { label: `Apply ${recKey}`, fn: () => openApplyModal(recKey) },
+                            { label: "Basic (₱499)", fn: () => openApplyModal("Basic") },
+                            { label: "Family (₱699)", fn: () => openApplyModal("Family") }
                         ]
                     };
                 }
 
                 return {
-                    thought: `${analysisSummary} • Full plan list + auto-flashed visual`,
-                    text: `${greetName}${phNote}Here are our **6 Unlimited Fiber Plans** (free use until the **20th**):\n\n• **Basic (15 Mbps):** ₱499/mo • 5–7 devices • Install from ₱1,800*\n• **Family (20 Mbps):** ₱699/mo • 8–10 devices • Install from ₱1,800*\n• **Gamer (30 Mbps):** ₱899/mo • 12–15 devices • Install from ₱2,000*\n• **Premium (40 Mbps):** ₱1,099/mo • 15+ devices • Install from ₱2,000*\n• **Business (50 Mbps):** ₱1,299/mo • 20+ devices • Install from ₱2,500*\n• **VIP Ultimate (100 Mbps):** ₱1,899/mo • 30+ devices + **FREE Mini UPS**`,
+                    thought: `${analysisSummary} • Matched ${recKey} + auto-flashed visual`,
+                    text: `${greetName}${ts.empathyPrefix}${phNote}The best match ${reasonText || "for your setup"} is **${recKey} (${p.speed} — ${p.price})**.\n\n• **Why It Fits:** ${p.desc}\n• **Capacity:** ${p.devices} with zero data caps\n• **Starting Install:** ${p.install} (free use until the **20th**)`,
                     guide,
-                    followUpPrompt: "How many devices will connect at the same time?",
+                    followUpPrompt: `Should I open the application form for **${recKey}**, or compare another plan?`,
                     actions: [
-                        { label: "Apply Basic (₱499)", fn: () => openApplyModal("Basic") },
-                        { label: "Apply Family (₱699)", fn: () => openApplyModal("Family") },
-                        { label: "Apply Gamer (₱899)", fn: () => openApplyModal("Gamer") }
+                        { label: `Apply ${recKey}`, fn: () => openApplyModal(recKey) },
+                        { label: "See All 6 Plans", fn: () => sendQuickPrompt("List all 6 fiber plans and prices") }
                     ]
                 };
             }
 
-            // 6. Billing / Coverage / Apply -> Auto-generate & auto-flash billing_coverage card
+            // 5. Billing, Coverage, Rewards, or Applying
             if (analysis.hasBillingOrAreaIntent) {
                 AI_STATE.lastTopic = "billing_coverage";
                 const chosenPlan = AI_STATE.selectedPlan || "Basic";
                 const areaNote = AI_STATE.selectedArea ? ` in **${AI_STATE.selectedArea}**` : " in **San Vicente**, **Patudan**, and **Pualas** (Tubod)";
-                const guide = analysis.isQuestion ? generateAutoVisualGuide("billing_coverage", AI_STATE.selectedArea || "20th Billing & Areas") : null;
+                const guide = generateAutoVisualGuide("billing_coverage", AI_STATE.selectedArea || "20th Billing & Tubod Zones", ts.mood);
 
                 return {
-                    thought: `${analysisSummary} • Billing/coverage info + ${guide ? "auto-flashed visual" : "text only"}`,
-                    text: `${greetName}${phNote}We serve${areaNote} with **1–3 days** standard installation.\n\n• **Free Until the 20th:** Pay only the installation fee upfront; monthly billing runs every **20th**.\n• **Payment Options:** GCash/Maya, InstaPay bank transfer, or over-the-counter at Ramirez Family House.`,
+                    thought: `${analysisSummary} • Billing & coverage + auto-flashed visual`,
+                    text: `${greetName}${ts.empathyPrefix}${phNote}Here is how billing, installation, and coverage work${areaNote}:\n\n• **First Bill & Due Date:** Pay only the installation fee upfront—enjoy **free use until the 20th**, then regular monthly billing runs every **20th**.\n• **Payment Channels:** GCash/Maya, InstaPay bank transfer, or over-the-counter at Ramirez Family House.\n• **Perks:** Earn Advance/On-Time Points plus **₱100 off** per referred active neighbor.`,
                     guide,
-                    followUpPrompt: "Ready to open the full-screen application form?",
+                    followUpPrompt: "Ready to apply online or check which plan fits best?",
                     actions: [
                         { label: `Apply ${chosenPlan}`, fn: () => openApplyModal(chosenPlan) },
-                        { label: "Check Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") }
+                        { label: "Compare Plans", fn: () => sendQuickPrompt("List all 6 fiber plans and prices") }
                     ]
                 };
             }
 
-            // 7. General question -> Auto-generate & auto-flash visual when asked as a question
-            const topicLabel = rawQuery.replace(/[?!.]+$/g, "").trim();
-            const fallbackGuide = analysis.isQuestion ? generateAutoVisualGuide("plans", topicLabel.slice(0, 28)) : null;
+            // 6. Thoughtful fallback for vague/open-ended messages
+            const cleanTopic = rawQuery.replace(/[?!.]+$/g, "").trim() || "your message";
+            const guide = generateAutoVisualGuide("plans", cleanTopic.slice(0, 30), ts.mood);
 
             return {
-                thought: `${analysisSummary} • Answered general question "${topicLabel}"`,
-                text: `${greetName}${phNote}I analyzed your question about **"${topicLabel}"**.\n\n• **Plans & Speeds:** ₱499 to ₱1,899/mo (15 to 100 Mbps), unlimited data.\n• **Billing:** Free use until the **20th**; pay only installation upfront.\n• **Support:** Call or text **0946-895-3577** anytime.`,
-                guide: fallbackGuide,
-                followUpPrompt: "Would you like a plan recommendation, troubleshooting steps, or to apply?",
+                thought: `${analysisSummary} • Interpreted open message & flashed visual`,
+                text: `${greetName}${ts.empathyPrefix}${phNote}I read what you wrote about **"${cleanTopic}"**. To give you the exact right answer, here's how we can narrow it down:\n\n• **Plans & Devices:** Unlimited fiber from **₱499/mo (15 Mbps)** to **₱1,899/mo (100 Mbps)**.\n• **Billing & Install:** 1–3 days install with **free use until the 20th**.\n• **Direct Help:** Call or text **0946-895-3577** anytime.`,
+                guide,
+                followUpPrompt: "Are you looking for a plan recommendation, troubleshooting help, or billing details?",
                 actions: [
-                    { label: "See Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") },
-                    { label: "Troubleshoot", fn: () => sendQuickPrompt("Hinay ang internet at nag-blink ang red light, paano ayusin?") },
-                    { label: "Open Application", fn: () => openApplyModal(AI_STATE.selectedPlan || "Basic") }
+                    { label: "Recommend a Plan", fn: () => sendQuickPrompt("We have kids in online class, gaming at night, and 9 phones—what fits best?") },
+                    { label: "Troubleshoot Line", fn: () => sendQuickPrompt("Biglang nawala internet at may pulang ilaw, nakakainis") },
+                    { label: "Apply Now", fn: () => openApplyModal(AI_STATE.selectedPlan || "Basic") }
                 ]
             };
         }
@@ -4083,13 +4186,13 @@
 
             if (AI_STATE.history.length === 0) {
                 const welcomePayload = {
-                    thought: "Initialized auto-generating & auto-flashing AI visual cards",
-                    text: "Hello! Welcome to **N'RTECH Messaging AI**. Ask me in **English** or **Filipino** about plans, devices, troubleshooting, Mini UPS backup, or 20th billing—and I will auto-generate and flash a visual guide right in chat.",
+                    thought: "Thought-sense engine & HD auto-visual cards ready",
+                    text: "Hi! I'm **N'RTECH Messaging AI**. Just tell me what you need—even casually in English, Tagalog, or Bisaya—and I'll sense what you're aiming for and auto-flash a clean visual card.",
                     guide: null,
-                    followUpPrompt: "What would you like to ask today?",
+                    followUpPrompt: "What are you looking to solve or set up today?",
                     actions: [
-                        { label: "See Fiber Plans", fn: () => sendQuickPrompt("What are all your fiber plans and prices?") },
-                        { label: "Troubleshoot Line", fn: () => sendQuickPrompt("Hinay ang internet at nag-blink ang red light, paano ayusin?") },
+                        { label: "Family + Gaming Pick", fn: () => sendQuickPrompt("We have kids in online class, gaming at night, and 9 phones—what fits best?") },
+                        { label: "Fix Slow / Red Light", fn: () => sendQuickPrompt("Biglang nawala internet at may pulang ilaw, nakakainis") },
                         { label: "Apply Online", fn: () => openApplyModal("Basic") }
                     ]
                 };
@@ -4120,7 +4223,7 @@
                     .replace(/&/g, "&amp;")
                     .replace(/</g, "&lt;")
                     .replace(/>/g, "&gt;");
-                innerHtml += `<div class="ai-thought-pill"><i class="fas fa-microchip"></i> ${safeThought}</div>`;
+                innerHtml += `<div class="ai-thought-pill"><i class="fas fa-brain"></i> ${safeThought}</div>`;
             }
 
             const safeText = rawText
@@ -4155,7 +4258,7 @@
                         <img src="${payload.guide.img}" alt="${safeAlt}" loading="lazy">
                         <div class="ai-guide-box">
                             <div class="ai-guide-title">
-                                <span><i class="fas fa-bolt"></i> ${safeTitle}</span>
+                                <span><i class="fas fa-sparkles"></i> ${safeTitle}</span>
                                 <span class="ai-guide-file">${badgeText}</span>
                             </div>
                             <div>${safeSteps}</div>
