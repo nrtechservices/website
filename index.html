@@ -3,50 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>N'RTECH Internet Services</title>
+    <title>N'RTECH Internet Services | Fiber Internet in Tubod, Lanao del Norte</title>
     
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nrtechservices.github.io/website/">
     <meta property="og:title" content="N'RTECH Internet Services">
-    <meta property="og:description" content="Reliable, affordable, and high-speed internet for your home and business in Northern Mindanao.">
+    <meta property="og:description" content="Reliable, affordable, and high-speed internet for your home and business.">
     <meta property="og:image" content="https://nrtechservices.github.io/website/logo.png">
     
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://nrtechservices.github.io/website/">
     <meta name="twitter:title" content="N'RTECH Internet Services">
-    <meta name="twitter:description" content="Reliable, affordable, and high-speed internet for your home and business in Northern Mindanao.">
+    <meta name="twitter:description" content="Reliable, affordable, and high-speed internet for your home and business.">
     <meta name="twitter:image" content="https://nrtechservices.github.io/website/logo.png">
-
-        
 
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" href="logo.png"> 
     
-    
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-
-    
-    
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --primary: #d49a37; /* Warm Gold */
-            --primary-dark: #B87333;
-            --text-dark: #1a1a1a;
-            --text-light: #6b7280;
-            --bg-light: #f9f9f9;
+            --primary: #d49a37;
+            --primary-dark: #b37820;
+            --primary-soft: #fff8eb;
+            --text-dark: #18181b;
+            --text-muted: #52525b;
+            --bg-light: #fafafa;
             --white: #ffffff;
-            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --border-subtle: #e4e4e7;
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.07);
+            --shadow-gold: 0 16px 36px rgba(212, 154, 55, 0.22);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .logo, .plan-price, .plan-speed, .badge, .step-num {
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.02em;
         }
 
         body {
@@ -58,372 +60,761 @@
 
         /* --- NAVIGATION --- */
         nav {
-            background: var(--white);
-            padding: 15px 5%;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 14px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            border-bottom: 3px solid var(--primary);
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
         }
 
         .logo {
-            font-size: 24px;
+            font-size: 1.45rem;
             font-weight: 800;
             color: var(--primary-dark);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             text-decoration: none;
         }
 
-        .nav-links a {
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a:not(.btn-client) {
             text-decoration: none;
             color: var(--text-dark);
-            margin-left: 20px;
             font-weight: 600;
-            transition: color 0.3s;
+            font-size: 0.94rem;
+            position: relative;
+            transition: color 0.2s;
         }
 
-        .nav-links a:hover {
-            color: var(--primary);
+        .nav-links a:not(.btn-client)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--primary);
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:not(.btn-client):hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-links a:not(.btn-client):hover::after {
+            width: 100%;
         }
 
         .btn-client {
-            background: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-weight: bold;
+            text-decoration: none;
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.2s, transform 0.2s;
         }
 
         .btn-client:hover {
-            background: var(--primary);
-            color: white;
+            background: var(--primary-dark);
+            transform: translateY(-1px);
         }
 
-        /* --- HERO SECTION --- */
+        /* Mobile Menu Button & Side Drawer */
+        .mobile-menu-btn {
+            display: none;
+            background: #f4f4f5;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-dark);
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2500;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .mobile-drawer {
+            width: 290px;
+            max-width: 85vw;
+            height: 100%;
+            background: var(--white);
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.16);
+            animation: slideDrawerIn 0.25s ease-out;
+        }
+
+        @keyframes slideDrawerIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .mobile-drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 4px;
+        }
+
+        .mobile-drawer a,
+        .mobile-drawer button.drawer-action {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.94rem;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .mobile-drawer a:hover,
+        .mobile-drawer button.drawer-action:hover {
+            background: var(--primary-soft);
+            border-color: rgba(212, 154, 55, 0.4);
+        }
+
+        .mobile-drawer button.drawer-apply {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        .mobile-drawer a.drawer-portal {
+            background: var(--text-dark);
+            color: var(--white);
+            border-color: var(--text-dark);
+            justify-content: center;
+        }
+
+        /* --- HERO SECTION (CLEAN & CENTERED ON LOGO) --- */
         .hero {
-            background: linear-gradient(135deg, #ffffff 0%, #f0e6d6 100%);
-            padding: 80px 5%;
+            background: radial-gradient(circle at top center, #fffdf9 0%, #f5ead6 100%);
+            padding: 58px 5% 86px;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 60vh;
+        }
+
+        .logo-frame {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(212, 154, 55, 0.35);
+            border-radius: 26px;
+            padding: 18px 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 14px 32px rgba(212, 154, 55, 0.16);
+        }
+
+        .hero-logo {
+            width: 100%;
+            max-width: 190px;
+            height: auto;
+            display: block;
         }
 
         .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
+            font-size: 3.15rem;
+            margin-bottom: 14px;
             color: var(--text-dark);
+            line-height: 1.15;
         }
 
-        .hero span {
-            color: var(--primary);
+        .hero h1 span {
+            color: var(--primary-dark);
         }
 
         .hero p {
-            font-size: 1.2rem;
-            color: var(--text-light);
+            font-size: 1.14rem;
+            color: var(--text-muted);
             max-width: 600px;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
         }
 
-        .cta-button {
-            background: var(--primary);
-            color: white;
-            padding: 15px 40px;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            text-decoration: none;
-            box-shadow: 0 4px 15px rgba(212, 154, 55, 0.4);
-            transition: transform 0.2s, background 0.2s;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            background: var(--primary-dark);
-        }
-
-        /* --- FEATURES --- */
-        .features {
+        .hero-highlights {
             display: flex;
             justify-content: center;
-            gap: 30px;
-            padding: 40px 5%;
             flex-wrap: wrap;
-            margin-top: -50px;
+            gap: 10px;
+            max-width: 740px;
+        }
+
+        .hero-pill {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-pill i {
+            color: var(--primary);
+        }
+
+        /* --- CORE ADVANTAGES --- */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            max-width: 1120px;
+            margin: -46px auto 0;
+            padding: 0 5% 50px;
         }
 
         .feature-box {
             background: var(--white);
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: var(--shadow);
+            padding: 28px 24px;
+            border-radius: 18px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-md);
             text-align: center;
-            flex: 1;
-            min-width: 250px;
-            max-width: 350px;
-            transition: transform 0.3s;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
-        
+
         .feature-box:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-gold);
         }
 
-        .feature-box i {
-            font-size: 40px;
-            color: var(--primary);
-            margin-bottom: 15px;
+        .feature-icon-wrap {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px;
+            border-radius: 14px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
         }
 
-        /* --- ABOUT US --- */
-        .about-section {
-            padding: 80px 5%;
-            background: var(--white);
+        .feature-box h3 {
+            font-size: 1.18rem;
+            margin-bottom: 6px;
+        }
+
+        .feature-box p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* --- SHARED SECTION HEADERS --- */
+        .section-header {
             text-align: center;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary-dark);
+            background: var(--primary-soft);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* --- ABOUT & SERVICE STATEMENT --- */
+        .about-section {
+            padding: 75px 5%;
+            background: var(--white);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .statement-banner {
+            max-width: 1120px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+            color: var(--white);
+            border-radius: 20px;
+            padding: 28px 30px;
+            border-left: 5px solid var(--primary);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .statement-banner i {
+            font-size: 1.7rem;
+            color: var(--primary);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .statement-banner h3 {
+            font-size: 1.22rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .statement-banner p {
+            color: #e4e4e7;
+            font-size: 0.96rem;
+            line-height: 1.65;
         }
 
         .about-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 40px auto 0;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1120px;
+            margin: 0 auto;
         }
 
         .about-card {
             background: var(--bg-light);
-            padding: 40px 30px;
-            border-radius: 20px;
+            padding: 30px 24px;
+            border-radius: 18px;
+            border: 1px solid var(--border-subtle);
             border-top: 4px solid var(--primary);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: all 0.4s ease;
+            text-align: left;
+            transition: transform 0.25s ease, background 0.25s ease;
         }
 
         .about-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(212, 154, 55, 0.15);
-            background: white;
+            transform: translateY(-5px);
+            background: var(--white);
+            box-shadow: var(--shadow-md);
         }
 
         .about-card i {
-            font-size: 45px;
+            font-size: 1.75rem;
             color: var(--primary-dark);
-            margin-bottom: 20px;
+            margin-bottom: 12px;
         }
 
-        /* --- PLANS SECTION (ENHANCED & ANIMATED) --- */
-        .plans-section {
-            padding: 80px 5%;
+        .about-card h3 {
+            font-size: 1.18rem;
+            margin-bottom: 8px;
+        }
+
+        .about-card p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+        }
+
+        .stats-strip {
+            max-width: 1120px;
+            margin: 34px auto 0;
+            background: var(--text-dark);
+            color: var(--white);
+            border-radius: 18px;
+            padding: 26px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
             text-align: center;
         }
 
-        .section-title {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+        .stat-item h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: #d4d4d8;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- 3-STEP ONBOARDING --- */
+        .steps-section {
+            padding: 70px 5%;
+            background: #fffdf8;
+            border-top: 1px solid #f1e5ca;
+            border-bottom: 1px solid #f1e5ca;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .step-card {
+            background: var(--white);
+            border: 1px solid #ece6d8;
+            border-radius: 18px;
+            padding: 26px 22px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .step-card h3 {
+            font-size: 1.12rem;
+            margin-bottom: 6px;
+        }
+
+        .step-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- PLANS & SPEED FINDER --- */
+        .plans-section {
+            padding: 80px 5%;
+            background: var(--bg-light);
+        }
+
+        .speed-finder-box {
+            max-width: 800px;
+            margin: 0 auto 38px;
+            background: var(--white);
+            padding: 24px 22px;
+            border-radius: 20px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .speed-finder-box label {
+            display: block;
+            font-weight: 700;
+            font-size: 1.02rem;
+            margin-bottom: 14px;
+            color: var(--text-dark);
+        }
+
+        .calc-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .calc-btn {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            color: var(--text-dark);
+            padding: 9px 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .calc-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .calc-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .calc-result {
+            display: none;
+            margin-top: 18px;
+            padding: 18px 20px;
+            background: var(--primary-soft);
+            border-radius: 14px;
+            border: 1px dashed var(--primary);
+            text-align: left;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .calc-result.show {
+            display: flex;
+        }
+
+        .plan-filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 auto 32px;
+            max-width: 720px;
+        }
+
+        .filter-tab {
+            background: var(--white);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-dark);
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-tab:hover {
+            border-color: var(--primary);
             color: var(--primary-dark);
         }
 
-        .section-subtitle {
-            color: var(--text-light);
-            margin-bottom: 50px;
+        .filter-tab.active {
+            background: var(--text-dark);
+            border-color: var(--text-dark);
+            color: var(--white);
         }
 
         .plans-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 35px; /* Increased gap for glowing effects */
-            max-width: 1200px;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 28px;
+            max-width: 1160px;
             margin: 0 auto;
-        }
-
-        /* Custom Animations for Plans */
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-12px); }
-            100% { transform: translateY(0px); }
-        }
-
-        @keyframes intenseGlow {
-            0% { box-shadow: 0 0 10px rgba(212, 154, 55, 0.3); }
-            50% { box-shadow: 0 0 30px rgba(212, 154, 55, 0.8), 0 0 10px rgba(255, 215, 0, 0.5); }
-            100% { box-shadow: 0 0 10px rgba(212, 154, 55, 0.3); }
         }
 
         .plan-card {
             background: var(--white);
             border-radius: 20px;
-            padding: 40px 20px;
-            box-shadow: var(--shadow);
-            border: 1px solid #eee;
+            padding: 36px 24px 28px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
             position: relative;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            animation: float 5s ease-in-out infinite;
+            text-align: center;
         }
 
-        /* Stagger the floating animation so they don't move exactly together */
-        .plan-card:nth-child(1) { animation-delay: 0.0s; }
-        .plan-card:nth-child(2) { animation-delay: 0.5s; }
-        .plan-card:nth-child(3) { animation-delay: 1.0s; }
-        .plan-card:nth-child(4) { animation-delay: 1.5s; }
-        .plan-card:nth-child(5) { animation-delay: 2.0s; }
-        .plan-card:nth-child(6) { animation-delay: 2.5s; }
+        .plan-card.hidden-plan {
+            display: none;
+        }
 
         .plan-card:hover {
-            transform: translateY(-20px) scale(1.05);
+            transform: translateY(-8px);
             border-color: var(--primary);
-            box-shadow: 0 20px 40px rgba(212, 154, 55, 0.3);
-            z-index: 10;
-            animation-play-state: paused;
+            box-shadow: var(--shadow-gold);
         }
 
         .plan-card.popular {
             border: 2px solid var(--primary);
-            background: linear-gradient(to bottom, #fff, #fff8e1);
-            animation: float 4s ease-in-out infinite, intenseGlow 3s infinite;
+            background: linear-gradient(to bottom, #ffffff 0%, #fffaf0 100%);
+            box-shadow: 0 12px 32px rgba(212, 154, 55, 0.16);
         }
 
         .plan-card.vip {
-            border: 2px solid var(--primary);
-            background: linear-gradient(to bottom, #222, #050505);
-            color: white;
-            animation: float 3s ease-in-out infinite, intenseGlow 2s infinite;
+            background: linear-gradient(145deg, #1f1f23 0%, #09090b 100%);
+            border: 1px solid #3f3f46;
+            color: var(--white);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
         }
 
-        .plan-card.vip:hover {
-            box-shadow: 0 25px 60px rgba(212, 154, 55, 0.9);
-        }
-
-        .plan-card.vip .plan-name, 
-        .plan-card.vip .plan-price, 
+        .plan-card.vip .plan-name,
+        .plan-card.vip .plan-price,
         .plan-card.vip .plan-speed,
         .plan-card.vip li,
         .plan-card.vip .plan-price span {
-            color: white !important;
+            color: var(--white);
         }
-        
+
+        .plan-card.vip .plan-speed {
+            border-bottom-color: rgba(255, 255, 255, 0.16);
+        }
+
         .plan-card.vip .install-fee {
-            background: #333;
-            color: #ddd;
+            background: #27272a;
+            color: #e4e4e7;
         }
 
         .badge {
             position: absolute;
-            top: -15px;
+            top: -13px;
             left: 50%;
             transform: translateX(-50%);
             background: var(--primary);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: bold;
+            color: var(--white);
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
             white-space: nowrap;
-            box-shadow: 0 4px 10px rgba(212, 154, 55, 0.5);
+            box-shadow: 0 4px 12px rgba(212, 154, 55, 0.4);
+        }
+
+        .plan-card.vip .badge {
+            background: var(--white);
+            color: var(--text-dark);
         }
 
         .plan-icon {
-            font-size: 45px;
+            font-size: 2.3rem;
             color: var(--primary);
-            margin-bottom: 15px;
-            opacity: 0.9;
-            transition: transform 0.3s;
-        }
-        
-        .plan-card:hover .plan-icon {
-            transform: scale(1.2);
-        }
-
-        .plan-card.vip .plan-icon {
-            color: var(--primary);
-            filter: drop-shadow(0 0 15px rgba(212,154,55,0.6));
-            font-size: 50px;
+            margin-bottom: 12px;
         }
 
         .plan-name {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 700;
             color: var(--text-dark);
         }
 
         .plan-price {
-            font-size: 3rem;
+            font-size: 2.75rem;
             font-weight: 800;
             color: var(--primary-dark);
-            margin: 10px 0;
+            margin: 6px 0;
+            line-height: 1.1;
         }
 
         .plan-price span {
-            font-size: 1rem;
-            color: var(--text-light);
-            font-weight: 400;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
         .plan-speed {
-            font-size: 1.2rem;
-            font-weight: 600;
+            font-size: 1.1rem;
+            font-weight: 700;
             color: var(--text-dark);
-            border-bottom: 1px dashed #ddd;
-            padding-bottom: 15px;
-            margin-bottom: 15px;
+            border-bottom: 1px dashed #e4e4e7;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .plan-features {
             list-style: none;
             margin-bottom: 20px;
             text-align: left;
-            padding-left: 10px;
+            padding-left: 6px;
         }
 
         .plan-features li {
-            margin-bottom: 10px;
-            color: var(--text-light);
-            font-size: 0.95rem;
+            margin-bottom: 9px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 9px;
         }
 
         .plan-features li i {
             color: var(--primary);
-            margin-right: 10px;
-            width: 15px;
+            width: 16px;
+            text-align: center;
+            flex-shrink: 0;
         }
 
         .install-fee {
-            background: #f0f0f0;
-            padding: 10px;
-            border-radius: 8px;
-            font-size: 0.9rem;
+            background: #f4f4f5;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 0.86rem;
             font-weight: 600;
-            color: var(--text-light);
-            margin-bottom: 20px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
         }
 
         .select-btn {
             background: var(--text-dark);
-            color: white;
-            padding: 15px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            display: block;
-            transition: background 0.3s, transform 0.2s;
+            color: var(--white);
+            padding: 13px 16px;
+            border-radius: 12px;
+            font-weight: 700;
             cursor: pointer;
             border: none;
-            font-size: 1.1rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
             width: 100%;
+            transition: background 0.2s, transform 0.2s;
         }
 
-        .plan-card.popular .select-btn, .plan-card.vip .select-btn {
+        .plan-card.popular .select-btn,
+        .plan-card.vip .select-btn {
             background: var(--primary);
         }
 
@@ -433,180 +824,439 @@
         }
 
         .disclaimer {
-            margin-top: 35px;
-            font-size: 0.9rem;
-            color: var(--text-dark);
-            background: #fff3cd;
-            padding: 15px;
-            border-radius: 8px;
-            display: inline-block;
-            border: 1px solid #ffeeba;
-            max-width: 800px;
+            margin: 34px auto 0;
+            font-size: 0.88rem;
+            color: #713f12;
+            background: #fefce8;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid #fef08a;
+            max-width: 820px;
             text-align: left;
+        }
+
+        /* --- SUBSCRIBER REVIEWS (EXPANDED + INTERACTIVE FILTER) --- */
+        .testimonials-section {
+            padding: 78px 5%;
+            background: var(--white);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .review-filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 auto 28px;
+        }
+
+        .review-tab {
+            background: var(--bg-light);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-dark);
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .review-tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+            gap: 22px;
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--bg-light);
+            border-radius: 18px;
+            padding: 24px 22px;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .testimonial-card.hidden-review {
+            display: none;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stars {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+        }
+
+        .testimonial-quote {
+            color: var(--text-dark);
+            font-size: 0.94rem;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        .testimonial-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* --- PAYMENT CHANNELS --- */
+        .payments-section {
+            padding: 70px 5%;
+            background: var(--bg-light);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .payments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .payment-card {
+            background: var(--white);
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .payment-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .payment-card h4 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .payment-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
         }
 
         /* --- COVERAGE AREA --- */
         .coverage {
-            background: #222;
-            color: white;
-            padding: 60px 5%;
+            background: #18181b;
+            color: var(--white);
+            padding: 65px 5%;
             text-align: center;
         }
 
         .coverage h2 {
             color: var(--primary);
-            margin-bottom: 20px;
+            font-size: 2.1rem;
+            margin-bottom: 8px;
+        }
+
+        .coverage p {
+            color: #d4d4d8;
+            font-size: 0.98rem;
         }
 
         .locations {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 14px;
             flex-wrap: wrap;
-            margin-top: 30px;
-            margin-bottom: 30px;
+            margin-top: 26px;
         }
 
         .location-tag {
-            background: rgba(255,255,255,0.1);
-            padding: 10px 25px;
-            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 11px 22px;
+            border-radius: 999px;
             border: 1px solid var(--primary);
-            color: white;
-            transition: all 0.3s ease;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
         }
-        
+
         .location-tag:hover {
             background: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(212, 154, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .location-soon {
+            background: transparent;
+            border: 1px dashed #71717a;
+            color: #a1a1aa;
+            cursor: default;
+        }
+
+        .location-soon:hover {
+            background: transparent;
+            transform: none;
         }
 
         /* --- FAQ SECTION --- */
         .faq-section {
             padding: 80px 5%;
             background: var(--white);
-            text-align: center;
         }
 
         .faq-container {
-            max-width: 800px;
-            margin: 40px auto 0;
-            text-align: left;
+            max-width: 820px;
+            margin: 0 auto;
         }
 
         .faq-item {
-            background: var(--bg-light);
-            border-radius: 10px;
-            margin-bottom: 15px;
-            border-left: 4px solid var(--primary);
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            background: var(--white);
+            border-radius: 16px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
             overflow: hidden;
-            transition: all 0.3s;
+            transition: border-color 0.25s ease;
+        }
+
+        .faq-item.active {
+            border-color: var(--primary);
         }
 
         .faq-question {
-            padding: 20px;
+            padding: 18px 20px;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1.02rem;
             color: var(--text-dark);
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: color 0.3s;
+            gap: 12px;
         }
 
         .faq-question:hover {
-            color: var(--primary);
+            color: var(--primary-dark);
         }
 
         .faq-question i {
             transition: transform 0.3s ease;
             color: var(--primary);
+            flex-shrink: 0;
         }
 
         .faq-answer {
             padding: 0 20px;
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.4s ease-out, padding 0.4s ease;
-            color: var(--text-light);
-            font-size: 0.95rem;
-            line-height: 1.7;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.65;
         }
 
         .faq-item.active .faq-answer {
-            padding: 0 20px 20px 20px;
-            max-height: 300px; /* Safe upper limit for transition */
+            padding: 0 20px 18px;
+            max-height: 300px;
         }
 
         .faq-item.active .faq-question i {
             transform: rotate(180deg);
         }
 
-        /* --- APPLICATION FORM MODAL --- */
+        /* --- REFERRAL PROGRAM BANNER --- */
+        .referral-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #784b10 100%);
+            color: var(--white);
+            padding: 56px 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .referral-inner {
+            max-width: 780px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .referral-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .referral-inner h2 {
+            font-size: 2.2rem;
+            margin: 14px 0 10px;
+        }
+
+        .referral-inner p {
+            font-size: 1.05rem;
+            opacity: 0.94;
+            margin-bottom: 24px;
+        }
+
+        .referral-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-ref-primary {
+            background: var(--white);
+            color: var(--primary-dark);
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s;
+        }
+
+        .btn-ref-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-ref-secondary {
+            background: rgba(255, 255, 255, 0.16);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 13px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-ref-secondary:hover {
+            background: rgba(255, 255, 255, 0.26);
+        }
+
+        /* --- APPLICATION MODAL --- */
         .modal-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.8);
-            z-index: 2000;
-            display: none; 
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 2600;
+            display: none;
             justify-content: center;
             align-items: center;
             backdrop-filter: blur(5px);
+            padding: 14px;
         }
 
         .modal-content {
             background: var(--white);
-            padding: 30px;
+            padding: 28px 24px;
             border-radius: 20px;
-            max-width: 500px;
-            width: 90%;
+            max-width: 520px;
+            width: 100%;
             position: relative;
-            border: 3px solid var(--primary);
-            animation: slideDown 0.3s ease-out;
-            max-height: 90vh;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+            animation: springPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-height: 92vh;
             overflow-y: auto;
         }
 
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes springPop {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
         }
 
         .close-modal {
             position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 28px;
+            top: 14px;
+            right: 18px;
+            font-size: 26px;
             cursor: pointer;
-            color: var(--text-light);
-            transition: color 0.2s;
-            z-index: 10;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            line-height: 1;
         }
-        
-        .close-modal:hover { color: red; }
+
+        .close-modal:hover {
+            color: #dc2626;
+        }
 
         .modal-content h3 {
-            color: var(--text-dark);
-            font-size: 1.8rem;
-            margin-bottom: 5px;
+            font-size: 1.6rem;
+            margin-bottom: 4px;
             text-align: center;
         }
 
+        .selected-plan-banner {
+            background: var(--primary-soft);
+            border: 1px solid rgba(212, 154, 55, 0.35);
+            border-radius: 12px;
+            padding: 11px 14px;
+            margin: 14px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.88rem;
+        }
+
+        .selected-plan-banner strong {
+            color: var(--primary-dark);
+        }
+
         .payment-terms-box {
-            background: #e8f4fd;
-            border-left: 4px solid #007bff;
-            padding: 12px 15px;
-            border-radius: 0 8px 8px 0;
-            margin: 15px 0 25px 0;
-            font-size: 0.9rem;
-            color: #004085;
-            text-align: left;
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 11px 14px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 18px;
+            font-size: 0.86rem;
+            color: #1e3a8a;
         }
 
         .form-group {
@@ -618,74 +1268,75 @@
             display: block;
             margin-bottom: 5px;
             font-weight: 600;
-            color: var(--text-dark);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
 
         .form-group input[type="text"],
-        .form-group input[type="tel"] {
+        .form-group input[type="tel"],
+        .form-group select,
+        .form-group textarea {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
+            padding: 12px 14px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .form-group input:focus {
+        .form-group textarea {
+            resize: vertical;
+            min-height: 72px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            background: var(--white);
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 5px rgba(212, 154, 55, 0.3);
+            box-shadow: 0 0 0 4px rgba(212, 154, 55, 0.16);
         }
 
-        /* MAP STYLES */
-        .map-wrapper {
-            margin-bottom: 20px;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #ddd;
-        }
-        .map-tools {
+        .landmark-chips {
+            margin-top: 8px;
             display: flex;
-            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
             align-items: center;
-            background: #f1f1f1;
-            padding: 10px;
-            border-bottom: 1px solid #ddd;
         }
-        .btn-locate {
-            background: #007bff;
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 5px;
+
+        .landmark-chip {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
             cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: bold;
-            transition: background 0.2s;
+            color: #334155;
+            font-weight: 600;
         }
-        .btn-locate:hover { background: #0056b3; }
-        #map {
-            height: 220px; 
-            width: 100%; 
-            z-index: 1;
+
+        .landmark-chip:hover {
+            background: #e2e8f0;
         }
 
         .ups-toggle {
-            background: #fdf8ef;
+            background: var(--primary-soft);
             border: 1px solid var(--primary);
-            padding: 15px;
-            border-radius: 10px;
+            padding: 14px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             cursor: pointer;
-            margin-bottom: 25px;
+            margin-bottom: 18px;
             text-align: left;
         }
 
         .ups-toggle input {
-            transform: scale(1.3);
+            transform: scale(1.25);
             cursor: pointer;
         }
 
@@ -695,743 +1346,1205 @@
             gap: 10px;
         }
 
-        .btn-whatsapp {
-            background: #25D366; color: white; padding: 15px; border: none; border-radius: 8px;
-            font-size: 1.1rem; font-weight: bold; cursor: pointer; display: flex; justify-content: center;
-            align-items: center; gap: 10px; transition: background 0.3s;
+        .btn-whatsapp,
+        .btn-messenger {
+            color: var(--white);
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: opacity 0.2s, transform 0.2s;
         }
-        .btn-whatsapp:hover { background: #1ebe57; }
+
+        .btn-whatsapp {
+            background: #25D366;
+        }
 
         .btn-messenger {
-            background: #0084FF; color: white; padding: 15px; border: none; border-radius: 8px;
-            font-size: 1.1rem; font-weight: bold; cursor: pointer; display: flex; justify-content: center;
-            align-items: center; gap: 10px; transition: background 0.3s;
+            background: #0084FF;
         }
-        .btn-messenger:hover { background: #0073e6; }
 
-        /* --- CUSTOM ALERT NOTIFICATION --- */
+        .btn-whatsapp:hover,
+        .btn-messenger:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        /* --- CUSTOM ALERT & TRACKER MODAL --- */
         .custom-alert-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6); z-index: 9999; display: none;
-            justify-content: center; align-items: center; backdrop-filter: blur(3px);
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(3px);
+            padding: 16px;
         }
+
         .custom-alert-box {
-            background: white; padding: 30px; border-radius: 15px;
-            text-align: center; max-width: 350px; width: 90%;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border-top: 5px solid #e74c3c;
+            background: var(--white);
+            padding: 28px 24px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+            animation: springPop 0.28s ease-out;
+            border-top: 5px solid #dc2626;
         }
-        @keyframes popIn { 
-            0% { transform: scale(0.8); opacity: 0; } 
-            100% { transform: scale(1); opacity: 1; } 
+
+        .custom-alert-icon {
+            font-size: 46px;
+            color: #dc2626;
+            margin-bottom: 12px;
         }
-        .custom-alert-icon { font-size: 50px; color: #e74c3c; margin-bottom: 15px; }
-        .custom-alert-box h4 { font-size: 1.3rem; margin-bottom: 10px; color: var(--text-dark); }
-        .custom-alert-box p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 20px; }
+
+        .custom-alert-box h4 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .custom-alert-box p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 20px;
+        }
+
         .custom-alert-btn {
-            background: var(--text-dark); color: white; border: none; padding: 10px 25px;
-            border-radius: 25px; font-weight: bold; cursor: pointer; transition: background 0.3s;
+            background: var(--text-dark);
+            color: var(--white);
+            border: none;
+            padding: 10px 26px;
+            border-radius: 999px;
+            font-weight: 700;
+            cursor: pointer;
         }
-        .custom-alert-btn:hover { background: var(--primary); }
+
+        .custom-alert-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* --- LIVE SUPPORT AI CHAT WIDGET --- */
+        .ai-chat-fab {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: var(--text-dark);
+            color: var(--white);
+            border: 2px solid var(--primary);
+            height: 52px;
+            padding: 0 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+            z-index: 2100;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .ai-chat-fab:hover {
+            transform: translateY(-2px);
+            background: var(--primary-dark);
+        }
+
+        .ai-chat-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22c55e;
+            display: inline-block;
+        }
+
+        .ai-chat-window {
+            position: fixed;
+            bottom: 84px;
+            right: 22px;
+            width: 365px;
+            max-width: calc(100vw - 28px);
+            height: 490px;
+            max-height: calc(100vh - 110px);
+            background: var(--white);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            z-index: 2200;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: springPop 0.25s ease-out;
+        }
+
+        .ai-chat-window.open {
+            display: flex;
+        }
+
+        .ai-chat-header {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .ai-chat-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-chat-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .ai-chat-body {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ai-msg {
+            max-width: 85%;
+            padding: 10px 13px;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+
+        .ai-msg.bot {
+            background: var(--white);
+            color: var(--text-dark);
+            border: 1px solid var(--border-subtle);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .ai-msg.user {
+            background: var(--primary);
+            color: var(--white);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            font-weight: 500;
+        }
+
+        .ai-quick-prompts {
+            padding: 8px 12px;
+            background: var(--white);
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .ai-quick-prompts::-webkit-scrollbar {
+            display: none;
+        }
+
+        .ai-chip {
+            background: var(--primary-soft);
+            border: 1px solid rgba(212, 154, 55, 0.35);
+            color: var(--text-dark);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .ai-chip:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .ai-chat-footer {
+            padding: 10px 12px;
+            background: var(--white);
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            gap: 8px;
+        }
+
+        .ai-chat-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+        }
+
+        .ai-chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .ai-chat-send {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 38px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .ai-chat-send:hover {
+            background: var(--primary-dark);
+        }
+
+        /* --- FLOATING PROMO BANNER --- */
+        .promo-sticky {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 14px 18px;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+            border-left: 4px solid var(--primary);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            max-width: 330px;
+        }
 
         /* --- FOOTER --- */
         footer {
-            background: var(--white); padding: 40px 5%; text-align: center; border-top: 1px solid #ddd;
+            background: var(--white);
+            padding: 42px 5%;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
         }
-        .contact-info { font-size: 1.2rem; margin-bottom: 20px; font-weight: bold; }
-        .contact-info a { color: var(--primary-dark); text-decoration: none; }
-        
+
+        .contact-info {
+            font-size: 1.15rem;
+            margin: 12px 0 20px;
+            font-weight: 700;
+        }
+
+        .contact-info a {
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        /* --- SCROLL REVEAL --- */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
+            .hero h1 { font-size: 2.3rem; }
+            .section-title { font-size: 1.9rem; }
             .nav-links { display: none; }
-        }
-        
-                @keyframes pulse {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(19, 115, 51, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(19, 115, 51, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(19, 115, 51, 0); }
+            .mobile-menu-btn { display: inline-flex; }
+            .calc-result { flex-direction: column; text-align: center; }
+            .statement-banner { flex-direction: column; padding: 22px 20px; }
         }
 
-
-        @keyframes slideInLeft {
-            from { transform: translateX(-110%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
+        @media (max-width: 600px) {
+            .promo-sticky { display: none !important; }
         }
-        
-        /* Automatically hides the floating banner on small screens to avoid blocking the UI */
-        @media (max-width: 576px) {
-            #promoSticky { display: none !important; }
-        }
-
-        /* Dynamic plan profile indicator classes */
-        .plan-card:hover::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 6px;
-            background: var(--primary);
-            border-radius: 20px 20px 0 0;
-        }
-        
-        .plan-card:nth-child(1):hover::before { background: #9ca3af; } /* Basic Gray */
-        .plan-card:nth-child(3):hover::before { background: #ef4444; } /* Gamer Red */
-        .plan-card:nth-child(4):hover::before { background: #3b82f6; } /* Premium Blue */
-        .plan-card:nth-child(5):hover::before { background: #10b981; } /* Business Green */
-
-/* --- ENHANCED GENERAL EFFECTS --- */
-.hero h1 span {
-    text-shadow: 0 0 15px rgba(212, 154, 55, 0.4);
-    animation: goldGlow 3s ease-in-out infinite alternative;
-}
-
-@keyframes goldGlow {
-    from { text-shadow: 0 0 10px rgba(212, 154, 55, 0.3); }
-    to { text-shadow: 0 0 25px rgba(212, 154, 55, 0.8), 0 0 10px rgba(255, 215, 0, 0.4); }
-}
-
-/* --- CLIENT LOGIN MODAL SYSTEM --- */
-.login-avatar {
-    width: 70px;
-    height: 70px;
-    background: #fff8e1;
-    color: var(--primary);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    margin: 0 auto 20px;
-    border: 2px solid var(--primary);
-}
-
-.remember-forgot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.85rem;
-    margin-bottom: 20px;
-}
-
-.remember-forgot a {
-    color: var(--primary-dark);
-    text-decoration: none;
-    font-weight: 600;
-}
-
-
-
-
-
-
     </style>
 </head>
 <body>
 
+    <!-- NAVIGATION -->
     <nav>
-        <a href="#" class="logo">
+        <a href="#home" class="logo">
             <i class="fas fa-wifi"></i> N'RTECH
         </a>
         <div class="nav-links">
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#plans">Plans</a>
+            <a href="#reviews">Reviews</a>
             <a href="#coverage">Coverage</a>
-            <a href="#faq">FAQ</a> <!-- Added FAQ link -->
-            <a href="client.html" class="btn-client">Client Portal</a>
-
+            <a href="#faq">FAQ</a>
+            <a href="client.html" class="btn-client"><i class="fas fa-user-lock"></i> Client Portal</a>
         </div>
+        <button type="button" class="mobile-menu-btn" onclick="openMobileDrawer()" aria-label="Open menu">
+            <i class="fas fa-bars"></i>
+        </button>
     </nav>
 
-        
-            <section class="hero" id="home">
-        <!-- N'RTECH Logo aligned above the heading -->
-        <img src="logo.png" alt="N'RTECH Logo" style="width: 100%; max-width: 230px; height: auto; margin-bottom: 20px; filter: drop-shadow(0 10px 20px rgba(212, 154, 55, 0.2));">
+    <!-- MOBILE SIDE DRAWER -->
+    <div class="mobile-drawer-overlay" id="mobileDrawerOverlay" onclick="closeMobileDrawer(event)">
+        <div class="mobile-drawer" onclick="event.stopPropagation()">
+            <div class="mobile-drawer-header">
+                <span class="logo" style="font-size: 1.2rem;"><i class="fas fa-wifi"></i> N'RTECH</span>
+                <button type="button" onclick="closeMobileDrawer()" aria-label="Close menu" style="background: none; border: none; font-size: 1.6rem; color: var(--text-muted); cursor: pointer;">×</button>
+            </div>
+            <a href="#home" onclick="closeMobileDrawer()"><i class="fas fa-home" style="color:var(--primary)"></i> Home</a>
+            <a href="#about" onclick="closeMobileDrawer()"><i class="fas fa-info-circle" style="color:var(--primary)"></i> About & Statement</a>
+            <a href="#plans" onclick="closeMobileDrawer()"><i class="fas fa-tachometer-alt" style="color:var(--primary)"></i> View Fiber Plans</a>
+            <a href="#reviews" onclick="closeMobileDrawer()"><i class="fas fa-star" style="color:var(--primary)"></i> Subscriber Reviews</a>
+            <a href="#coverage" onclick="closeMobileDrawer()"><i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> Coverage Areas</a>
+            <a href="#faq" onclick="closeMobileDrawer()"><i class="fas fa-question-circle" style="color:var(--primary)"></i> FAQ & Rewards</a>
+            <button type="button" class="drawer-action" onclick="closeMobileDrawer(); toggleAiChat(true);">
+                <i class="fas fa-robot" style="color:var(--primary)"></i> Ask Live AI Support
+            </button>
+            <a href="tel:09468953577" onclick="closeMobileDrawer()"><i class="fas fa-phone-alt" style="color:var(--primary)"></i> Call / Text Support</a>
+            <button type="button" class="drawer-action drawer-apply" onclick="closeMobileDrawer(); openApplyModal('Basic');">
+                <i class="fas fa-paper-plane"></i> Apply Online Now
+            </button>
+            <a href="client.html" class="drawer-portal"><i class="fas fa-user-lock"></i> Client Login / Portal</a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION (NO TOP BAR, NO BADGE ABOVE LOGO) -->
+    <section class="hero" id="home">
+        <div class="logo-frame">
+            <img src="logo.png" alt="N'RTECH Logo" class="hero-logo">
+        </div>
         
         <h1>Connect to the World<br>with <span>N'RTECH Fiber</span></h1>
         <p>Reliable, affordable, and high-speed internet for your home and business.</p>
 
-        
-        <!-- NEW CLIENT LOGIN BUTTON -->
-        <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px;">
-            <a href="client.html" class="cta-button" style="background: var(--text-dark);">
-    <i class="fas fa-user-lock"></i> Client Login
-</a>
-
-
-            <a href="#plans" class="cta-button">View Fiber Plans</a>
+        <div class="hero-highlights">
+            <span class="hero-pill"><i class="fas fa-infinity"></i> Pure Unlimited Data</span>
+            <span class="hero-pill"><i class="fas fa-router"></i> Free Basic Wi-Fi Router</span>
+            <span class="hero-pill"><i class="fas fa-calendar-check"></i> Free Use Until the 20th</span>
+            <span class="hero-pill"><i class="fas fa-tools"></i> 1–3 Days Fast Install</span>
         </div>
     </section>
 
-
+    <!-- CORE ADVANTAGES -->
     <section class="features">
         <div class="feature-box">
-            <i class="fas fa-bolt"></i>
-            <h3>High Speed</h3>
-            <p>Experience lag-free gaming and buffer-free streaming with our optimized fiber network.</p>
+            <div class="feature-icon-wrap"><i class="fas fa-bolt"></i></div>
+            <h3>Low-Latency Speed</h3>
+            <p>Optimized routing for smooth online gaming, HD/4K streaming, and buffer-free online classes.</p>
         </div>
         <div class="feature-box">
-            <i class="fas fa-headset"></i>
-            <h3>Local Support</h3>
-            <p>We are a local ISP. We respond faster and care more about our neighbors.</p>
+            <div class="feature-icon-wrap"><i class="fas fa-headset"></i></div>
+            <h3>Dedicated Local Support</h3>
+            <p>Based right here in Tubod—we respond faster and resolve line issues without call-center delays.</p>
         </div>
         <div class="feature-box">
-            <i class="fas fa-wallet"></i>
-            <h3>Affordable</h3>
-            <p>Flexible installation options starting as low as ₱1,500 with friendly billing terms.</p>
+            <div class="feature-icon-wrap"><i class="fas fa-wallet"></i></div>
+            <h3>Transparent & Rewarding</h3>
+            <p>Plans start at ₱499/mo with no data caps, plus Advance & On-Time Points in your Client Portal.</p>
         </div>
     </section>
 
+    <!-- ABOUT, SERVICE STATEMENT & METRICS -->
     <section class="about-section" id="about">
-        <h2 class="section-title">Who We Are</h2>
-        <p class="section-subtitle">Connecting communities in Northern Mindanao with reliable fiber internet.</p>
+        <div class="section-header">
+            <span class="section-eyebrow">About & Commitment</span>
+            <h2 class="section-title">Built for Local Homes & Businesses</h2>
+            <p class="section-subtitle">Bridging communities in Northern Mindanao with dependable fiber connectivity.</p>
+        </div>
+
+        <div class="statement-banner">
+            <i class="fas fa-quote-left"></i>
+            <div>
+                <h3>Our Service Statement</h3>
+                <p>
+                    At N'RTECH Internet Services, we commit to delivering honest, unlimited fiber internet with clear pricing, zero data caps, and hands-on local care. Every subscriber receives free usage until the 20th of the month, transparent installation quotes, and a dedicated neighborhood team that treats your connection like our own.
+                </p>
+            </div>
+        </div>
+
         <div class="about-grid">
             <div class="about-card">
                 <i class="fas fa-network-wired"></i>
-                <h3>Introduction</h3>
-                <p>N'RTECH INTERNET SERVICES is your dedicated local ISP based in Tubod. We believe everyone deserves seamless, modern connectivity without the exorbitant price tags and data caps.</p>
+                <h3>Who We Are</h3>
+                <p>N'RTECH Internet Services is a dedicated local ISP based in Tubod, delivering modern fiber connectivity without hidden charges or throttling.</p>
             </div>
             <div class="about-card">
                 <i class="fas fa-bullseye"></i>
                 <h3>Our Mission</h3>
-                <p>To provide consistently fast, highly reliable, and affordable internet services while maintaining exceptional local customer support for every household and business in our coverage.</p>
+                <p>To provide consistently fast, reliable, and budget-friendly internet backed by responsive neighborhood customer support.</p>
             </div>
             <div class="about-card">
                 <i class="fas fa-eye"></i>
                 <h3>Our Vision</h3>
-                <p>To become the most trusted internet service provider in our local, bridging the digital divide and empowering communities one connection at a time.</p>
+                <p>To be the most trusted community fiber provider, empowering students, remote workers, and local businesses every day.</p>
             </div>
         </div>
-    </section>
-    
-   <!-- FLOATING PROMO BANNER -->
-    <div id="promoSticky" style="position: fixed; bottom: 20px; left: 20px; background: var(--text-dark); color: white; padding: 15px 25px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border-left: 5px solid var(--primary); z-index: 999; display: flex; align-items: center; gap: 15px; animation: slideInLeft 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
-        <div>
-            <span style="background: var(--primary); font-size: 0.75rem; font-weight: bold; padding: 2px 8px; border-radius: 4px; text-transform: uppercase;">Limited Offer</span>
-            <p style="margin-top: 4px; font-size: 0.9rem; font-weight: 600;">Apply today & get free internet use until the 20th!</p>
-        </div>
-        <button onclick="document.getElementById('promoSticky').style.display='none';" style="background: transparent; border: none; color: #aaa; cursor: pointer; font-size: 1.2rem; padding: 0 5px; transition: color 0.2s;">×</button>
-    </div>
 
-    <!-- STATS COUNTER BANNER -->
-    <section style="padding: 40px 5%; background: var(--bg-light); border-top: 1px solid #eee; border-bottom: 1px solid #eee;">
-        <div style="display: flex; justify-content: space-around; max-width: 1000px; margin: 0 auto; flex-wrap: wrap; gap: 30px; text-align: center;">
-            <div>
-                <h3 style="font-size: 2.5rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 5px;">99.9%</h3>
-                <p style="color: var(--text-light); font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Fiber Uptime</p>
+        <div class="stats-strip">
+            <div class="stat-item">
+                <h3>99.9%</h3>
+                <p>Fiber Uptime</p>
             </div>
-            <div style="border-left: 1px solid #ddd; padding-left: 30px;">
-                <h3 style="font-size: 2.5rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 5px;">1-3 Days</h3>
-                <p style="color: var(--text-light); font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Fast Installation</p>
+            <div class="stat-item">
+                <h3>1–3 Days</h3>
+                <p>Standard Installation</p>
             </div>
-            <div style="border-left: 1px solid #ddd; padding-left: 30px;">
-                <h3 style="font-size: 2.5rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 5px;">24/7</h3>
-                <p style="color: var(--text-light); font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Station Monitoring</p>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Network Monitoring</p>
+            </div>
+            <div class="stat-item">
+                <h3>Every 20th</h3>
+                <p>Fixed Monthly Billing</p>
             </div>
         </div>
     </section>
 
-    <!-- NETWORK STATUS BAR -->
-    <div style="background: #e6f4ea; border-bottom: 1px solid #ceead6; padding: 8px 5%; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 0.9rem;">
-        <span style="height: 10px; width: 10px; background-color: #137333; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #137333; animation: pulse 1.8s infinite;"></span>
-        <span style="color: #137333; font-weight: 600;">N'RTECH Live Status:</span> 
-        <span style="color: #202124;">All systems operational in Tubod, San Vicente, Patudan, & Pualas.</span>
-    </div>
+    <!-- 3-STEP ONBOARDING -->
+    <section class="steps-section">
+        <div class="section-header">
+            <span class="section-eyebrow">Simple Onboarding</span>
+            <h2 class="section-title">Get Connected in 3 Easy Steps</h2>
+            <p class="section-subtitle">No complicated paperwork—apply online and get installed within days.</p>
+        </div>
 
-
-    <!-- SPEED CALCULATOR SECTION -->
-    <section class="calculator-section" style="padding: 60px 5%; background: var(--white); text-align: center; border-bottom: 1px solid #ddd;">
-        <h2 class="section-title">Not Sure What Speed You Need?</h2>
-        <p class="section-subtitle" style="margin-bottom: 30px;">Tell us your device count, and we will recommend the perfect plan for your household.</p>
-        
-        <div style="max-width: 500px; margin: 0 auto; background: var(--bg-light); padding: 30px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid #eef;">
-            <label style="font-weight: bold; display: block; margin-bottom: 15px; font-size: 1.1rem;">How many devices will connect at the same time?</label>
-            
-            <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 25px; flex-wrap: wrap;">
-                <button type="button" class="calc-btn" onclick="calculatePlan(1, 4)" style="background: white; border: 2px solid #ccc; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-weight: bold; transition: all 0.3s;">1 - 4 Devices</button>
-                <button type="button" class="calc-btn" onclick="calculatePlan(5, 12)" style="background: white; border: 2px solid #ccc; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-weight: bold; transition: all 0.3s;">5 - 12 Devices</button>
-                <button type="button" class="calc-btn" onclick="calculatePlan(13, 20)" style="background: white; border: 2px solid #ccc; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-weight: bold; transition: all 0.3s;">13 - 20 Devices</button>
-                <button type="button" class="calc-btn" onclick="calculatePlan(21, 100)" style="background: white; border: 2px solid #ccc; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-weight: bold; transition: all 0.3s;">21+ Devices</button>
+        <div class="steps-grid">
+            <div class="step-card">
+                <span class="step-num">1</span>
+                <h3>Choose Plan & Apply Online</h3>
+                <p>Pick your preferred speed tier below and submit your details via WhatsApp or Messenger in under a minute.</p>
             </div>
-
-            <div id="calcResult" style="display: none; padding: 20px; background: #fff8e1; border-radius: 12px; border: 1px dashed var(--primary); animation: slideDown 0.3s ease-out;">
-                <p style="font-size: 0.95rem; color: var(--text-light); text-transform: uppercase; font-weight: bold; letter-spacing: 1px; margin-bottom: 5px;">Our Recommendation</p>
-                <h4 id="recPlanName" style="font-size: 1.8rem; color: var(--primary-dark); margin-bottom: 5px;">Family Plan</h4>
-                <p id="recPlanDesc" style="font-size: 1rem; color: var(--text-dark); margin-bottom: 15px;">Up to 15 Mbps — Perfect for steady streaming & social media browsing.</p>
-                <a id="recPlanLink" href="#plans" class="cta-button" style="padding: 8px 25px; font-size: 0.95rem;">View Price & Apply</a>
+            <div class="step-card">
+                <span class="step-num">2</span>
+                <h3>Line Check & Installation</h3>
+                <p>Our local technicians verify fiber box distance, confirm your exact install fee, and set up your router in 1–3 days.</p>
+            </div>
+            <div class="step-card">
+                <span class="step-num">3</span>
+                <h3>Free Use Until the 20th</h3>
+                <p>Pay only the installation fee upfront and enjoy free internet until your first monthly billing cycle on the 20th.</p>
             </div>
         </div>
     </section>
 
-
-        
-
-
-
+    <!-- PLANS & INTERACTIVE SPEED FINDER -->
     <section class="plans-section" id="plans">
-        <h2 class="section-title">Choose Your Speed</h2>
-        <p class="section-subtitle">No data caps. No hidden charges. Just pure internet.</p>
+        <div class="section-header">
+            <span class="section-eyebrow">Fiber Plans</span>
+            <h2 class="section-title">Choose Your Speed</h2>
+            <p class="section-subtitle">Unlimited fiber internet with free basic modem/router included.</p>
+        </div>
 
-    <!-- SPEED INTERPRETATION GUIDE -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; max-width: 1200px; margin: 0 auto 40px; padding: 0 15px;">
-        <div style="background: white; padding: 15px; border-radius: 10px; display: flex; align-items: center; gap: 12px; border: 1px solid #eee;">
-            <div style="background: #eef3ff; color: #3b82f6; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;"><i class="fas fa-gamepad"></i></div>
-            <div style="text-align: left;">
-                <h4 style="font-size: 0.95rem; margin-bottom: 2px;">Ping & Gaming</h4>
-                <p style="font-size: 0.8rem; color: var(--text-light);">Optimized routing paths for standard MOBA servers.</p>
+        <!-- INTERACTIVE DEVICE CALCULATOR -->
+        <div class="speed-finder-box">
+            <label>Not sure which speed fits? Tap your simultaneous device count:</label>
+            <div class="calc-btn-group">
+                <button type="button" class="calc-btn" onclick="calculatePlan(this, 'Basic')">5 – 7 Devices</button>
+                <button type="button" class="calc-btn" onclick="calculatePlan(this, 'Family')">8 – 10 Devices</button>
+                <button type="button" class="calc-btn" onclick="calculatePlan(this, 'Gamer')">12 – 15 Devices</button>
+                <button type="button" class="calc-btn" onclick="calculatePlan(this, 'Premium')">15+ Devices</button>
+                <button type="button" class="calc-btn" onclick="calculatePlan(this, 'Business')">20+ Devices</button>
+                <button type="button" class="calc-btn" onclick="calculatePlan(this, 'VIP ULTIMATE')">30+ Heavy / VIP</button>
             </div>
-        </div>
-        <div style="background: white; padding: 15px; border-radius: 10px; display: flex; align-items: center; gap: 12px; border: 1px solid #eee;">
-            <div style="background: #fef2f2; color: #ef4444; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;"><i class="fas fa-tv"></i></div>
-            <div style="text-align: left;">
-                <h4 style="font-size: 0.95rem; margin-bottom: 2px;">4K/HD Streaming</h4>
-                <p style="font-size: 0.8rem; color: var(--text-light);">No stuttering on Smart TVs or mobile screens.</p>
-            </div>
-        </div>
-        <div style="background: white; padding: 15px; border-radius: 10px; display: flex; align-items: center; gap: 12px; border: 1px solid #eee;">
-            <div style="background: #ecfdf5; color: #10b981; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;"><i class="fas fa-graduation-cap"></i></div>
-            <div style="text-align: left;">
-                <h4 style="font-size: 0.95rem; margin-bottom: 2px;">Online Education</h4>
-                <p style="font-size: 0.8rem; color: var(--text-light);">Lag-free continuous audio/video rooms.</p>
-            </div>
-        </div>
-    </div>
 
+            <div id="calcResult" class="calc-result">
+                <div>
+                    <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--primary-dark);">Recommended Plan</div>
+                    <h4 id="recPlanName" style="font-size: 1.25rem; color: var(--text-dark);">Basic — Up to 15 Mbps (₱499/mo)</h4>
+                    <p id="recPlanDesc" style="font-size: 0.9rem; color: var(--text-muted);">Most availed plan — ideal for 5–7 devices, browsing, social media, and smooth HD video.</p>
+                </div>
+                <button type="button" id="recApplyBtn" class="select-btn" style="width: auto; padding: 11px 22px; background: var(--primary);" onclick="openApplyModal('Basic')">Apply Now</button>
+            </div>
+        </div>
+
+        <!-- CATEGORY FILTER TABS -->
+        <div class="plan-filter-bar">
+            <button type="button" class="filter-tab active" onclick="filterPlans(this, 'all')">All Plans (6)</button>
+            <button type="button" class="filter-tab" onclick="filterPlans(this, 'home')">Home & Family</button>
+            <button type="button" class="filter-tab" onclick="filterPlans(this, 'gaming')">Gaming & Heavy</button>
+            <button type="button" class="filter-tab" onclick="filterPlans(this, 'business')">Business & VIP</button>
+        </div>
 
         <div class="plans-grid">
-            
-            <div class="plan-card">
-                <i class="fas fa-wifi plan-icon"></i>
-                <h3 class="plan-name">Basic</h3>
-                <div class="plan-price">₱499<span>/mo</span></div>
-                <div class="plan-speed">Up to 10 Mbps</div>
-                <ul class="plan-features">
-                    <li><i class="fas fa-check"></i> Unlimited Data</li>
-                    <li><i class="fas fa-check"></i> Good for Browsing</li>
-                    <li><i class="fas fa-check"></i> Social Media Ready</li>
-                    <li><i class="fas fa-check"></i> 3-7 Devices</li>
-                </ul>
-                <div class="install-fee">Install Starts at: ₱1,800*</div>
-                <button class="select-btn" onclick="openApplyModal('Basic')">Apply Now</button>
+            <!-- 1. BASIC (₱499) -->
+            <div class="plan-card popular" data-category="home">
+                <div class="badge">MOST AVAILED PLAN</div>
+                <div>
+                    <i class="fas fa-wifi plan-icon"></i>
+                    <h3 class="plan-name">Basic</h3>
+                    <div class="plan-price">₱499<span>/mo</span></div>
+                    <div class="plan-speed">Up to 15 Mbps</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Pure Unlimited Data</li>
+                        <li><i class="fas fa-check"></i> Smooth Browsing & HD Video</li>
+                        <li><i class="fas fa-check"></i> Social Media & Online Classes</li>
+                        <li><i class="fas fa-check"></i> 5 – 7 Devices</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="install-fee">Install Starts at: ₱1,800*</div>
+                    <button type="button" class="select-btn" onclick="openApplyModal('Basic')">Apply Basic</button>
+                </div>
             </div>
 
-            <div class="plan-card popular">
-                <div class="badge">BEST SELLER</div>
-                <i class="fas fa-users plan-icon"></i>
-                <h3 class="plan-name">Family</h3>
-                <div class="plan-price">₱699<span>/mo</span></div>
-                <div class="plan-speed">Up to 15 Mbps</div>
-                <ul class="plan-features">
-                    <li><i class="fas fa-check"></i> Unlimited Data</li>
-                    <li><i class="fas fa-check"></i> HD Streaming</li>
-                    <li><i class="fas fa-check"></i> Online Classes</li>
-                    <li><i class="fas fa-check"></i> 5-12 Devices</li>
-                </ul>
-                <div class="install-fee">Install Starts at: ₱1,800*</div>
-                <button class="select-btn" onclick="openApplyModal('Family')">Apply Now</button>
+            <!-- 2. FAMILY (₱699) -->
+            <div class="plan-card" data-category="home">
+                <div>
+                    <i class="fas fa-users plan-icon"></i>
+                    <h3 class="plan-name">Family</h3>
+                    <div class="plan-price">₱699<span>/mo</span></div>
+                    <div class="plan-speed">Up to 20 Mbps</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Pure Unlimited Data</li>
+                        <li><i class="fas fa-check"></i> Multi-Screen HD Streaming</li>
+                        <li><i class="fas fa-check"></i> Online Classes & WFH Ready</li>
+                        <li><i class="fas fa-check"></i> 8 – 10 Devices</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="install-fee">Install Starts at: ₱1,800*</div>
+                    <button type="button" class="select-btn" onclick="openApplyModal('Family')">Apply Family</button>
+                </div>
             </div>
 
-            <div class="plan-card">
-                <i class="fas fa-gamepad plan-icon"></i>
-                <h3 class="plan-name">Gamer</h3>
-                <div class="plan-price">₱899<span>/mo</span></div>
-                <div class="plan-speed">Up to 20 Mbps</div>
-                <ul class="plan-features">
-                    <li><i class="fas fa-check"></i> Low Latency Gaming</li>
-                    <li><i class="fas fa-check"></i> 4K Streaming</li>
-                    <li><i class="fas fa-check"></i> Work from Home</li>
-                    <li><i class="fas fa-check"></i> 12+ Devices</li>
-                </ul>
-                <div class="install-fee">Install Starts at: ₱2,000*</div>
-                <button class="select-btn" onclick="openApplyModal('Gamer')">Apply Now</button>
+            <!-- 3. GAMER (₱899) -->
+            <div class="plan-card" data-category="gaming">
+                <div>
+                    <i class="fas fa-gamepad plan-icon"></i>
+                    <h3 class="plan-name">Gamer</h3>
+                    <div class="plan-price">₱899<span>/mo</span></div>
+                    <div class="plan-speed">Up to 30 Mbps</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Low-Latency Gaming Priority</li>
+                        <li><i class="fas fa-check"></i> 4K & Multi-HD Streaming</li>
+                        <li><i class="fas fa-check"></i> Work from Home & Fast Downloads</li>
+                        <li><i class="fas fa-check"></i> 12 – 15 Devices</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="install-fee">Install Starts at: ₱2,000*</div>
+                    <button type="button" class="select-btn" onclick="openApplyModal('Gamer')">Apply Gamer</button>
+                </div>
             </div>
 
-            <div class="plan-card">
-                <i class="fas fa-rocket plan-icon"></i>
-                <h3 class="plan-name">Premium</h3>
-                <div class="plan-price">₱1,099<span>/mo</span></div>
-                <div class="plan-speed">Up to 30 Mbps</div>
-                <ul class="plan-features">
-                    <li><i class="fas fa-check"></i> Heavy Usage</li>
-                    <li><i class="fas fa-check"></i> Multiple HD Streams</li>
-                    <li><i class="fas fa-check"></i> Fast Downloads</li>
-                    <li><i class="fas fa-check"></i> Priority Support</li>
-                </ul>
-                <div class="install-fee">Install Starts at: ₱2,000*</div>
-                <button class="select-btn" onclick="openApplyModal('Premium')">Apply Now</button>
+            <!-- 4. PREMIUM (₱1,099) -->
+            <div class="plan-card" data-category="gaming">
+                <div>
+                    <i class="fas fa-rocket plan-icon"></i>
+                    <h3 class="plan-name">Premium</h3>
+                    <div class="plan-price">₱1,099<span>/mo</span></div>
+                    <div class="plan-speed">Up to 40 Mbps</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Heavy Household Usage</li>
+                        <li><i class="fas fa-check"></i> Multiple 4K/HD Streams</li>
+                        <li><i class="fas fa-check"></i> Large File Uploads & Downloads</li>
+                        <li><i class="fas fa-check"></i> 15+ Devices & Priority Support</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="install-fee">Install Starts at: ₱2,000*</div>
+                    <button type="button" class="select-btn" onclick="openApplyModal('Premium')">Apply Premium</button>
+                </div>
             </div>
 
-            <div class="plan-card">
-                <i class="fas fa-briefcase plan-icon"></i>
-                <h3 class="plan-name">Business</h3>
-                <div class="plan-price">₱1,299<span>/mo</span></div>
-                <div class="plan-speed">Up to 40 Mbps</div>
-                <ul class="plan-features">
-                    <li><i class="fas fa-check"></i> Business Grade</li>
-                    <li><i class="fas fa-check"></i> Maximum Reliability</li>
-                    <li><i class="fas fa-check"></i> Connect 15+ Devices</li>
-                    <li><i class="fas fa-check"></i> Dedicated Line</li>
-                </ul>
-                <div class="install-fee">Install Starts at: ₱2,500*</div>
-                <button class="select-btn" onclick="openApplyModal('Business')">Apply Now</button>
+            <!-- 5. BUSINESS (₱1,299) -->
+            <div class="plan-card" data-category="business">
+                <div>
+                    <i class="fas fa-briefcase plan-icon"></i>
+                    <h3 class="plan-name">Business</h3>
+                    <div class="plan-price">₱1,299<span>/mo</span></div>
+                    <div class="plan-speed">Up to 50 Mbps</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Business & Shop Grade</li>
+                        <li><i class="fas fa-check"></i> High Stability & Reliability</li>
+                        <li><i class="fas fa-check"></i> POS, CCTV & Cloud Workflows</li>
+                        <li><i class="fas fa-check"></i> 20+ Devices</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="install-fee">Install Starts at: ₱2,500*</div>
+                    <button type="button" class="select-btn" onclick="openApplyModal('Business')">Apply Business</button>
+                </div>
             </div>
 
-            <div class="plan-card vip">
-                <div class="badge" style="background: white; color: black;">POWERED BY N'RTECH</div>
-                <i class="fas fa-crown plan-icon"></i>
-                <h3 class="plan-name">VIP ULTIMATE</h3>
-                <div class="plan-price">₱1,899<span>/mo</span></div>
-                <div class="plan-speed">Up to 80 Mbps</div>
-                <ul class="plan-features">
-                    <li><i class="fas fa-bolt" style="color:white;"></i> Extreme Speed</li>
-                    <li><i class="fas fa-check"></i> Priority Bandwidth</li>
-                    <li><i class="fas fa-check"></i> 30+ Devices</li>
-                    <li><i class="fas fa-gift"></i> <strong>FREE Mini UPS!</strong></li>
-                </ul>
-                <div class="install-fee">Install Starts at: ₱2,500*</div>
-                <button class="select-btn" onclick="openApplyModal('VIP ULTIMATE')">Apply VIP Now</button>
+            <!-- 6. VIP ULTIMATE (₱1,899) -->
+            <div class="plan-card vip" data-category="business">
+                <div class="badge">POWERED BY N'RTECH</div>
+                <div>
+                    <i class="fas fa-crown plan-icon"></i>
+                    <h3 class="plan-name">VIP ULTIMATE</h3>
+                    <div class="plan-price">₱1,899<span>/mo</span></div>
+                    <div class="plan-speed">Up to 100 Mbps</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-bolt"></i> Flagship 100 Mbps Speed</li>
+                        <li><i class="fas fa-check"></i> Priority Bandwidth & Low Ping</li>
+                        <li><i class="fas fa-check"></i> 30+ Devices & Heavy Loads</li>
+                        <li><i class="fas fa-gift"></i> <strong>FREE Mini UPS Included!</strong></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="install-fee">Install Starts at: ₱2,500*</div>
+                    <button type="button" class="select-btn" onclick="openApplyModal('VIP ULTIMATE')">Apply VIP Now</button>
+                </div>
             </div>
-
         </div>
 
         <div class="disclaimer">
-            <strong>* Installation Fee Note:</strong> The prices listed above are <em>starting payments</em>. The final installation fee depends on your specific area and location (distance from main box). Please message us for an accurate quote.
+            <strong>* Installation Fee Note:</strong> The installation amounts listed above are <em>starting rates</em> (inclusive of basic Wi-Fi modem/router). Final installation cost depends on your exact drop-cable distance from our nearest NAP box. Message us anytime for a quick quote.
         </div>
     </section>
 
-    <!-- PAYMENT CHANNELS SECTION -->
-    <section style="padding: 60px 5%; text-align: center; background: #fff;">
-        <h2 class="section-title">Easy Billing & Payment Options</h2>
-        <p class="section-subtitle">Settle your bills cleanly every 20th of the month via our integrated local channels.</p>
-        
-        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; max-width: 900px; margin: 0 auto;">
-            <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; border: 1px solid #eee; display: flex; align-items: center; gap: 15px; min-width: 250px; flex: 1;">
-                <div style="background: #1e3a8a; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;"><i class="fas fa-wallet"></i></div>
-                <div style="text-align: left;">
-                    <h4 style="font-size: 1rem; color: var(--text-dark);">GCash / Maya</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-light);">Instant digital confirmation via QR scanning.</p>
+    <!-- SUBSCRIBER REVIEWS (6 REVIEWS + FILTER TABS) -->
+    <section class="testimonials-section" id="reviews">
+        <div class="section-header">
+            <span class="section-eyebrow">Community Feedback</span>
+            <h2 class="section-title">Trusted by Local Subscribers</h2>
+            <p class="section-subtitle">Real feedback from families, students, gamers, and small shops across our coverage areas.</p>
+        </div>
+
+        <div class="review-filter-bar">
+            <button type="button" class="review-tab active" onclick="filterReviews(this, 'all')">All Reviews (6)</button>
+            <button type="button" class="review-tab" onclick="filterReviews(this, 'home')">Home & Family</button>
+            <button type="button" class="review-tab" onclick="filterReviews(this, 'gaming')">Gaming & WFH</button>
+            <button type="button" class="review-tab" onclick="filterReviews(this, 'business')">Business & UPS</button>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card" data-review-cat="home">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-quote">"Stable connection even at night when everyone in the house is on TikTok, YouTube, and online class. Super fast support when we message."</p>
+                <div>
+                    <div class="testimonial-author">Household Subscriber</div>
+                    <div class="testimonial-meta">San Vicente • Basic Plan (15 Mbps)</div>
                 </div>
             </div>
-            <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; border: 1px solid #eee; display: flex; align-items: center; gap: 15px; min-width: 250px; flex: 1;">
-                <div style="background: #b45309; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;"><i class="fas fa-store"></i></div>
-                <div style="text-align: left;">
-                    <h4 style="font-size: 1rem; color: var(--text-dark);">Over-The-Counter</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-light);">Ramirez Famiy House.</p>
+
+            <div class="testimonial-card" data-review-cat="gaming">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-quote">"Smooth ping for gaming and work from home. Checking my billing and Advance Points on the client portal is also super convenient."</p>
+                <div>
+                    <div class="testimonial-author">Home & Gaming Subscriber</div>
+                    <div class="testimonial-meta">Patudan • Gamer Plan (30 Mbps)</div>
                 </div>
             </div>
-            <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; border: 1px solid #eee; display: flex; align-items: center; gap: 15px; min-width: 250px; flex: 1;">
-                <div style="background: #047857; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;"><i class="fas fa-university"></i></div>
-                <div style="text-align: left;">
-                    <h4 style="font-size: 1rem; color: var(--text-dark);">Online Bank Transfer</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-light);">Direct secure routing via InstaPay.</p>
+
+            <div class="testimonial-card" data-review-cat="business">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-quote">"With a Mini UPS on our router, our internet stays online during power interruptions. Worth every peso for our daily needs."</p>
+                <div>
+                    <div class="testimonial-author">Local Subscriber</div>
+                    <div class="testimonial-meta">Pualas • Family Plan (20 Mbps)</div>
+                </div>
+            </div>
+
+            <div class="testimonial-card" data-review-cat="home">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-quote">"Installation took only two days after applying, and enjoying free use until the 20th helped our budget a lot on the first month."</p>
+                <div>
+                    <div class="testimonial-author">Parent & Student Household</div>
+                    <div class="testimonial-meta">San Vicente • Family Plan (20 Mbps)</div>
+                </div>
+            </div>
+
+            <div class="testimonial-card" data-review-cat="gaming">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-quote">"No speed throttling even on heavy download days. Video calls for remote work stay clear and consistent."</p>
+                <div>
+                    <div class="testimonial-author">Remote Worker</div>
+                    <div class="testimonial-meta">Patudan • Premium Plan (40 Mbps)</div>
+                </div>
+            </div>
+
+            <div class="testimonial-card" data-review-cat="business">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-quote">"Reliable link for our CCTV cameras, e-wallet transactions, and customer Wi-Fi. Whenever we need help, local support responds right away."</p>
+                <div>
+                    <div class="testimonial-author">Neighborhood Shop Owner</div>
+                    <div class="testimonial-meta">Pualas • Business Plan (50 Mbps)</div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- PAYMENT CHANNELS -->
+    <section class="payments-section">
+        <div class="section-header">
+            <span class="section-eyebrow">Convenient Billing</span>
+            <h2 class="section-title">Easy Payment Channels</h2>
+            <p class="section-subtitle">Settle your monthly bill every 20th via digital or local over-the-counter options.</p>
+        </div>
 
+        <div class="payments-grid">
+            <div class="payment-card">
+                <div class="payment-icon" style="background: #1d4ed8;"><i class="fas fa-wallet"></i></div>
+                <div>
+                    <h4>GCash / Maya</h4>
+                    <p>Fast mobile transfer with reference verification.</p>
+                </div>
+            </div>
+            <div class="payment-card">
+                <div class="payment-icon" style="background: #b45309;"><i class="fas fa-store"></i></div>
+                <div>
+                    <h4>Over-The-Counter</h4>
+                    <p>Direct cash payment at Ramirez Family House.</p>
+                </div>
+            </div>
+            <div class="payment-card">
+                <div class="payment-icon" style="background: #047857;"><i class="fas fa-university"></i></div>
+                <div>
+                    <h4>Online Bank Transfer</h4>
+                    <p>Secure InstaPay transfer from any major bank.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COVERAGE AREA -->
     <section class="coverage" id="coverage">
         <h2>Currently Serving Areas</h2>
-        <p>We are rapidly expanding our fiber network in Lanao del Norte.</p>
+        <p>Tap an active barangay below to open the application form with your area pre-selected.</p>
         
         <div class="locations">
-            <div class="location-tag"><i class="fas fa-map-marker-alt"></i> San Vicente</div>
-            <div class="location-tag"><i class="fas fa-map-marker-alt"></i> Patudan</div>
-            <div class="location-tag"><i class="fas fa-map-marker-alt"></i> Pualas</div>
-            <div class="location-tag" style="background: transparent; border: 1px dashed #777; color: #aaa;">More areas soon...</div>
+            <button type="button" class="location-tag" onclick="openApplyWithArea('San Vicente')"><i class="fas fa-map-marker-alt"></i> San Vicente</button>
+            <button type="button" class="location-tag" onclick="openApplyWithArea('Patudan')"><i class="fas fa-map-marker-alt"></i> Patudan</button>
+            <button type="button" class="location-tag" onclick="openApplyWithArea('Pualas')"><i class="fas fa-map-marker-alt"></i> Pualas</button>
+            <span class="location-tag location-soon"><i class="fas fa-plus-circle"></i> Expanding to more barangays soon</span>
         </div>
     </section>
 
-    
-
-    <!-- NEW FAQ SECTION -->
+    <!-- FAQ SECTION -->
     <section class="faq-section" id="faq">
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-subtitle">Got questions? We've got answers to help you get connected faster.</p>
+        <div class="section-header">
+            <span class="section-eyebrow">Help & Rewards</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Everything you need to know about installation, billing, and subscriber rewards.</p>
+        </div>
 
         <div class="faq-container">
-                        <!-- ADVANCE POINTS FAQ -->
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
-                    What is the Advance Points system and how do I redeem rewards?
+                    <span>What is the Advance Points system and how do I redeem rewards?</span>
                     <i class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer">
-                    If you love planning ahead, this is for you! When you pay your bill *before* your billing cycle drops, you earn <strong>Advance Points</strong>. These points accumulate in your client portal and can be converted into awesome rewards like temporary speed boosts, custom N'RTECH merch, or even a completely free month of internet!
-                </div>
-            </div>
-
-            <!-- ON-TIME POINTS FAQ -->
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
-                    What are On-Time Points and how do I unlock secret discounts?
-                    <i class="fas fa-chevron-down"></i>
-                </div>
-                <div class="faq-answer">
-                    We reward consistency! Settling your bill exactly on or before your due date (the 20th of the month) automatically earns you <strong>On-Time Points</strong>. Accumulating these points unlocks our exclusive <strong>Secret Discounts</strong>—giving you surprise price cuts on your monthly subscription or heavy discounts on hardware upgrades like our Mini UPS.
+                    When you pay your bill <strong>before</strong> your billing cycle drops, you earn <strong>Advance Points</strong> in your Client Portal. Accumulated points can be redeemed for temporary speed boosts, N'RTECH merch, or even a free month of internet.
                 </div>
             </div>
 
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
-                    How long does the installation process take?
+                    <span>What are On-Time Points and how do I unlock secret discounts?</span>
                     <i class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer">
-                    Once your application is submitted and approved, standard installation takes between <strong>1 to 3 business days</strong>, depending on your location and weather conditions.
+                    Settling your bill on or before your due date (the <strong>20th of the month</strong>) automatically earns <strong>On-Time Points</strong>, unlocking exclusive <strong>Secret Discounts</strong> on monthly bills or hardware upgrades like our Mini UPS.
                 </div>
             </div>
 
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
-                    When is my monthly due date?
+                    <span>How long does installation take?</span>
                     <i class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer">
-                    Your official monthly billing cycle will always start on the <strong>20th of the month</strong>. Any connection time before your first 20th is free of charge!
+                    Once your application is confirmed, standard fiber installation takes <strong>1 to 3 business days</strong> depending on weather and line distance.
                 </div>
             </div>
 
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
-                    Do you have data caps or throttling?
+                    <span>When is my monthly due date?</span>
                     <i class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer">
-                    <strong>No.</strong> All of our plans come with purely Unlimited Data. You can stream, download, and game as much as you want without worrying about hidden caps.
+                    Your official monthly billing cycle is fixed on the <strong>20th of every month</strong>. Any days connected before your first 20th are completely free of charge.
                 </div>
             </div>
 
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
-                    Do I need to buy my own router?
+                    <span>Do you have data caps or speed throttling, and is a router included?</span>
                     <i class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer">
-                    No need! The basic Modem/Wi-Fi Router is already included in your initial installation package. If you have a large house, we can assist you in adding extra routers or mesh networks for a fee.
+                    <strong>No data caps or throttling.</strong> All plans are purely unlimited, and a basic Wi-Fi Modem/Router is already included in your installation package.
                 </div>
             </div>
 
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
-                    What happens to my connection during brownouts?
+                    <span>What happens to my internet during brownouts?</span>
                     <i class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer">
-                    Since we use purely fiber optic technology, our main lines remain active even during local grid power outages. As long as you have a backup power source (like a <strong>Mini UPS</strong>, power bank, or generator) to power your home router, your internet will stay connected!
+                    Our main fiber lines remain powered during local grid outages. With a <strong>Mini UPS</strong> (optional +₱500 or FREE on VIP Ultimate) powering your home router, your Wi-Fi stays online through brownouts.
                 </div>
-                
             </div>
         </div>
     </section>
 
-    <div class="custom-alert-overlay" id="customAlert">
-        <div class="custom-alert-box">
-            <i class="fas fa-exclamation-circle custom-alert-icon"></i>
-            <h4>Missing Information</h4>
-            <p id="customAlertMessage">Please fill out your Name, Address, and Phone Number before submitting.</p>
-            <button class="custom-alert-btn" onclick="closeCustomAlert()">Got it</button>
-        </div>
-    </div>
-    
-        <!-- APPLICATION SUCCESS TRACKER MODAL -->
-    <div class="custom-alert-overlay" id="trackerModal" style="z-index: 10000;">
-        <div class="custom-alert-box" style="max-width: 450px; border-top: 5px solid #25D366; text-align: left;">
-            <div style="text-align: center; margin-bottom: 20px;">
-                <div style="background: #e6f4ea; color: #137333; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 10px;">
-                    <i class="fas fa-paper-plane"></i>
-                </div>
-                <h4 style="font-size: 1.4rem; margin-bottom: 5px;">Application Package Formatted!</h4>
-                <p style="font-size: 0.9rem; color: var(--text-light);">We are redirecting you to submit your details.</p>
+    <!-- REFERRAL PROGRAM BANNER -->
+    <section class="referral-section">
+        <div class="referral-inner">
+            <span class="referral-tag">Referral Reward</span>
+            <h2>Refer a Neighbor, Get ₱100 Off!</h2>
+            <p>
+                For every neighbor you refer who activates an N'RTECH Fiber line in our coverage areas, we automatically slash <strong>₱100 off your next monthly bill</strong>.
+            </p>
+            <div class="referral-actions">
+                <a href="https://www.facebook.com/share/1PcFAdwt6K/" target="_blank" rel="noopener" class="btn-ref-primary">
+                    <i class="fab fa-facebook-messenger"></i> Message Us to Refer
+                </a>
+                <button type="button" onclick="shareWebsiteLink()" class="btn-ref-secondary">
+                    <i class="fas fa-share-alt"></i> Share / Copy Link
+                </button>
             </div>
-            
-            <div style="position: relative; padding-left: 30px; margin-bottom: 20px;">
-                <div style="position: absolute; left: 9px; top: 5px; bottom: 5px; width: 2px; background: #ddd;"></div>
-                
-                <!-- Step 1 -->
-                <div style="position: relative; margin-bottom: 20px;">
-                    <span style="position: absolute; left: -30px; top: 2px; width: 20px; height: 20px; background: #25D366; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem;"><i class="fas fa-check"></i></span>
-                    <strong style="font-size: 0.95rem; color: var(--text-dark);">Step 1: Copied to Clipboard</strong>
-                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 2px;">Your dynamic form layout data is saved and ready to paste.</p>
-                </div>
-                <!-- Step 2 -->
-                <div style="position: relative; margin-bottom: 20px;">
-                    <span style="position: absolute; left: -30px; top: 2px; width: 20px; height: 20px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; animation: pulse 1s infinite;"><i class="fas fa-comment"></i></span>
-                    <strong style="font-size: 0.95rem; color: var(--text-dark);">Step 2: Paste in Chat & Send</strong>
-                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 2px;">Once the app opens, paste your details directly into our inbox.</p>
-                </div>
-                <!-- Step 3 -->
-                <div style="position: relative;">
-                    <span style="position: absolute; left: -30px; top: 2px; width: 20px; height: 20px; background: #eee; color: #aaa; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem;"><i class="fas fa-truck"></i></span>
-                    <strong style="font-size: 0.95rem; color: #888;">Step 3: Line Verification (1-3 Days)</strong>
-                    <p style="font-size: 0.85rem; color: #aaa; margin-top: 2px;">Our team schedules field verification to measure dropping cable distance.</p>
-                </div>
-            </div>
-            
-            <button class="select-btn" onclick="document.getElementById('trackerModal').style.display='none';" style="background: var(--text-dark); width: 100%;">Continue</button>
         </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div style="font-size: 2rem; color: var(--primary); margin-bottom: 6px;"><i class="fas fa-wifi"></i></div>
+        <h3>N'RTECH INTERNET SERVICES</h3>
+        <div class="contact-info">
+            <i class="fas fa-phone-alt" style="color:var(--primary)"></i> 
+            Call or Text: <a href="tel:09468953577">0946-895-3577</a>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">© 2021–2026 N'RTECH Internet Services. Tubod, Lanao del Norte. All rights reserved.</p>
+    </footer>
+
+    <!-- FLOATING PROMO BANNER -->
+    <div id="promoSticky" class="promo-sticky">
+        <div>
+            <span style="background: var(--primary); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase;">Promo</span>
+            <p style="margin-top: 4px; font-size: 0.86rem; font-weight: 600;">Apply today & enjoy free internet until the 20th!</p>
+        </div>
+        <button type="button" onclick="document.getElementById('promoSticky').style.display='none';" aria-label="Dismiss promo" style="background: transparent; border: none; color: #a1a1aa; cursor: pointer; font-size: 1.25rem; padding: 0 4px;">×</button>
     </div>
 
+    <!-- LIVE SUPPORT AI CHAT WIDGET -->
+    <button type="button" class="ai-chat-fab" id="aiChatFab" onclick="toggleAiChat()" aria-label="Open Live AI Support">
+        <span class="ai-chat-dot"></span>
+        <i class="fas fa-robot"></i>
+        <span>AI Support</span>
+    </button>
 
+    <div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-label="N'RTECH Live Support AI Assistant">
+        <div class="ai-chat-header">
+            <div class="ai-chat-title">
+                <div class="ai-chat-avatar"><i class="fas fa-robot"></i></div>
+                <div>
+                    <div style="font-weight: 700; font-size: 0.94rem;">N'RTECH AI Support</div>
+                    <div style="font-size: 0.75rem; color: #86efac;">● Online • Instant Fiber & Billing Help</div>
+                </div>
+            </div>
+            <button type="button" onclick="toggleAiChat(false)" aria-label="Close AI chat" style="background: none; border: none; color: #d4d4d8; font-size: 1.35rem; cursor: pointer;">×</button>
+        </div>
 
+        <div class="ai-chat-body" id="aiChatBody">
+            <div class="ai-msg bot">Hi! I'm the N'RTECH AI Assistant. Ask me about plans, installation fees, coverage in Tubod, billing on the 20th, Mini UPS brownout backup, or Advance/On-Time Points!</div>
+        </div>
 
-    <div class="modal-overlay" id="applyModal">
+        <div class="ai-quick-prompts">
+            <button type="button" class="ai-chip" onclick="sendQuickPrompt('Plans & Prices')">Plans & Prices</button>
+            <button type="button" class="ai-chip" onclick="sendQuickPrompt('Billing & 20th Due Date')">Billing & 20th</button>
+            <button type="button" class="ai-chip" onclick="sendQuickPrompt('Coverage Areas')">Coverage</button>
+            <button type="button" class="ai-chip" onclick="sendQuickPrompt('Brownout & Mini UPS')">Brownout / UPS</button>
+            <button type="button" class="ai-chip" onclick="sendQuickPrompt('Rewards & Points')">Points & Rewards</button>
+        </div>
+
+        <form class="ai-chat-footer" onsubmit="handleAiChatSubmit(event)">
+            <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Type your question..." autocomplete="off">
+            <button type="submit" class="ai-chat-send" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+        </form>
+    </div>
+
+    <!-- APPLICATION FORM MODAL -->
+    <div class="modal-overlay" id="applyModal" onclick="if(event.target === this) closeApplyModal()">
         <div class="modal-content">
-            <span class="close-modal" onclick="closeApplyModal()">×</span>
-            <h3>Apply for <span id="formPlanName" style="color: var(--primary);">Plan</span></h3>
+            <button type="button" class="close-modal" onclick="closeApplyModal()" aria-label="Close modal">×</button>
+            <h3>Apply for <span id="formPlanName" style="color: var(--primary-dark);">Basic</span></h3>
+
+            <div class="selected-plan-banner">
+                <div><strong>Plan & Speed:</strong> <span id="modalPlanDetails">Up to 15 Mbps • ₱499/mo</span></div>
+                <div><strong>Starting Install:</strong> <span id="modalInstallSummary" style="font-weight:700; color:#15803d;">₱1,800*</span></div>
+            </div>
             
             <div class="payment-terms-box">
                 <i class="fas fa-calendar-check" style="margin-right: 5px;"></i>
-                <strong>Good News!</strong> Pay ONLY the installation fee upfront. Your connection is FREE to use until the <strong>20th of the month</strong>, which is when your first monthly payment begins as an official client.
+                <strong>Zero Monthly Bill Until the 20th:</strong> Pay only the installation fee upfront. Your regular monthly cycle starts on the <strong>20th of the month</strong>.
             </div>
 
             <form id="applicationForm">
                 <div class="form-group">
-                    <label>Full Name</label>
-                    <input type="text" id="clientName" placeholder="Juan Dela Cruz" required>
-                </div>
-                <div class="form-group">
-                    <label>Complete Address / Landmark</label>
-                    
-                    <input type="text" id="clientAddress" placeholder="Purok 1, San Vicente, near the chapel..." required>
-                </div>
-                 <!-- QUICK LANDMARK ASSISTANCE TAGS -->
-<div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-    <span style="font-size: 0.75rem; color: var(--text-light); font-weight: bold;">Tap to add landmark:</span>
-    <button type="button" onclick="appendLandmark('Near Basketball Court')" style="background: #eef2f6; border: none; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; cursor: pointer; color: #334155; font-weight: 600;">🏀 Basketball Court</button>
-    <button type="button" onclick="appendLandmark('Near Purok Waiting Shed')" style="background: #eef2f6; border: none; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; cursor: pointer; color: #334155; font-weight: 600;">🛖 Waiting Shed</button>
-    <button type="button" onclick="appendLandmark('Near Chapel')" style="background: #eef2f6; border: none; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; cursor: pointer; color: #334155; font-weight: 600;">⛪ Chapel</button>
-    <button type="button" onclick="appendLandmark('Near Elementary School')" style="background: #eef2f6; border: none; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; cursor: pointer; color: #334155; font-weight: 600;">🏫 School</button>
-</div>
-                <div class="form-group">
-                    <label>Contact Number</label>
-                    <input type="tel" id="clientPhone" placeholder="09XX-XXX-XXXX" required>
+                    <label for="planSelector">Select / Switch Fiber Plan</label>
+                    <select id="planSelector" onchange="syncPlanSelection(this.value)">
+                        <option value="Basic">Basic — Up to 15 Mbps (₱499/mo • 5–7 Devices)</option>
+                        <option value="Family">Family — Up to 20 Mbps (₱699/mo • 8–10 Devices)</option>
+                        <option value="Gamer">Gamer — Up to 30 Mbps (₱899/mo • 12–15 Devices)</option>
+                        <option value="Premium">Premium — Up to 40 Mbps (₱1,099/mo • 15+ Devices)</option>
+                        <option value="Business">Business — Up to 50 Mbps (₱1,299/mo • 20+ Devices)</option>
+                        <option value="VIP ULTIMATE">VIP ULTIMATE — Up to 100 Mbps (₱1,899/mo • Free Mini UPS)</option>
+                    </select>
                 </div>
 
-
-<!-- DYNAMIC INSTALLATION ESTIMATOR -->
-<div class="form-group" style="background: #fdfaf4; border: 1px solid #faebcc; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
-    <label style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 8px;">
-        <span>Estimated Distance to Fiber Post:</span>
-        <span id="distanceDisplay" style="color: var(--primary-dark);">Within 50 meters</span>
-    </label>
-    <input type="range" id="distanceSlider" min="50" max="300" step="25" value="50" style="width: 100%; accent-color: var(--primary);" oninput="updateInstallEstimation()">
-    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #888; margin-top: 4px;">
-        <span>Standard (Near)</span>
-        <span>Farther Line</span>
-    </div>
-    <div style="margin-top: 10px; font-size: 0.9rem; font-weight: 600; color: var(--text-dark); display: flex; justify-content: space-between; border-top: 1px dashed #e1d4bb; padding-top: 8px;">
-        <span>Est. Base Install Fee:</span>
-        <span id="calculatedFeeDisplay" style="color: #137333;">₱1,500</span>
-    </div>
-</div>
-
+                <div class="form-group">
+                    <label for="clientName">Full Name</label>
+                    <input type="text" id="clientName" placeholder="Juan Dela Cruz" autocomplete="name" required>
+                </div>
 
                 <div class="form-group">
-                    <label>Pin your Exact Location <span style="color:#888; font-weight:normal;">(Tap map to place pin)</span></label>
-                    <div class="map-wrapper">
-                        <div class="map-tools">
-                            <span style="font-size: 0.8rem; color: #555;"><i class="fas fa-hand-pointer"></i> Tap map to drop pin</span>
-                            <button type="button" class="btn-locate" onclick="getUserLocation()">
-                                <i class="fas fa-crosshairs"></i> Locate Me
-                            </button>
-                        </div>
-                        <div id="map"></div>
+                    <label for="clientBarangay">Barangay / Service Area</label>
+                    <select id="clientBarangay" required>
+                        <option value="">-- Choose your area --</option>
+                        <option value="San Vicente">San Vicente</option>
+                        <option value="Patudan">Patudan</option>
+                        <option value="Pualas">Pualas</option>
+                        <option value="Tubod (Other / Nearby)">Tubod (Other / Nearby)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientAddress">Complete Address / Landmark</label>
+                    <input type="text" id="clientAddress" placeholder="Purok 1, near the chapel..." required>
+                    <div class="landmark-chips">
+                        <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;">Quick add:</span>
+                        <button type="button" class="landmark-chip" onclick="appendLandmark('Near Basketball Court')">🏀 Basketball Court</button>
+                        <button type="button" class="landmark-chip" onclick="appendLandmark('Near Purok Waiting Shed')">🛖 Waiting Shed</button>
+                        <button type="button" class="landmark-chip" onclick="appendLandmark('Near Chapel')">⛪ Chapel</button>
+                        <button type="button" class="landmark-chip" onclick="appendLandmark('Near Elementary School')">🏫 School</button>
                     </div>
-                    <!-- VISUAL COORDINATES FEEDBACK PILL -->
-<div id="coordsFeedback" style="display: none; background: #e0f2fe; color: #0369a1; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; margin-top: 8px; text-align: left; animation: slideDown 0.2s ease-out;">
-    <i class="fas fa-check-circle" style="color: #0284c7; margin-right: 5px;"></i> GPS Coordinates Locked: <span id="coordsDisplayString">0, 0</span>
-</div>
+                </div>
 
+                <div class="form-group">
+                    <label for="clientPhone">Contact Number</label>
+                    <input type="tel" id="clientPhone" inputmode="numeric" autocomplete="tel" placeholder="09XX-XXX-XXXX" required>
+                </div>
 
-                    <input type="hidden" id="clientLat">
-                    <input type="hidden" id="clientLng">
+                <div class="form-group">
+                    <label for="preferredSchedule">Preferred Installation Window</label>
+                    <select id="preferredSchedule">
+                        <option value="As soon as possible (1–3 days)">As soon as possible (1–3 days)</option>
+                        <option value="Morning (8:00 AM – 12:00 PM)">Morning (8:00 AM – 12:00 PM)</option>
+                        <option value="Afternoon (1:00 PM – 5:00 PM)">Afternoon (1:00 PM – 5:00 PM)</option>
+                        <option value="Weekend / Flexible">Weekend / Flexible</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientNotes">Additional Notes <span style="color:var(--text-muted); font-weight:400;">(Optional)</span></label>
+                    <textarea id="clientNotes" placeholder="e.g., Online classes, WFH, gaming, CCTV, or directions to your house..."></textarea>
                 </div>
                 
                 <label class="ups-toggle">
                     <input type="checkbox" id="addUps">
                     <div>
                         <strong>Add Mini UPS for Brownouts</strong><br>
-                        <span id="upsPriceText" style="font-size: 0.9rem; color: var(--text-light);">+₱500 to Installation Fee</span>
+                        <span id="upsPriceText" style="font-size: 0.86rem; color: var(--text-muted);">+₱500 to Installation Fee</span>
                     </div>
                 </label>
                 
-                <p style="text-align: center; margin-bottom: 10px; font-weight: bold;">Send Application Details via:</p>
+                <p style="text-align: center; margin-bottom: 10px; font-weight: 700; font-size: 0.92rem;">Send Application Details via:</p>
                 <div class="submit-buttons">
                     <button type="button" class="btn-whatsapp" onclick="submitViaWhatsApp()">
                         <i class="fab fa-whatsapp"></i> Send via WhatsApp
                     </button>
                     <button type="button" class="btn-messenger" onclick="submitViaMessenger()">
-                        <i class="fab fa-facebook-messenger"></i> Send via Messenger
+                        <i class="fab fa-facebook-messenger"></i> Copy & Send via Messenger
                     </button>
                 </div>
             </form>
         </div>
     </div>
+
+    <!-- CUSTOM ALERT MODAL -->
+    <div class="custom-alert-overlay" id="customAlert" onclick="if(event.target === this) closeCustomAlert()">
+        <div class="custom-alert-box">
+            <i class="fas fa-exclamation-circle custom-alert-icon"></i>
+            <h4 id="customAlertTitle">Please Check Your Details</h4>
+            <p id="customAlertMessage">Please fill out your Name, Area, Address, and Phone Number before submitting.</p>
+            <button type="button" class="custom-alert-btn" onclick="closeCustomAlert()">Got it</button>
+        </div>
+    </div>
     
-
-    <!-- REFERRAL PROGRAM BANNER -->
-    <section style="background: linear-gradient(135deg, var(--primary-dark) 0%, #7c5212 100%); color: white; padding: 50px 5%; text-align: center; position: relative; overflow: hidden;">
-        <div style="position: absolute; right: -30px; bottom: -30px; font-size: 150px; opacity: 0.08; color: white;">
-            <i class="fas fa-gift"></i>
-        </div>
-        <div style="max-width: 800px; margin: 0 auto; position: relative; z-index: 2;">
-            <span style="background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 50px; font-size: 0.85rem; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">Share the Connection</span>
-            <h2 style="font-size: 2.3rem; margin: 15px 0 10px;">Refer a Neighbor, Get ₱100 Off!</h2>
-            <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 25px; font-weight: 300;">
-                Help us bridge the digital gap in our coverage areas. For every neighbor you refer who successfully activates an N'RTECH Fiber line, we will automatically slash <strong>₱100 off your next monthly bill!</strong>
-            </p>
-            <a href="https://www.facebook.com/share/1PcFAdwt6K/" target="_blank" class="cta-button" style="background: white; color: var(--primary-dark); box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
-                <i class="fas fa-bullhorn" style="margin-right: 8px;"></i> Message Us to Refer
-            </a>
-        </div>
-    </section>
-    
-
-
-    <footer id="contact">
-        <div style="margin-bottom: 20px;">
-            <div style="font-size: 40px; color: var(--primary); margin-bottom: 10px;"><i class="fas fa-wifi"></i></div>
-            <h3>N'RTECH INTERNET SERVICES</h3>
-        </div>
-        <div class="contact-info">
-            <i class="fas fa-phone-alt" style="color:var(--primary)"></i> 
-            Call or Text: <a href="tel:09468953577">0946-895-3577</a>
-        </div>
-        <div style="margin-top: 30px; font-size: 0.9rem; color: #777;">
-            <p>© 2021 N'RTECH Internet. All rights reserved.</p>
-        </div>
-    </footer>
-
-    
-
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    
-    <script>
-        let selectedPlan = "";
-        let isVipSelected = false;
-        let map, marker;
-
-        /* --- FAQ TOGGLE FUNCTION --- */
-        function toggleFaq(element) {
-            const item = element.parentElement;
+    <!-- MESSENGER TRACKER MODAL -->
+    <div class="custom-alert-overlay" id="trackerModal">
+        <div class="custom-alert-box" style="max-width: 430px; border-top: 5px solid #16a34a; text-align: left;">
+            <div style="text-align: center; margin-bottom: 18px;">
+                <div style="background: #dcfce7; color: #16a34a; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; margin: 0 auto 10px;">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h4 style="font-size: 1.3rem; margin-bottom: 4px;">Application Details Copied!</h4>
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0;">Opening our Facebook Messenger chat now...</p>
+            </div>
             
-            // Optional: Close all other FAQs before opening this one
-            const allItems = document.querySelectorAll('.faq-item');
-            allItems.forEach(faq => {
-                if (faq !== item) {
-                    faq.classList.remove('active');
+            <div style="position: relative; padding-left: 28px; margin-bottom: 18px; font-size: 0.88rem;">
+                <div style="position: absolute; left: 9px; top: 4px; bottom: 4px; width: 2px; background: #e4e4e7;"></div>
+                <div style="position: relative; margin-bottom: 14px;">
+                    <span style="position: absolute; left: -28px; top: 2px; width: 18px; height: 18px; background: #16a34a; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem;"><i class="fas fa-check"></i></span>
+                    <strong>1. Details Saved to Clipboard</strong>
+                    <div style="color: var(--text-muted);">Your selected plan and address are formatted.</div>
+                </div>
+                <div style="position: relative; margin-bottom: 14px;">
+                    <span style="position: absolute; left: -28px; top: 2px; width: 18px; height: 18px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem;"><i class="fas fa-paste"></i></span>
+                    <strong>2. Paste & Hit Send in Chat</strong>
+                    <div style="color: var(--text-muted);">Long-press the message box in Messenger and tap Paste.</div>
+                </div>
+                <div style="position: relative;">
+                    <span style="position: absolute; left: -28px; top: 2px; width: 18px; height: 18px; background: #e4e4e7; color: #71717a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem;"><i class="fas fa-truck"></i></span>
+                    <strong>3. Line Check & Setup (1–3 Days)</strong>
+                    <div style="color: var(--text-muted);">We confirm availability and schedule your install.</div>
+                </div>
+            </div>
+            
+            <button type="button" class="select-btn" onclick="document.getElementById('trackerModal').style.display='none';">Done</button>
+        </div>
+    </div>
+
+    <script>
+        const PLAN_CATALOG = {
+            "Basic": {
+                speed: "Up to 15 Mbps",
+                price: "₱499/mo",
+                devices: "5–7 Devices",
+                install: "₱1,800*",
+                desc: "Most availed plan — great for 5–7 devices, everyday browsing, social media, and smooth HD video."
+            },
+            "Family": {
+                speed: "Up to 20 Mbps",
+                price: "₱699/mo",
+                devices: "8–10 Devices",
+                install: "₱1,800*",
+                desc: "Ideal for 8–10 devices with multi-screen HD streaming, online classes, and daily work tasks."
+            },
+            "Gamer": {
+                speed: "Up to 30 Mbps",
+                price: "₱899/mo",
+                devices: "12–15 Devices",
+                install: "₱2,000*",
+                desc: "Built for 12–15 devices with low-latency gaming, 4K/HD streaming, and fast file downloads."
+            },
+            "Premium": {
+                speed: "Up to 40 Mbps",
+                price: "₱1,099/mo",
+                devices: "15+ Devices",
+                install: "₱2,000*",
+                desc: "Designed for 15+ devices with heavy household usage, multiple streams, and priority support."
+            },
+            "Business": {
+                speed: "Up to 50 Mbps",
+                price: "₱1,299/mo",
+                devices: "20+ Devices",
+                install: "₱2,500*",
+                desc: "Tailored for 20+ devices, shops, and small offices needing steady, reliable business-grade connectivity."
+            },
+            "VIP ULTIMATE": {
+                speed: "Up to 100 Mbps",
+                price: "₱1,899/mo",
+                devices: "30+ Devices",
+                install: "₱2,500*",
+                desc: "Flagship 100 Mbps tier for heavy multi-user setups and power users, including a FREE Mini UPS."
+            }
+        };
+
+        let selectedPlan = "Basic";
+        let isVipSelected = false;
+
+        /* --- MOBILE SIDE DRAWER --- */
+        function openMobileDrawer() {
+            document.getElementById('mobileDrawerOverlay').style.display = 'flex';
+        }
+
+        function closeMobileDrawer(event) {
+            if (!event || event.target === document.getElementById('mobileDrawerOverlay')) {
+                document.getElementById('mobileDrawerOverlay').style.display = 'none';
+            }
+        }
+
+        /* --- PLAN FILTER TABS --- */
+        function filterPlans(clickedTab, category) {
+            document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+            if (clickedTab) clickedTab.classList.add('active');
+
+            document.querySelectorAll('.plan-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden-plan');
+                } else {
+                    card.classList.add('hidden-plan');
                 }
             });
+        }
 
+        /* --- REVIEW FILTER TABS --- */
+        function filterReviews(clickedTab, category) {
+            document.querySelectorAll('.review-tab').forEach(tab => tab.classList.remove('active'));
+            if (clickedTab) clickedTab.classList.add('active');
+
+            document.querySelectorAll('.testimonial-card').forEach(card => {
+                if (category === 'all' || card.dataset.reviewCat === category) {
+                    card.classList.remove('hidden-review');
+                } else {
+                    card.classList.add('hidden-review');
+                }
+            });
+        }
+
+        /* --- SPEED CALCULATOR --- */
+        function calculatePlan(clickedBtn, planKey) {
+            document.querySelectorAll('.calc-btn').forEach(btn => btn.classList.remove('active'));
+            if (clickedBtn) clickedBtn.classList.add('active');
+
+            const info = PLAN_CATALOG[planKey] || PLAN_CATALOG["Basic"];
+            const resultBox = document.getElementById('calcResult');
+            document.getElementById('recPlanName').textContent = `${planKey} — ${info.speed} (${info.price})`;
+            document.getElementById('recPlanDesc').textContent = info.desc;
+            document.getElementById('recApplyBtn').onclick = function() { openApplyModal(planKey); };
+            resultBox.classList.add('show');
+        }
+
+        /* --- FAQ ACCORDION --- */
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                if (faq !== item) faq.classList.remove('active');
+            });
             item.classList.toggle('active');
         }
 
-        /* --- CUSTOM ALERT FUNCTIONS --- */
-        function showCustomAlert(message) {
+        /* --- CUSTOM ALERT --- */
+        function showCustomAlert(message, title = "Please Check Your Details", iconClass = "fa-exclamation-circle", accentColor = "#dc2626") {
+            const box = document.querySelector('#customAlert .custom-alert-box');
+            const icon = document.querySelector('#customAlert .custom-alert-icon');
+            document.getElementById('customAlertTitle').textContent = title;
             document.getElementById('customAlertMessage').textContent = message;
+            icon.className = `fas ${iconClass} custom-alert-icon`;
+            icon.style.color = accentColor;
+            box.style.borderTopColor = accentColor;
             document.getElementById('customAlert').style.display = 'flex';
         }
 
@@ -1439,619 +2552,245 @@
             document.getElementById('customAlert').style.display = 'none';
         }
 
-        /* --- MAP FUNCTIONS --- */
-        function initMap() {
-            if(map) return;
-            
-            // Default coordinates for Tubod, Lanao del Norte area
-            const defaultCoords = [8.0556, 123.7917];
-            
-            map = L.map('map').setView(defaultCoords, 13);
-            
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '© OpenStreetMap'
-            }).addTo(map);
-
-            map.on('click', function(e) {
-                placeMarker(e.latlng);
-            });
-        }
-
-        function placeMarker(latlng) {
-            if(marker) {
-                marker.setLatLng(latlng);
-            } else {
-                marker = L.marker(latlng).addTo(map);
-            }
-            document.getElementById('clientLat').value = latlng.lat;
-            document.getElementById('clientLng').value = latlng.lng;
-        }
-
-        function getUserLocation() {
-            if ("geolocation" in navigator) {
-                const btn = document.querySelector('.btn-locate');
-                const originalText = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Locating...';
-
-                navigator.geolocation.getCurrentPosition(function(position) {
-                    const latlng = {
-                        lat: position.coords.latitude, 
-                        lng: position.coords.longitude
-                    };
-                    map.setView(latlng, 16);
-                    placeMarker(latlng);
-                    btn.innerHTML = originalText;
-                }, function(error) {
-                    btn.innerHTML = originalText;
-                    showCustomAlert("Please enable location services on your device to use this feature, or just tap the map manually.");
-                }, { timeout: 10000 });
-            } else {
-                showCustomAlert("Geolocation is not supported by your browser.");
-            }
-        }
-
-        /* --- MODAL FUNCTIONS --- */
-        function openApplyModal(planName) {
+        /* --- MODAL & PLAN SYNC --- */
+        function syncPlanSelection(planName) {
+            const info = PLAN_CATALOG[planName] || PLAN_CATALOG["Basic"];
             selectedPlan = planName;
             isVipSelected = (planName === 'VIP ULTIMATE');
-            
+
             document.getElementById('formPlanName').textContent = planName;
-            
+            document.getElementById('planSelector').value = planName;
+            document.getElementById('modalPlanDetails').textContent = `${info.speed} • ${info.price} (${info.devices})`;
+            document.getElementById('modalInstallSummary').textContent = info.install;
+
             const upsCheckbox = document.getElementById('addUps');
             const upsPriceText = document.getElementById('upsPriceText');
 
-            if(isVipSelected) {
+            if (isVipSelected) {
                 upsCheckbox.checked = true;
                 upsCheckbox.disabled = true;
-                upsPriceText.innerHTML = "<strong style='color: green;'>FREE with VIP Plan!</strong>";
+                upsPriceText.innerHTML = "<strong style='color: #15803d;'>FREE with VIP ULTIMATE!</strong>";
             } else {
                 upsCheckbox.checked = false;
                 upsCheckbox.disabled = false;
-                upsPriceText.innerHTML = "+₱500 to Installation Fee";
+                upsPriceText.textContent = "+₱500 to Installation Fee";
             }
+        }
 
+        function openApplyModal(planName) {
+            syncPlanSelection(planName);
             document.getElementById('applyModal').style.display = 'flex';
+        }
 
-            setTimeout(() => {
-                initMap();
-                map.invalidateSize();
-            }, 100);
+        function openApplyWithArea(areaName) {
+            document.getElementById('clientBarangay').value = areaName;
+            openApplyModal(selectedPlan || 'Basic');
         }
 
         function closeApplyModal() {
             document.getElementById('applyModal').style.display = 'none';
         }
 
-        /* --- SUBMISSION FUNCTIONS --- */
-                function getApplicationMessage() {
-            const name = document.getElementById('clientName').value.trim();
-            const address = document.getElementById('clientAddress').value.trim();
-            let phone = document.getElementById('clientPhone').value.trim();
-            const wantUps = document.getElementById('addUps').checked;
-            const lat = document.getElementById('clientLat').value;
-            const lng = document.getElementById('clientLng').value;
+        function appendLandmark(text) {
+            const addressInput = document.getElementById('clientAddress');
+            const currentVal = addressInput.value.trim();
+            if (currentVal === "") {
+                addressInput.value = text;
+            } else if (!currentVal.includes(text)) {
+                addressInput.value = `${currentVal}, ${text}`;
+            }
+            addressInput.focus();
+        }
 
-            // Simple Form Presence Check
-            if(!name || !address || !phone) {
-                showCustomAlert("Please fill out your Name, Address, and Phone Number before submitting.");
+        /* --- SHARE LINK HELPER --- */
+        function shareWebsiteLink() {
+            const shareUrl = "https://nrtechservices.github.io/website/";
+            const shareText = "Check out N'RTECH Fiber Internet Services — unlimited fiber plans starting at ₱499/mo with free use until the 20th!";
+
+            if (navigator.share) {
+                navigator.share({
+                    title: "N'RTECH Internet Services",
+                    text: shareText,
+                    url: shareUrl
+                }).catch(() => {});
+                return;
+            }
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(`${shareText} ${shareUrl}`).then(() => {
+                    showCustomAlert("Referral link and promo message copied to your clipboard!", "Link Copied", "fa-check-circle", "#16a34a");
+                }).catch(() => {
+                    showCustomAlert(`Share this link with your neighbor: ${shareUrl}`, "Share Link", "fa-share-alt", "#d49a37");
+                });
+            }
+        }
+
+        /* --- SUBMISSION --- */
+        function getApplicationMessage() {
+            const info = PLAN_CATALOG[selectedPlan] || PLAN_CATALOG["Basic"];
+            const name = document.getElementById('clientName').value.trim();
+            const barangay = document.getElementById('clientBarangay').value.trim();
+            const address = document.getElementById('clientAddress').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const schedule = document.getElementById('preferredSchedule').value.trim();
+            const notes = document.getElementById('clientNotes').value.trim();
+            const wantUps = document.getElementById('addUps').checked;
+
+            if (!name || !barangay || !address || !phone) {
+                showCustomAlert("Please fill out your Full Name, Area, Complete Address/Landmark, and Contact Number before submitting.");
                 return null;
             }
 
-            // Strips out spaces, dashes, or parentheses
             const cleanPhone = phone.replace(/[^0-9]/g, "");
-
-            // Philippine Mobile Format Validation
             const isValidFormat = (cleanPhone.length === 11 && cleanPhone.startsWith("09")) || 
                                   (cleanPhone.length === 12 && cleanPhone.startsWith("639"));
 
-            if(!isValidFormat) {
-                showCustomAlert("⚠️ Invalid Contact Number. Please enter a valid 11-digit Philippine mobile number starting with 09 (e.g., 09123456789).");
+            if (!isValidFormat) {
+                showCustomAlert("Invalid Contact Number. Please enter a valid 11-digit Philippine mobile number starting with 09 (e.g., 09123456789).");
                 return null;
             }
-
 
             let upsText = wantUps ? "Yes (+₱500)" : "No";
             if (isVipSelected) upsText = "Yes (FREE VIP Perk)";
 
-            let locationLink = "Not pinned";
-            if(lat && lng) {
-                locationLink = `https://www.google.com/maps?q=${lat},${lng}`;
-            }
-
             return `*NEW INTERNET APPLICATION* 🌐
-            
-*Plan Selected:* ${selectedPlan}
-*Full Name:* ${name}
-*Complete Address:* ${address}
-*Contact Number:* ${phone}
-*Mini UPS Added:* ${upsText}
 
-📍 *Map Pin Location:* ${locationLink}
+*Plan Selected:* ${selectedPlan} (${info.speed} — ${info.price})
+*Recommended Capacity:* ${info.devices}
+*Starting Install Fee:* ${info.install}
+*Full Name:* ${name}
+*Barangay / Area:* ${barangay}
+*Complete Address / Landmark:* ${address}
+*Contact Number:* ${phone}
+*Preferred Install Window:* ${schedule}
+*Mini UPS Added:* ${upsText}
+*Additional Notes:* ${notes || "None"}
 
 *Note:* I understand that I only pay the installation fee upfront, and my first monthly payment will start on the 20th of the month.`;
         }
 
         function submitViaWhatsApp() {
             const message = getApplicationMessage();
-            if(!message) return;
+            if (!message) return;
 
-            const whatsappNumber = "639468953577"; 
+            const whatsappNumber = "639468953577";
             const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
+            window.open(url, '_blank', 'noopener');
             closeApplyModal();
         }
 
         function submitViaMessenger() {
             const message = getApplicationMessage();
-            if(!message) return;
+            if (!message) return;
 
-            navigator.clipboard.writeText(message).then(() => {
-                showCustomAlert("✅ Application copied! We will now open Facebook. Just PASTE the message in our chat and hit send.");
-                setTimeout(() => {
-                    window.open("https://www.facebook.com/share/1PcFAdwt6K/", "_blank");
-                    closeApplyModal();
-                    closeCustomAlert();
-                }, 2500);
-            }).catch(err => {
-                showCustomAlert("Could not auto-copy text. Please send us your details manually on Facebook.");
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(message).then(() => {
+                    document.getElementById('trackerModal').style.display = 'flex';
+                    setTimeout(() => {
+                        window.open("https://www.facebook.com/share/1PcFAdwt6K/", "_blank", "noopener");
+                        closeApplyModal();
+                    }, 2200);
+                }).catch(() => {
+                    showCustomAlert("Could not auto-copy text. Please send us your details manually on Facebook.");
+                });
+            }
+        }
+
+        /* --- LIVE SUPPORT AI CHATBOT --- */
+        function toggleAiChat(forceOpen) {
+            const win = document.getElementById('aiChatWindow');
+            const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !win.classList.contains('open');
+            win.classList.toggle('open', shouldOpen);
+            if (shouldOpen) {
+                setTimeout(() => document.getElementById('aiChatInput').focus(), 120);
+            }
+        }
+
+        function appendAiMessage(text, sender) {
+            const body = document.getElementById('aiChatBody');
+            const bubble = document.createElement('div');
+            bubble.className = `ai-msg ${sender}`;
+            bubble.textContent = text;
+            body.appendChild(bubble);
+            body.scrollTop = body.scrollHeight;
+        }
+
+        function generateAiReply(rawQuery) {
+            const q = rawQuery.toLowerCase();
+
+            if (q.includes('plan') || q.includes('price') || q.includes('mbps') || q.includes('499') || q.includes('vip') || q.includes('gamer')) {
+                return "Our unlimited fiber plans (free basic router included):\n• Basic: 15 Mbps — ₱499/mo (Install from ₱1,800*)\n• Family: 20 Mbps — ₱699/mo (Install from ₱1,800*)\n• Gamer: 30 Mbps — ₱899/mo (Install from ₱2,000*)\n• Premium: 40 Mbps — ₱1,099/mo (Install from ₱2,000*)\n• Business: 50 Mbps — ₱1,299/mo (Install from ₱2,500*)\n• VIP Ultimate: 100 Mbps — ₱1,899/mo + FREE Mini UPS (Install from ₱2,500*)";
+            }
+            if (q.includes('20') || q.includes('bill') || q.includes('due') || q.includes('pay') || q.includes('gcash') || q.includes('maya')) {
+                return "Your monthly billing cycle falls on the 20th of every month, and any days used before your first 20th are free. You can pay via GCash/Maya, Online Bank Transfer (InstaPay), or over-the-counter at Ramirez Family House.";
+            }
+            if (q.includes('area') || q.includes('coverage') || q.includes('tubod') || q.includes('san vicente') || q.includes('patudan') || q.includes('pualas') || q.includes('install')) {
+                return "We serve San Vicente, Patudan, and Pualas in Tubod, Lanao del Norte, with more areas expanding soon. Standard installation takes 1–3 business days once confirmed. Call/text 0946-895-3577 or use Apply Now to check your exact spot!";
+            }
+            if (q.includes('brownout') || q.includes('ups') || q.includes('power') || q.includes('router')) {
+                return "Because N'RTECH uses fiber optic lines, our network stays active during local power outages. Adding a Mini UPS (+₱500 on standard plans, or FREE on VIP Ultimate) keeps your router powered during brownouts.";
+            }
+            if (q.includes('point') || q.includes('reward') || q.includes('discount') || q.includes('refer')) {
+                return "Paying before your billing cycle earns Advance Points (for speed boosts, merch, or free months), and paying on/before the 20th earns On-Time Points for Secret Discounts. You can also get ₱100 off your next bill per successful neighbor referral!";
+            }
+            if (q.includes('apply') || q.includes('contact') || q.includes('phone') || q.includes('support') || q.includes('portal')) {
+                return "You can apply directly via the Apply buttons on any plan card, check your account on the Client Portal, or reach us at 0946-895-3577 (WhatsApp/Call/Text) and Facebook Messenger.";
+            }
+
+            return "I can help with N'RTECH Fiber plans (₱499–₱1,899/mo), installation (1–3 days), coverage in San Vicente, Patudan & Pualas, billing on the 20th, Mini UPS backup, or Advance & On-Time Points. Try tapping one of the quick buttons below or call/text 0946-895-3577!";
+        }
+
+        function sendQuickPrompt(promptText) {
+            toggleAiChat(true);
+            appendAiMessage(promptText, 'user');
+            const reply = generateAiReply(promptText);
+            setTimeout(() => appendAiMessage(reply, 'bot'), 220);
+        }
+
+        function handleAiChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('aiChatInput');
+            const text = input.value.trim();
+            if (!text) return;
+            appendAiMessage(text, 'user');
+            input.value = '';
+            const reply = generateAiReply(text);
+            setTimeout(() => appendAiMessage(reply, 'bot'), 220);
+        }
+
+        /* --- KEYBOARD & SCROLL REVEAL --- */
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeApplyModal();
+                closeMobileDrawer();
+                closeCustomAlert();
+                toggleAiChat(false);
+                document.getElementById('trackerModal').style.display = 'none';
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const animatedItems = document.querySelectorAll(
+                '.feature-box, .about-card, .statement-banner, .step-card, .plan-card, .testimonial-card, .payment-card, .faq-item'
+            );
+
+            animatedItems.forEach(el => el.classList.add('fade-in-section'));
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                rootMargin: '0px 0px -40px 0px',
+                threshold: 0.08
             });
-        }
-        
-                /* --- SPEED CALCULATOR FUNCTION --- */
-        function calculatePlan(min, max) {
-            // Reset button active styles
-            const buttons = document.querySelectorAll('.calc-btn');
-            buttons.forEach(btn => {
-                btn.style.borderColor = "#ccc";
-                btn.style.background = "white";
-                btn.style.color = "var(--text-dark)";
-            });
 
-            // Highlight chosen button
-            const eventBtn = window.event.target;
-            eventBtn.style.borderColor = "var(--primary)";
-            eventBtn.style.background = "var(--primary)";
-            eventBtn.style.color = "white";
-
-            const resultBox = document.getElementById('calcResult');
-            const recName = document.getElementById('recPlanName');
-            const recDesc = document.getElementById('recPlanDesc');
-
-            resultBox.style.display = "block";
-
-            if (max <= 4) {
-                recName.textContent = "Basic Plan (10 Mbps)";
-                recDesc.textContent = "Ideal for single users or small households focusing on browsing and casual messaging.";
-            } else if (max <= 12) {
-                recName.textContent = "Family Plan (15 Mbps)";
-                recDesc.textContent = "Our most popular choice! Great for continuous HD streaming, scrolling, and online school tasks.";
-            } else if (max <= 20) {
-                recName.textContent = "Gamer / Premium Plans (20-30 Mbps)";
-                recDesc.textContent = "Perfect for fast-paced multiplayer online gaming, running a home office, and downloading massive files quickly.";
-            } else {
-                recName.textContent = "Business / VIP Ultimate (40-80 Mbps)";
-                recDesc.textContent = "The ultimate heavy-use solution. Best suited for neighborhood hotspots, internet cafés, or dense corporate workflows.";
-            }
-        }
-
-        /* --- DYNAMIC INSTALLATION ESTIMATOR FUNCTION --- */
-        function updateInstallEstimation() {
-            const distance = parseInt(document.getElementById('distanceSlider').value);
-            const displayDistance = document.getElementById('distanceDisplay');
-            const displayFee = document.getElementById('calculatedFeeDisplay');
-            
-            let estimatedBase = 1500;
-            
-            if (selectedPlan === 'Gamer') estimatedBase = 1800;
-            else if (selectedPlan === 'Premium' || selectedPlan === 'Business') estimatedBase = 2000;
-            else if (selectedPlan === 'VIP ULTIMATE') estimatedBase = 2500;
-            
-            // Scaled distance logic fee addition
-            let extraFee = 0;
-            if (distance > 50) {
-                extraFee = ((distance - 50) / 25) * 150; // adds ₱150 per extra 25 meters of dropping cable line
-            }
-            
-            const totalEst = estimatedBase + extraFee;
-            
-            displayDistance.textContent = distance === 300 ? "300+ meters (Far)" : `Around ${distance} meters`;
-            displayFee.textContent = `₱${totalEst.toLocaleString()}`;
-        }
-        
-                // Show button when scrolling down 400px from top
-        window.onscroll = function() {
-            const topBtn = document.getElementById("backToTopBtn");
-            if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
-                topBtn.style.display = "flex";
-            } else {
-                topBtn.style.display = "none";
-            }
-        };
-
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-               function placeMarker(latlng) {
-            if(marker) {
-                marker.setLatLng(latlng);
-            } else {
-                marker = L.marker(latlng).addTo(map);
-            }
-            document.getElementById('clientLat').value = latlng.lat;
-            document.getElementById('clientLng').value = latlng.lng;
-
-            // Update the UI coordinates display pill dynamically
-            const feedbackBox = document.getElementById('coordsFeedback');
-            const displayString = document.getElementById('coordsDisplayString');
-            
-            displayString.textContent = `${latlng.lat.toFixed(5)}, ${latlng.lng.toFixed(5)}`;
-            feedbackBox.style.display = "block";
-        }
-
-        function submitViaMessenger() {
-            const message = getApplicationMessage();
-            if(!message) return;
-
-            navigator.clipboard.writeText(message).then(() => {
-                // Show the highly professional tracker roadmap layout
-                document.getElementById('trackerModal').style.display = 'flex';
-                
-                setTimeout(() => {
-                    window.open("https://www.facebook.com/share/1PcFAdwt6K/", "_blank");
-                    closeApplyModal();
-                }, 3000);
-            }).catch(err => {
-                showCustomAlert("Could not auto-copy text. Please send us your details manually on Facebook.");
-            });
-        }
-        /* --- LANDMARK APPEND HELPER --- */
-        function appendLandmark(text) {
-            const addressInput = document.getElementById('clientAddress');
-            const currentVal = addressInput.value.trim();
-            
-            if(currentVal === "") {
-                addressInput.value = text;
-            } else if (!currentVal.includes(text)) {
-                addressInput.value = currentVal + `, ${text}`;
-            }
-            addressInput.focus();
-        }
-
-
-        
-
-                
+            animatedItems.forEach(el => observer.observe(el));
+        });
     </script>
-    
-        <!-- BACK TO TOP SCROLL BUTTON -->
-    <button id="backToTopBtn" onclick="scrollToTop()" style="position: fixed; bottom: 25px; right: 25px; background: var(--primary); color: white; border: none; width: 45px; height: 45px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: none; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 998; transition: background 0.3s, transform 0.2s;">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <style>
-    /* 1. Base hidden state for the animation */
-    .fade-in-section {
-        opacity: 0;
-        transform: translateY(40px);
-        visibility: hidden;
-        /* Smooth bounce-like transition */
-        transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        will-change: opacity, transform;
-    }
-    
-    /* 2. Active visible state */
-    .fade-in-section.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-        visibility: visible;
-    }
-</style>
-
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-        // 1. Target your existing HTML classes to animate them
-        const elementsToAnimate = document.querySelectorAll(
-            '.feature-box, .about-card, .plan-card, .section-title, .section-subtitle, .faq-item, .location-tag'
-        );
-        
-        // 2. Apply the initial hidden CSS class to all targeted elements
-        elementsToAnimate.forEach((el) => {
-            el.classList.add('fade-in-section');
-        });
-
-        // 3. Set up the Intersection Observer to watch for scrolling
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px 0px -50px 0px', // Triggers slightly before the element hits the bottom
-            threshold: 0.1 
-        };
-
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                // When the element scrolls into view
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    // Stop observing once animated (so it doesn't repeat on scroll up)
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        // 4. Start observing the elements
-        elementsToAnimate.forEach((el) => {
-            observer.observe(el);
-        });
-        
-        // 5. Stagger the plan cards so they don't all pop up at the exact same millisecond
-        const planCards = document.querySelectorAll('.plan-card');
-        planCards.forEach((card, index) => {
-            card.style.transitionDelay = `${index * 0.15}s`;
-        });
-    });
-</script>
-
-    
-    <!-- === EXTRA ANIMATION EFFECTS === -->
-<style>
-    /* 1. Living Gradient Hero Background 
-       Makes the background colors slowly shift back and forth */
-    .hero {
-        background: linear-gradient(-45deg, #ffffff, #f0e6d6, #e8d5b7, #ffffff) !important;
-        background-size: 400% 400% !important;
-        animation: moveGradient 12s ease infinite !important;
-    }
-    
-    @keyframes moveGradient {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
-
-    /* 2. Navigation Slide-In & Link Underlines */
-    nav {
-        animation: dropDown 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-    
-    @keyframes dropDown {
-        0% { transform: translateY(-100%); }
-        100% { transform: translateY(0); }
-    }
-    
-    .nav-links a:not(.btn-client) {
-        position: relative;
-    }
-    
-    .nav-links a:not(.btn-client)::after {
-        content: '';
-        position: absolute;
-        width: 0%;
-        height: 2px;
-        bottom: -5px;
-        left: 0;
-        background-color: var(--primary);
-        transition: width 0.3s ease;
-    }
-    
-    .nav-links a:not(.btn-client):hover::after {
-        width: 100%;
-    }
-
-    /* 3. Button Ripple Hover Effect */
-    .cta-button {
-        position: relative;
-        overflow: hidden;
-    }
-    
-    .cta-button::before {
-        content: '';
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 300%;
-        height: 300%;
-        background: rgba(255, 255, 255, 0.15);
-        transform: translate(-50%, -50%) scale(0);
-        border-radius: 50%;
-        transition: transform 0.6s ease-out;
-    }
-    
-    .cta-button:hover::before {
-        transform: translate(-50%, -50%) scale(1);
-    }
-
-    /* 4. Interactive Popping Icons 
-       Icons will slightly bounce and scale up when you hover over their boxes */
-    .feature-box:hover i, .about-card:hover i {
-        animation: iconPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    }
-    
-    @keyframes iconPop {
-        0% { transform: scale(1); }
-        50% { transform: scale(1.3) rotate(10deg); color: var(--primary-dark); }
-        100% { transform: scale(1.15) rotate(0deg); }
-    }
-</style>
-<!-- === END EXTRA ANIMATION === -->
-
-<!-- === PROFESSIONAL UI/UX POLISH === -->
-<!-- 1. Import Premium Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-    /* 2. Apply Premium Typography */
-    body {
-        font-family: 'Inter', sans-serif !important;
-        letter-spacing: -0.01em;
-    }
-    
-    h1, h2, h3, h4, h5, h6, .logo, .plan-price, .plan-speed, .calc-btn, .badge {
-        font-family: 'Poppins', sans-serif !important;
-        letter-spacing: -0.02em;
-    }
-
-    /* 3. Frosted Glass (Glassmorphism) Navigation Bar */
-    nav {
-        background: rgba(255, 255, 255, 0.85) !important;
-        backdrop-filter: blur(12px) !important;
-        -webkit-backdrop-filter: blur(12px) !important;
-        border-bottom: 1px solid rgba(0,0,0,0.05) !important;
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03) !important;
-    }
-
-    /* 4. Modern Card Styling (Softer Shadows & Smooth Corners) */
-    .feature-box, .about-card, .plan-card, .faq-item, .modal-content {
-        border: 1px solid rgba(0,0,0,0.04) !important;
-        box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08) !important;
-        border-radius: 20px !important; 
-    }
-
-    /* 5. Refined Hover States for Depth */
-    .feature-box:hover, .about-card:hover {
-        box-shadow: 0 20px 40px -5px rgba(212, 154, 55, 0.15) !important;
-        transform: translateY(-8px) !important;
-    }
-
-    /* 6. Ultra-Premium VIP Card Makeover */
-    .plan-card.vip {
-        background: linear-gradient(145deg, #1c1c1c, #0a0a0a) !important;
-        border: 1px solid #333 !important;
-        box-shadow: 0 20px 50px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1) !important;
-    }
-
-    /* 7. Modern SaaS-Style Form Inputs */
-    .form-group input[type="text"],
-    .form-group input[type="tel"],
-    .form-group input[type="password"] {
-        background: #f8fafc !important;
-        border: 1px solid #e2e8f0 !important;
-        border-radius: 12px !important;
-        padding: 14px 16px !important;
-        transition: all 0.2s ease !important;
-        font-family: 'Inter', sans-serif !important;
-    }
-
-    .form-group input:focus {
-        background: #ffffff !important;
-        border-color: var(--primary) !important;
-        box-shadow: 0 0 0 4px rgba(212, 154, 55, 0.15) !important;
-        outline: none !important;
-    }
-
-    /* 8. Sleeker Buttons */
-    .cta-button, .select-btn, .btn-whatsapp, .btn-messenger {
-        border-radius: 12px !important; /* Slightly squared for a modern tech feel */
-        letter-spacing: 0.3px;
-        text-transform: uppercase;
-        font-size: 0.95rem !important;
-    }
-    
-    .btn-client {
-        border-radius: 10px !important;
-    }
-
-    /* 9. Cleaner FAQ Accordions */
-    .faq-item {
-        border-left: none !important;
-        background: #ffffff !important;
-    }
-    .faq-item.active {
-        border: 1px solid var(--primary) !important;
-        box-shadow: 0 10px 30px rgba(212, 154, 55, 0.1) !important;
-    }
-</style>
-<!-- === END UI/UX POLISH === -->
-
-<!-- === PREMIUM MICRO-INTERACTIONS & IDLE ANIMATIONS === -->
-<style>
-    /* 1. Glossy Sweep (Shine) Effect on Main Buttons */
-    .cta-button {
-        position: relative;
-        overflow: hidden;
-    }
-    
-    .cta-button::after {
-        content: '';
-        position: absolute;
-        top: 0; 
-        left: -150%;
-        width: 50%; 
-        height: 100%;
-        background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
-        transform: skewX(-25deg);
-        animation: premiumShine 5s infinite;
-    }
-    
-    @keyframes premiumShine {
-        0% { left: -150%; }
-        20% { left: 200%; }
-        100% { left: 200%; }
-    }
-
-    /* 2. Continuous "Breathing" Float for Badges & Modals */
-    .badge {
-        animation: breathe 3s ease-in-out infinite !important;
-    }
-    
-    @keyframes breathe {
-        0%, 100% { transform: translateX(-50%) translateY(0); }
-        50% { transform: translateX(-50%) translateY(-3px); }
-    }
-
-    /* 3. Upgraded Spring-Loaded Modal Pop-in */
-    .modal-content {
-        animation: springPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-    }
-    
-    @keyframes springPop {
-        0% { opacity: 0; transform: scale(0.8) translateY(30px); }
-        100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    /* 4. Playful Map Pin Bounce on Hover */
-    .location-tag:hover i {
-        animation: bouncePin 0.5s infinite alternate;
-        color: white;
-    }
-    
-    @keyframes bouncePin {
-        0% { transform: translateY(0); }
-        100% { transform: translateY(-4px); }
-    }
-
-    /* 5. Smooth Scale-Up for Stats and Payment Cards (Targeting inline styles) */
-    section[style*="background: #fff;"] > div > div,
-    section[style*="background: var(--bg-light)"] > div > div {
-        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease !important;
-    }
-    
-    section[style*="background: #fff;"] > div > div:hover,
-    section[style*="background: var(--bg-light)"] > div > div:hover {
-        transform: translateY(-8px) scale(1.02) !important;
-        box-shadow: 0 15px 35px rgba(0,0,0,0.06) !important;
-        border-color: var(--primary) !important;
-    }
-    
-    /* 6. Logo Pulse Effect */
-    .logo i {
-        transition: transform 0.3s ease;
-    }
-    .logo:hover i {
-        transform: scale(1.2);
-        animation: wifiPulse 1.5s infinite;
-    }
-    
-    @keyframes wifiPulse {
-        0% { opacity: 1; }
-        50% { opacity: 0.5; }
-        100% { opacity: 1; }
-    }
-</style>
-<!-- === END PREMIUM MICRO-INTERACTIONS === -->
-
-  
-    
 </body>
 </html>
-
-
